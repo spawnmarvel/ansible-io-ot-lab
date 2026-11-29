@@ -110,7 +110,9 @@
   # Note: This task applies a custom MySQL configuration override to point to the new data directory.
   ansible.builtin.template:
     src: override.cnf.j2
-    dest: /etc/mysql/mysql.conf.d/99-override.cnf
+    # Sorting after mysqld.cnf: A file starting with z (such as z-override.cnf or zz-override.cnf) 
+    # loads after mysqld.cnf and wins on bind-address without editing mysqld.cnf
+    dest: /etc/mysql/mysql.conf.d/z-99-override.cnf
     owner: root
     group: root
     mode: '0644'

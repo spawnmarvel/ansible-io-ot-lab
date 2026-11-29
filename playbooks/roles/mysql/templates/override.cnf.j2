@@ -1,5 +1,6 @@
 # Version: 1.0.0
 # Description: MySQL custom configuration override template.
+# sudo grep -rn "bind-address" /etc/mysql/
 
 [mysqld]
 bind-address = {{ mysql_bind_address }}
