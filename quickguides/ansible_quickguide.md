@@ -400,36 +400,22 @@ https://docs.ansible.com/projects/ansible/latest/reference_appendices/playbooks_
 
 In Ansible, failed_when lets you override the default rule that a task fails only when its return code is non-zero or the module reports failed: true. Most of the time, you should not set failed_when at all—Ansible's default failure handling is usually what you want.
 
-When failed_when: false Makes Sense
-
-Use failed_when: false only when a non-zero exit code or error message is expected or harmless during a probe/check, and you will inspect the registered result yourself:
-
-* State probes where "not found / not initialized" returns exit code 1 or 2 (for example, checking whether a Zabbix database table/schema already exists on mysql01 before running the schema import, or checking a service/command status).
-
-* Cleanup or optional checks where a missing item shouldn't abort the rest of the playbook.
-
-Avoid putting failed_when: false on installation, copy, apt, or schema-import tasks—if those fail, you want the playbook to stop immediately rather than silently continuing with a broken state.
-
-When failed_when: true Makes Sense
-
-Use failed_when: true when a task exits with 0 (so Ansible thinks it succeeded), but the output indicates failure:
-
-* A shell/command check that returns exit code 0 even when stdout/stderr contains an error keyword or missing expected output.
-
-* A precondition check (such as verifying /data is mounted or mysql01 is reachable before importing schema) where you explicitly want to fail the play if a condition isn't met.
+| `failed_when` Pattern                   | Behavior                                                                                                                            | Typical Use Cases                                                                                                                                                                 | Avoid On                                                                                         |
+| :-------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| **Omitted (default)**                   | Fails only when return code is non-zero or the module reports `failed: true`.                                                       | Standard tasks where Ansible's default error handling should stop the play on failure.                                                                                            | -                                                                                                |
+| **`failed_when: false`**                | Prevents task failure even when return code is non-zero or an error message appears; you inspect the registered output yourself.    | State probes where "not found / not initialized" returns exit code 1 or 2 (such as checking if a Zabbix schema exists on `mysql01` before importing), or optional/cleanup checks. | Installation, copy, `apt`, or schema-import tasks where silent failure would leave broken state. |
+| **`failed_when: <condition>` / `true`** | Forces task failure when the condition matches (such as when exit code is 0, but output shows an error or missing expected result). | Commands returning exit code 0 despite error text/missing output, or precondition checks (such as verifying `/data` is mounted or `mysql01` is reachable before schema import).   | -                                                                                                |
 
 ## changed_when is used on command, shell, or conditional checks
 
 In Ansible, changed_when lets you override whether a task counts as having modified the target system (changed: true vs. changed: false). Built-in modules like apt, copy, and template already detect changes on their own, so you usually only set changed_when on command, shell, or conditional checks.
 
-When changed_when: false Makes Sense
 
-* Use changed_when: false on read-only or diagnostic tasks so repeated runs do not falsely report changed=1
-
-When changed_when With a Condition Makes Sense
-
-* Use a boolean expression (such as changed_when: result.rc == 0 or changed_when: "'Updated' in result.stdout") when a command or shell task sometimes modifies state and sometimes does not.
-
+| `changed_when` Pattern          | Behavior                                                                                                                                    | Typical Use Cases                                                                                                                            |
+| :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Omitted (default)**           | Built-in modules (`apt`, `copy`, `template`) auto-detect changes; `command`/`shell` usually report `changed: true` when executed.           | Standard module tasks or simple `command`/`shell` tasks without special change rules.                                                        |
+| **`changed_when: false`**       | Forces `changed: false` so repeated runs do not falsely report `changed=1`.                                                                 | Read-only checks and diagnostic commands (`resolvectl status \| grep ...`, `grep 'DNS=' ...`, `ls /etc/netplan`, `systemctl is-active ...`). |
+| **`changed_when: <condition>`** | Marks `changed: true` only when the boolean expression evaluates to true (for example, `result.rc == 0` or `"'Updated' in result.stdout"`). | `command` or `shell` tasks that sometimes modify state and sometimes do not, or when driving `notify:` handlers accurately.                  |
 
 ## check_mode: false vs check_mode: true is default
 
