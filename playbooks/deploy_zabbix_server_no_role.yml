@@ -33,7 +33,7 @@
       # The task will only run if the zabbix-server package is not already installed on the target hosts, as determined by the previous package_facts check.
       when: "'zabbix-server' not in ansible_facts.packages"
 
-    - name: Copy the zabbix package to the target host 
+    - name: Copy the zabbix package to the target host on /tmp
       ansible.builtin.copy:
         # Copy the downloaded Zabbix package from the Ansible control node to the /tmp/ directory on the target hosts.
         src: "/tmp/zabbix-release_latest_7.0+ubuntu26.04_all.deb"
