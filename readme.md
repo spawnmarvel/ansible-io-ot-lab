@@ -3663,7 +3663,7 @@ cd ansible-io-ot-lab/
 
 # if the play is ok, remove --check with --diff and or --limit, --syntax-check
 
-ansible-playbook -i inventory/hosts.ini playbooks/experiments/deploy_zabbix_server_no_role.yml
+ansible-playbook -i inventory/hosts.ini playbooks/experiments/deploy_zabbix_server_no_role_no_vault.yml
 
 ```
 
