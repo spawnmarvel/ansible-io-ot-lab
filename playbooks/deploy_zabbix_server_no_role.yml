@@ -31,7 +31,7 @@
       become: false
       delegate_to: localhost
       # The task will only run if the zabbix-server package is not already installed on the target hosts, as determined by the previous package_facts check.
-      when: "'zabbix-server' not in ansible_facts.packages'"
+      when: "'zabbix-server' not in ansible_facts.packages"
 
     - name: Copy the zabbix package to the target host on /tmp
       ansible.builtin.copy:
@@ -43,14 +43,14 @@
       # Fine for a single host like zabbix01, though if zabbix_servers ever has multiple hosts, omitting run_once: 
       # true ensures every host in the group gets the .deb copied to it.
       run_once: true
-      when: "'zabbix-server' not in ansible_facts.packages not ansible_check_mode'"
+      when: "'zabbix-server' not in ansible_facts.packages and not ansible_check_mode"
 
     - name: Install the zabbix package on the target host with apt deb
       ansible.builtin.apt:
         deb: /tmp/zabbix-release_latest_7.0+ubuntu26.04_all.deb
         # sudo apt update
         update_cache: true
-      when: "'zabbix-server' not in ansible_facts.packages and not ansible_check_mode'"
+      when: "'zabbix-server' not in ansible_facts.packages and not ansible_check_mode"
 
     #- name: Check that initial data zabbix is created in mysql host
 
