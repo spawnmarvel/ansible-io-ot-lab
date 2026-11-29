@@ -624,7 +624,7 @@ You need to learn Ansible right now - 20 min
 
 ---
 
-![ansible1](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansible1.png)
+![ansible3](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansible3.png)
 
 
 As shown in the preceding figure, most Ansible environments have three main components:
