@@ -31,6 +31,8 @@
       become: false
       delegate_to: localhost
       # The task will only run if the zabbix-server package is not already installed on the target hosts, as determined by the previous package_facts check.
+      # In --check mode, ansible.builtin.get_url simulates making the change
+      # and reports changed without actually downloading the .deb file to /tmp/ on localhost.
       when: "'zabbix-server' not in ansible_facts.packages"
 
     - name: Copy the zabbix package to the target host on /tmp
@@ -52,18 +54,29 @@
         update_cache: true
       when: "'zabbix-server' not in ansible_facts.packages and not ansible_check_mode"
 
+
+    - name: Try logging in to MySQL as the Zabbix user to verify zabbix db exists
+      ansible.builtin.command: mysql -h 127.0.0.1 -u zabbix -p'ZabbixSecurePassword123!' -e "SHOW DATABASES;"
+      register: mysql_databases
+      failed_when: false
+      changed_when: false
+    
+    - name: Print the output of the MySQL login attempt
+      ansible.builtin.debug:
+        msg: "MySQL login output: {{ mysql_databases.stdout }}"
+
     #- name: Check that initial data zabbix is created in mysql host
 
-    # - name: On Mysql host import initial schema and data from the zabbix server package into the zabbix database
+    #- name: On Mysql host import initial schema and data from the zabbix server package into the zabbix database
 
-    # - name: On Mysql set global log_bin_trust_function_creators on
+    #- name: On Mysql set global log_bin_trust_function_creators on
 
     # this will go to defaults/main.yml
-    # - name: Configure the database for Zabbix server
+    #- name: Configure the database for Zabbix server
 
-    # - name: On Mysql set global log_bin_trust_function_creators off
+    #- name: On Mysql set global log_bin_trust_function_creators off
 
     # this will go to handler/main.yml
-    # - name: Start Zabbix server and agent processes
+    #- name: Start Zabbix server and agent processes
 
-    # - name: Go to the Zabbix web interface and complete the setup wizard
+    #- name: Go to the Zabbix web interface and complete the setup wizard
