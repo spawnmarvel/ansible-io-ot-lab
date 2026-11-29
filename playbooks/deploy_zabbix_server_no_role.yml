@@ -47,12 +47,9 @@
     - name: Install the zabbix package on the target host with dpkg
       ansible.builtin.apt:
         deb : /tmp/zabbix-release_latest_7.0+ubuntu26.04_all.deb
+        # sudo apt update
         update_cache: true
       when: "'zabbix-server' not in ansible_facts.packages"
-
-    # - name: Update apt package lists on the target host
-
-    # - name: Install the zabbix package on the target host with apt
 
     #- name: Check that initial data zabbix is created in mysql host
 
