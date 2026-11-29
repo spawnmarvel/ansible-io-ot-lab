@@ -58,12 +58,16 @@
     - name: Try logging in to MySQL as the Zabbix user to verify zabbix db exists
       ansible.builtin.command: mysql -h 127.0.0.1 -u zabbix -p'ZabbixSecurePassword123!' -e "SHOW DATABASES;"
       register: mysql_databases
+      # indicates that it does not change
       failed_when: false
+      # changed_when = 'false' means this read-only query never counts as change
       changed_when: false
+      # Run even during --check mode because SHOW DATABASES is read-only; avoids skipping mysql_databases.
+      check_mode: false
     
     - name: Print the output of the MySQL login attempt
       ansible.builtin.debug:
-        msg: "MySQL login output: {{ mysql_databases.stdout }}"
+        msg: "rc={{ mysql_databases.rc | default('skipped') }} | stdout={{ mysql_databases.stdout | default('') }} | stderr={{ mysql_databases.stderr | default('') }}"
 
     #- name: Check that initial data zabbix is created in mysql host
 
