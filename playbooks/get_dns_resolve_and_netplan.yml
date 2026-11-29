@@ -41,7 +41,7 @@
     - name : Search netplan file for servers lines
       # VMware / KVM VMs: Often use static netplan YAML (addresses, nameservers, routes) 
       # when provisioned without DHCP.
-      ansible.builtin.command: grep 'addresses' /etc/netplan{{ netplan_output.stdout | trim }}
+      ansible.builtin.command: grep 'addresses' /etc/netplan/{{ netplan_output.stdout | trim }}
       register: netplan_servers_output
       changed_when: false
       #  prevents a task from being marked failed, even when its command returns a non-zero exit code
