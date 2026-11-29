@@ -65,6 +65,7 @@
         state: present
 
     # Then we can try to login when we have the mysql client
+    # this will go to defaults/main.yml
     - name: Try logging in to MySQL as the Zabbix user to verify zabbix db exists
       ansible.builtin.command: mysql -h 10.68.68.6 -u zabbix -p'ZabbixSecurePassword123!' -e "SHOW DATABASES;"
       register: mysql_databases
@@ -79,11 +80,9 @@
       ansible.builtin.debug:
         msg: "rc={{ mysql_databases.rc | default('skipped') }} | stdout={{ mysql_databases.stdout | default('') }} | stderr={{ mysql_databases.stderr | default('') }}"
 
-    #- name: Check that initial data zabbix is created in mysql host
+    #- name: On Mysql set global log_bin_trust_function_creators on
 
     #- name: On Mysql host import initial schema and data from the zabbix server package into the zabbix database
-
-    #- name: On Mysql set global log_bin_trust_function_creators on
 
     # this will go to defaults/main.yml
     #- name: Configure the database for Zabbix server
