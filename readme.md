@@ -3666,6 +3666,76 @@ cd ansible-io-ot-lab/
 ansible-playbook -i inventory/hosts.ini playbooks/deploy_zabbix_server_no_role.yml
 
 ```
+
+Ok, we are half way there.
+
+```console
+PLAY [Deploy zabbix server] ********************************************************************************************
+
+TASK [Gathering Facts] *************************************************************************************************
+Sunday 29 November 2026  19:20:44 +0000 (0:00:00.011)       0:00:00.011 *******
+ok: [zabbix01]
+
+TASK [Check if zabbix-server package is installed] *********************************************************************
+Sunday 29 November 2026  19:20:46 +0000 (0:00:01.904)       0:00:01.916 *******
+ok: [zabbix01]
+
+TASK [Print zabbix-server package installation status] *****************************************************************
+Sunday 29 November 2026  19:20:48 +0000 (0:00:01.977)       0:00:03.894 *******
+ok: [zabbix01] => {
+    "msg": "Zabbix server package is installed: False"
+}
+
+TASK [Get the latest zabbix package and download on ansible control node] **********************************************
+Sunday 29 November 2026  19:20:48 +0000 (0:00:00.035)       0:00:03.929 *******
+ok: [zabbix01 -> localhost]
+
+TASK [Copy the zabbix package to the target host on /tmp] **************************************************************
+Sunday 29 November 2026  19:20:49 +0000 (0:00:01.225)       0:00:05.154 *******
+ok: [zabbix01]
+
+TASK [Install the zabbix package on the target host with apt deb] ******************************************************
+Sunday 29 November 2026  19:20:50 +0000 (0:00:00.958)       0:00:06.113 *******
+ok: [zabbix01]
+
+TASK [install all packets for zabbix 7.0 LTS] **************************************************************************
+Sunday 29 November 2026  19:20:53 +0000 (0:00:02.658)       0:00:08.772 *******
+ok: [zabbix01]
+
+TASK [Try logging in to MySQL as the Zabbix user to verify zabbix db exists] *******************************************
+Sunday 29 November 2026  19:20:54 +0000 (0:00:01.002)       0:00:09.774 *******
+ok: [zabbix01]
+
+TASK [Print the output of the MySQL login attempt] *********************************************************************
+Sunday 29 November 2026  19:20:55 +0000 (0:00:00.528)       0:00:10.302 *******
+ok: [zabbix01] => {
+    "msg": "rc=0 | stdout=Database\ninformation_schema\nperformance_schema\nzabbix | stderr=mysql: [Warning] Using a password on the command line interface can be insecure."
+}
+
+PLAY RECAP *************************************************************************************************************
+zabbix01                   : ok=9    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+
+TASKS RECAP ************************************************************************************************************
+Sunday 29 November 2026  19:20:55 +0000 (0:00:00.046)       0:00:10.348 *******
+===============================================================================
+Install the zabbix package on the target host with apt deb ------------------------------------------------------ 2.66s
+Check if zabbix-server package is installed --------------------------------------------------------------------- 1.98s
+Gathering Facts ------------------------------------------------------------------------------------------------- 1.90s
+Get the latest zabbix package and download on ansible control node ---------------------------------------------- 1.23s
+install all packets for zabbix 7.0 LTS -------------------------------------------------------------------------- 1.00s
+Copy the zabbix package to the target host on /tmp -------------------------------------------------------------- 0.96s
+Try logging in to MySQL as the Zabbix user to verify zabbix db exists ------------------------------------------- 0.53s
+Print the output of the MySQL login attempt --------------------------------------------------------------------- 0.05s
+Print zabbix-server package installation status ----------------------------------------------------------------- 0.04s
+
+PLAYBOOK RECAP *********************************************************************************************************
+```
+
+The missings parts are commented in the playbook at this moment in time.
+
+Lest continue another day.
+
 ## deploy_zabbix_server.yml --check or limit --syntax-check
 
 Use roles/zabbix_server
