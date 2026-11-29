@@ -10,11 +10,13 @@
   tasks:
 
     - name: Do a DNS query to check resolution
-      ansible.builtin.command: grep 'Current DNS Server' | resolvectl status
+      ansible.builtin.command: resolvectl status | grep 'Current DNS Server'
       # Register the output to a variable for later use
       register: resolvectl_output
       # Indicate that this task does not change the system state
       changed_when: false
+      #  prevents a task from being marked failed, even when its command returns a non-zero exit code
+      failed_when: false
 
     - name: Display DNS query result
       ansible.builtin.debug:
@@ -44,7 +46,6 @@
       ansible.builtin.command: grep 'addresses' /etc/netplan/{{ netplan_output.stdout | trim }}
       register: netplan_servers_output
       changed_when: false
-      #  prevents a task from being marked failed, even when its command returns a non-zero exit code
       failed_when: false
 
     - name: Display servers used in netplan
