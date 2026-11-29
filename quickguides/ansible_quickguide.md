@@ -14,6 +14,7 @@
     - [Ansible.Builtin (core)](#ansiblebuiltin-core)
     - [ansible.builtin.command vs shell When to Use Each?](#ansiblebuiltincommand-vs-shell-when-to-use-each)
     - [Prefer dedicated modules first whenever Ansible has one](#prefer-dedicated-modules-first-whenever-ansible-has-one)
+    - [Discovering variables: facts and magic variables: ansible\_facts](#discovering-variables-facts-and-magic-variables-ansible_facts)
     - [Ansible Community](#ansible-community)
     - [Ansible Collection](#ansible-collection)
     - [Ansible Galaxy](#ansible-galaxy)
@@ -130,6 +131,31 @@ Use ansible.builtin.shell when you need pipes (resolvectl status | grep 'Current
 ### Prefer dedicated modules first whenever Ansible has one 
 
 Prefer dedicated modules first whenever Ansible has one (ansible.builtin.package_facts, ansible.builtin.apt, ansible.builtin.copy, ansible.builtin.lineinfile, ansible.builtin.template, ansible.builtin.service), reserving command and shell for checks or operations without a clean module equivalent.
+
+
+### Discovering variables: facts and magic variables: ansible_facts
+
+```yml
+---
+# Version: 1.1.1
+# Author: aspen
+# Description: Gathers and displays Linux distribution, release version, and kernel details using modern ansible_facts syntax.
+
+- name: Gather and Display Linux Version and Kernel Information
+  hosts: ot_nodes:idmz_nodes
+  # if gatheer_facts is set to true, ansible will automatically collect system information (facts) about the target hosts before executing any tasks. 
+  # This includes details like the operating system, distribution, version, and other relevant information.
+  # so that we can access ansible_facts.distribution, ansible_facts.distribution_version, and ansible_facts.distribution_release in the debug task.
+  gather_facts: true
+  become: false
+  tasks:
+    - name: Get kernel architecture details via facts
+      ansible.builtin.debug:
+        msg: "The OS {{ ansible_facts['os_family'] }}"
+```
+
+
+https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_vars_facts.html
 
 ### Ansible Community
 
