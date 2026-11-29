@@ -164,7 +164,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
   - [Test all current playbook 100% coverage](#test-all-current-playbook-100-coverage)
 - [Playbook deploy\_zabbix.yml --check or limit --syntax-check](#playbook-deploy_zabbixyml---check-or-limit---syntax-check)
   - [Requirements zabbix 7.0 LTS](#requirements-zabbix-70-lts)
-  - [deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check](#deploy_zabbix_server_no_roleyml---check-or-limit---syntax-check)
+  - [experiments/deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check](#experimentsdeploy_zabbix_server_no_roleyml---check-or-limit---syntax-check)
   - [deploy\_zabbix\_server.yml --check or limit --syntax-check](#deploy_zabbix_serveryml---check-or-limit---syntax-check)
 - [Windows new project ansible-io-ot-lab-windows](#windows-new-project-ansible-io-ot-lab-windows)
 
@@ -3648,7 +3648,7 @@ set global log_bin_trust_function_creators = 0;
 * https://www.zabbix.com/download?zabbix=7.0&os_distribution=ubuntu&os_version=26.04&components=server_frontend_agent_2&db=mysql&ws=apache
 
 
-## deploy_zabbix_server_no_role.yml --check or limit --syntax-check
+## experiments/deploy_zabbix_server_no_role.yml --check or limit --syntax-check
 
 With mysql01 fully deployed, hardened, and pre-seeded with the Zabbix database and remote user privileges, your database backend is completely ready for the Zabbix server and proxy nodes.
 
@@ -3663,7 +3663,7 @@ cd ansible-io-ot-lab/
 
 # if the play is ok, remove --check with --diff and or --limit, --syntax-check
 
-ansible-playbook -i inventory/hosts.ini playbooks/deploy_zabbix_server_no_role.yml
+ansible-playbook -i inventory/hosts.ini playbooks/experiments/deploy_zabbix_server_no_role.yml
 
 ```
 
