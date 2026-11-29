@@ -77,7 +77,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
     - [Ansible can configure, provision, and manage several major hypervisors and virtualization platforms](#ansible-can-configure-provision-and-manage-several-major-hypervisors-and-virtualization-platforms)
     - [Octopus Deploy vs. Ansible at a Glance](#octopus-deploy-vs-ansible-at-a-glance)
 - [3. Start IT/OT Lab (or demo)](#3-start-itot-lab-or-demo)
-  - [Semaphore UI for Ansible](#semaphore-ui-for-ansible-1)
+  - [Semaphore UI for Ansible after ansible cli demo](#semaphore-ui-for-ansible-after-ansible-cli-demo)
   - [Firewall and practical information](#firewall-and-practical-information)
   - [Whitelisted repo for ansiblectr01](#whitelisted-repo-for-ansiblectr01)
   - [Firewall Rule Matrix (Purdue / ISA-95 Architecture)](#firewall-rule-matrix-purdue--isa-95-architecture)
@@ -863,7 +863,7 @@ Let's see it in action private video on youtube.
 
 * https://studio.youtube.com/video/jKFYvw-dxDk/edit
 
-## Semaphore UI for Ansible
+## Semaphore UI for Ansible after ansible cli demo
 
 Short video
 
