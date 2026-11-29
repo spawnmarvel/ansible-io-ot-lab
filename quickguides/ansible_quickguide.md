@@ -36,6 +36,7 @@
 - [Development with Ai tips](#development-with-ai-tips)
 - [Playbook Keywords](#playbook-keywords)
   - [failed\_when, Most of the time, you should not set it](#failed_when-most-of-the-time-you-should-not-set-it)
+  - [changed\_when is used on command, shell, or conditional checks](#changed_when-is-used-on-command-shell-or-conditional-checks)
 - [Ansible vault](#ansible-vault)
   - [How to test and understand sys admin](#how-to-test-and-understand-sys-admin)
   - [Ansible test in Azure](#ansible-test-in-azure)
@@ -121,6 +122,9 @@ ansible-core is the lightweight execution engine plus a small set of built-in mo
 Prefer ansible.builtin.command first when running a single binary with arguments (resolvectl status, ls /etc/netplan, grep 'DNS=' /etc/systemd/resolved.conf) and you do not need shell features.
 
 Use ansible.builtin.shell when you need pipes (resolvectl status | grep 'Current DNS Server'), output redirection, && / || shell logic, or shell-side expansion that is awkward to express in Jinja2 or dedicated modules.
+
+* Keep ansible.builtin.shell on tasks containing | (like resolvectl status | grep 'Current DNS Server')
+* Keep ansible.builtin.command on single-command tasks without pipes.
 
 ### Prefer dedicated modules first whenever Ansible has one 
 
@@ -413,7 +417,17 @@ Use failed_when: true when a task exits with 0 (so Ansible thinks it succeeded),
 
 * A precondition check (such as verifying /data is mounted or mysql01 is reachable before importing schema) where you explicitly want to fail the play if a condition isn't met.
 
+## changed_when is used on command, shell, or conditional checks
 
+In Ansible, changed_when lets you override whether a task counts as having modified the target system (changed: true vs. changed: false). Built-in modules like apt, copy, and template already detect changes on their own, so you usually only set changed_when on command, shell, or conditional checks.
+
+When changed_when: false Makes Sense
+
+* Use changed_when: false on read-only or diagnostic tasks so repeated runs do not falsely report changed=1
+
+When changed_when With a Condition Makes Sense
+
+* Use a boolean expression (such as changed_when: result.rc == 0 or changed_when: "'Updated' in result.stdout") when a command or shell task sometimes modifies state and sometimes does not.
 
 # Ansible vault
 
