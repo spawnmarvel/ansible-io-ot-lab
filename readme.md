@@ -77,8 +77,8 @@ In Bg we do the job manually, understand the case and document, then apply autom
     - [Ansible can configure, provision, and manage several major hypervisors and virtualization platforms](#ansible-can-configure-provision-and-manage-several-major-hypervisors-and-virtualization-platforms)
 - [IT Automation in OT](#it-automation-in-ot)
   - [Octopus Deploy vs. Ansible at a Glance](#octopus-deploy-vs-ansible-at-a-glance)
-- [3. Start IT/OT Lab](#3-start-itot-lab)
-  - [Firewal and practical information](#firewal-and-practical-information)
+- [3. Start IT/OT Lab (or demo)](#3-start-itot-lab-or-demo)
+  - [Firewall and practical information](#firewall-and-practical-information)
   - [Whitelisted repo for ansiblectr01](#whitelisted-repo-for-ansiblectr01)
   - [Firewall Rule Matrix (Purdue / ISA-95 Architecture)](#firewall-rule-matrix-purdue--isa-95-architecture)
   - [Vnet and subnet](#vnet-and-subnet)
@@ -854,7 +854,7 @@ Yes—you can use Ansible alone for the entire scenario: provisioning VMs on Pro
 
 You only need another tool if you specifically want dedicated release/deployment pipelines, UI approval gates, or a separate operational runbook portal—otherwise, Ansible alone is more than enough to cover this whole environment.
 
-# 3. Start IT/OT Lab
+# 3. Start IT/OT Lab (or demo)
 
 Now it gets a bit technical, so ready for the ride or just want to see the live demo or video?
 
@@ -864,9 +864,8 @@ Let's see it in action private video on youtube.
 
 * https://studio.youtube.com/video/jKFYvw-dxDk/edit
 
-![ride](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ride2.png)
 
-## Firewal and practical information
+## Firewall and practical information
 
 ## Whitelisted repo for ansiblectr01
 
