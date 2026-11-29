@@ -442,6 +442,8 @@ These are the keywords available on common playbook objects. Keywords are one of
 
 ## Playbook Recommended Naming Convention
 
+https://docs.ansible.com/projects/ansible/latest/reference_appendices/playbooks_keywords.html
+
 Use <verb>_<domain_or_target>[_<scope>].yml in lowercase snake_case:
 
 deploy_<service>_<target>.yml for installing and configuring a workload (for example, deploy_zabbix_server.yml).
@@ -452,10 +454,20 @@ audit_<target>.yml or check_<target>.yml for read-only inspection and verificati
 
 verify_<control>.yml for testing security, connectivity, or isolation rules (for example, verify_firewall_isolation.yml).
 
-Keep experiments out of playbooks/: Move temporary scripts, role-comparison drafts, or one-off checks into a playbooks/experiments/ or playbooks/adhoc/ folder, or delete them once merged.
+Keep experiments out of playbooks/: Move temporary scripts, role-comparison drafts, or one-off checks into a playbooks/experiments/ or playbooks/adhoc/, playbooks/test/ folder, or delete them once merged.
 
+```bash
+azureuser@ansiblectr01:~/ansible-io-ot-lab/playbooks$ ls
+```
+Result
 
-https://docs.ansible.com/projects/ansible/latest/reference_appendices/playbooks_keywords.html
+```console
+audit_dns_and_network.yml     check_mysql_avaliable.yml       deploy_mysql_zabbix.yml   ping_hosts.yml
+audit_firewall_isolation.yml  check_mysql_zabbix_auth.yml     deploy_zabbix_server.yml  roles
+audit_linux_version.yml       configure_apt_proxy.yml         experiments               test
+check_mount_disks.yml         configure_mysql_mount_disk.yml  fix_mysql_permission.yml  update_linux_vms.yml
+```
+
 
 ## failed_when, Most of the time, you should not set it
 
