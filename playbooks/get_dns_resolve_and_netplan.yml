@@ -20,7 +20,7 @@
 
     - name: Display DNS query result
       ansible.builtin.debug:
-        msg: "Resolvectl status {{ resolvectl_output }}"
+        msg: "Resolvectl status {{ resolvectl_output.stdout }}"
 
     - name: Get DNS configuration details via resolved.conf
       ansible.builtin.command: grep 'DNS=' /etc/systemd/resolved.conf
