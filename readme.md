@@ -3639,7 +3639,7 @@ set global log_bin_trust_function_creators = 1
 
 With mysql01 fully deployed, hardened, and pre-seeded with the Zabbix database and remote user privileges, your database backend is completely ready for the Zabbix server and proxy nodes.
 
-Lets learn all about roles first, so let snot use them and build a big playbook, when that works we have learned.
+Lets learn all about roles first, so lets NOT use them and build a big playbook, when that works we have learned.
 
 Then we can start to make the roles/zabbix_server
 ```bash
