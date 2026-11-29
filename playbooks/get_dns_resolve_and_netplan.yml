@@ -8,11 +8,21 @@
   gather_facts: true
   become: true
   tasks:
+
+    - name: Do a DNS query to check resolution
+      ansible.builtin.command: resolvectl status
+      # Register the output to a variable for later use
+      register: resolvectl_output
+      # Indicate that this task does not change the system state
+      changed_when: false
+
+    - name: Display DNS query result
+      ansible.builtin.debug:
+        msg: "Resolvectl status {{ resolvectl_output }}"
+
     - name: Get DNS configuration details via resolved.conf
       ansible.builtin.command: grep 'DNS=' /etc/systemd/resolved.conf
-      # Register the output to a variable for later use
       register: resolved_output
-      # Indicate that this task does not change the system state
       changed_when: false
 
     - name: Display DNS host or ip address from resolv.conf
@@ -29,7 +39,9 @@
         msg: "cloud-init.yml file names {{ netplan_output.stdout_lines }}"
 
     - name : Search netplan file for servers lines
-      ansible.builtin.command: grep 'Servers' /etc/netplan{{ netplan_output.stdout | trim }}
+      # VMware / KVM VMs: Often use static netplan YAML (addresses, nameservers, routes) 
+      # when provisioned without DHCP.
+      ansible.builtin.command: grep 'addresses' /etc/netplan{{ netplan_output.stdout | trim }}
       register: netplan_servers_output
       changed_when: false
       #  prevents a task from being marked failed, even when its command returns a non-zero exit code
