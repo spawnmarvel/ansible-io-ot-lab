@@ -12,6 +12,8 @@
   - [Essential Ansible concepts](#essential-ansible-concepts)
   - [Ansible ecosystem](#ansible-ecosystem)
     - [Ansible.Builtin (core)](#ansiblebuiltin-core)
+    - [ansible.builtin.command vs shell When to Use Each?](#ansiblebuiltincommand-vs-shell-when-to-use-each)
+    - [Prefer dedicated modules first whenever Ansible has one](#prefer-dedicated-modules-first-whenever-ansible-has-one)
     - [Ansible Community](#ansible-community)
     - [Ansible Collection](#ansible-collection)
     - [Ansible Galaxy](#ansible-galaxy)
@@ -113,6 +115,16 @@ https://docs.ansible.com/ecosystem.html
 ansible-core is the lightweight execution engine plus a small set of built-in modules (ansible.builtin.*, such as file, copy, template, systemd, service, command, shell, mount, stat, debug). It runs playbooks, manages inventory, handles variables/vaults, and executes tasks.
 
 * https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/index.html
+
+### ansible.builtin.command vs shell When to Use Each?
+
+Prefer ansible.builtin.command first when running a single binary with arguments (resolvectl status, ls /etc/netplan, grep 'DNS=' /etc/systemd/resolved.conf) and you do not need shell features.
+
+Use ansible.builtin.shell when you need pipes (resolvectl status | grep 'Current DNS Server'), output redirection, && / || shell logic, or shell-side expansion that is awkward to express in Jinja2 or dedicated modules.
+
+### Prefer dedicated modules first whenever Ansible has one 
+
+Prefer dedicated modules first whenever Ansible has one (ansible.builtin.package_facts, ansible.builtin.apt, ansible.builtin.copy, ansible.builtin.lineinfile, ansible.builtin.template, ansible.builtin.service), reserving command and shell for checks or operations without a clean module equivalent.
 
 ### Ansible Community
 
