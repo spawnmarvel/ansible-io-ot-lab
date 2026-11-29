@@ -30,6 +30,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
 - [Ansible for Infrastructure as Code](#ansible-for-infrastructure-as-code)
     - [Tools to automate data center](#tools-to-automate-data-center)
     - [What Can Be Automated in a Data Center?](#what-can-be-automated-in-a-data-center)
+  - [Ansible Topology Diagram](#ansible-topology-diagram)
   - [Business leaders: The benefits of Infrastructure as Code (IaC)](#business-leaders-the-benefits-of-infrastructure-as-code-iac)
     - [Conclusion](#conclusion)
     - [Red Hat Ansible Automation Platform delivers on high ROI expectations](#red-hat-ansible-automation-platform-delivers-on-high-roi-expectations)
@@ -212,6 +213,50 @@ Building a data center—whether on-premises bare-metal, a private cloud, or a v
 ### What Can Be Automated in a Data Center?
 
 * https://www.aptlytech.com/data-center-automation/
+
+## Ansible Topology Diagram
+
+```txt
++-----------------------------------------------------------------------+
+|                           CONTROL NODE                                |
+|  (e.g., Linux control host / execution environment)                   |
+|                                                                       |
+|  Inputs & State:        Execution Engine:       Plugins & Collections:  |
+|  - Inventory (static/   - ansible /           - Connection plugins    |
+|    dynamic hosts)         ansible-playbook      (ssh, winrm, psrp,    |
+|  - Playbooks & Roles      - Fact gathering        local, network_cli)   |
+|  - vars / group_vars /      (setup)           - Modules & API calls   |
+|    host_vars / Vault      - Idempotency &     - Inventory & filter    |
+|                             handlers              plugins             |
++-----------------------------------+-----------------------------------+
+                                    |
+        +---------------------------+---------------------------+
+        | (SSH / ProxyJump)         | (WinRM / PSRP)            | (HTTPS / REST / SDK)
+        v                           v                           v
++---------------+           +---------------+           +---------------+
+| LINUX & UNIX  |           | WINDOWS       |           | CLOUD & APIS  |
+| - Ubuntu/RHEL |           | - Windows     |           | - Azure, AWS, |
+| - Debian/BSD  |           |   Server      |           |   GCP         |
+| - VMs & bare  |           | - Active      |           | - VMware/KVM  |
+|   metal       |           |   Directory   |           |   APIs        |
+| (Python on    |           | (PowerShell   |           | - Monitoring/ |
+|  target)      |           |  modules)     |           |   ticketing   |
++---------------+           +---------------+           +---------------+
+
+        +---------------------------+---------------------------+
+        | (SSH / network_cli / API) | (docker / podman / local) |
+        v                           v                           v
++---------------+           +---------------+
+| NETWORK & OT  |           | CONTAINERS &  |
+| APPLIANCES    |           | LOCAL HOSTS   |
+| - Switches,   |           | - Containers  |
+|   routers,    |           | - Localhost   |
+|   firewalls   |           |   tasks       |
+| (Often no     |           |               |
+|  Python on    |           |               |
+|  appliance)   |           |               |
++---------------+           +---------------+
+```
 
 ## Business leaders: The benefits of Infrastructure as Code (IaC)
 
