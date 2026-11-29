@@ -37,6 +37,7 @@
 - [Playbook Keywords](#playbook-keywords)
   - [failed\_when, Most of the time, you should not set it](#failed_when-most-of-the-time-you-should-not-set-it)
   - [changed\_when is used on command, shell, or conditional checks](#changed_when-is-used-on-command-shell-or-conditional-checks)
+  - [check\_mode: false vs check\_mode: true is default](#check_mode-false-vs-check_mode-true-is-default)
 - [Ansible vault](#ansible-vault)
   - [How to test and understand sys admin](#how-to-test-and-understand-sys-admin)
   - [Ansible test in Azure](#ansible-test-in-azure)
@@ -428,6 +429,15 @@ When changed_when: false Makes Sense
 When changed_when With a Condition Makes Sense
 
 * Use a boolean expression (such as changed_when: result.rc == 0 or changed_when: "'Updated' in result.stdout") when a command or shell task sometimes modifies state and sometimes does not.
+
+
+## check_mode: false vs check_mode: true is default
+
+| Setting                 | Behavior During `--check` Run                                   | Behavior During Normal Run (no `--check`) | Typical Use                                                                                      |
+| :---------------------- | :-------------------------------------------------------------- | :---------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| **`check_mode: false`** | Executes for real on the target host and can modify state       | Executes for real as normal               | Enforcing directory ownership/permissions (`file`) or gathering live state needed by later tasks |
+| **`check_mode: true`**  | Simulates only - does not apply real changes (module-dependent) | Executes for real as normal               | Dry-run previews where you do not want the task to touch the system during `--check`             |
+
 
 # Ansible vault
 
