@@ -1,7 +1,7 @@
 ---
 # Version: 1.1.1
 # Author: aspen
-# Description: 
+# Description: Does a DNS query and fetches all places where a DNS may be configured
 - name: Gather and Display DNS Resolution and Netplan Configuration
   hosts: ot_nodes:idmz_nodes
 
