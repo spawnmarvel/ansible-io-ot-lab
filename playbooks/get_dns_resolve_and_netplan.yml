@@ -26,4 +26,15 @@
 
     - name: Display DNS host ips from a cloud-init.yml file
       ansible.builtin.debug: 
-        msg: "cloud-init.yml file names {{ netplan_output.stdout_lines }}" 
+        msg: "cloud-init.yml file names {{ netplan_output.stdout_lines }}"
+
+    - name : Search netplan file for servers lines
+      ansible.builtin.command: grep 'Servers' /etc/netplan{{ netplan_output.stdout | trim }}
+      register: netplan_servers_output
+      changed_when: false
+      #  prevents a task from being marked failed, even when its command returns a non-zero exit code
+      failed_when: false
+
+    - name: Display servers used in netplan
+      ansible.builtin.debug:
+         msg: "Servers: {{ netplan_servers_outout.stdout }}"
