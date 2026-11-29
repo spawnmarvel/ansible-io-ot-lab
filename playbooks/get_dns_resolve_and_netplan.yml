@@ -10,7 +10,7 @@
   tasks:
 
     - name: Do a DNS query to check resolution
-      ansible.builtin.command: resolvectl status
+      ansible.builtin.command: grep 'Current DNS Server' | resolvectl status
       # Register the output to a variable for later use
       register: resolvectl_output
       # Indicate that this task does not change the system state
