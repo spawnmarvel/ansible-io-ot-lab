@@ -36,6 +36,7 @@
     - [8. Understand the serial keyword for rolling updates](#8-understand-the-serial-keyword-for-rolling-updates)
 - [Development with Ai tips for Ansible Workflow](#development-with-ai-tips-for-ansible-workflow)
 - [Playbook Keywords](#playbook-keywords)
+  - [Playbook Recommended Naming Convention](#playbook-recommended-naming-convention)
   - [failed\_when, Most of the time, you should not set it](#failed_when-most-of-the-time-you-should-not-set-it)
   - [changed\_when is used on command, shell, or conditional checks](#changed_when-is-used-on-command-shell-or-conditional-checks)
   - [check\_mode: false vs check\_mode: true is default](#check_mode-false-vs-check_mode-true-is-default)
@@ -438,6 +439,21 @@ ref https://www.ansiblepilot.com/articles/how-ai-is-changing-ansible-automation-
 # Playbook Keywords
 
 These are the keywords available on common playbook objects. Keywords are one of several sources for configuring Ansible behavior. See Controlling how Ansible behaves: precedence rules for details on the relative precedence of each source.
+
+## Playbook Recommended Naming Convention
+
+Use <verb>_<domain_or_target>[_<scope>].yml in lowercase snake_case:
+
+deploy_<service>_<target>.yml for installing and configuring a workload (for example, deploy_zabbix_server.yml).
+
+configure_<component>.yml for setting options, proxies, mounts, or network state (for example, configure_apt_proxy.yml).
+
+audit_<target>.yml or check_<target>.yml for read-only inspection and verification playbooks that do not modify state.
+
+verify_<control>.yml for testing security, connectivity, or isolation rules (for example, verify_firewall_isolation.yml).
+
+Keep experiments out of playbooks/: Move temporary scripts, role-comparison drafts, or one-off checks into a playbooks/experiments/ or playbooks/adhoc/ folder, or delete them once merged.
+
 
 https://docs.ansible.com/projects/ansible/latest/reference_appendices/playbooks_keywords.html
 
