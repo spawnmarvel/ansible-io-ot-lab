@@ -424,6 +424,7 @@ In Ansible, changed_when lets you override whether a task counts as having modif
 | **`check_mode: false`** | Executes for real on the target host and can modify state       | Executes for real as normal               | Enforcing directory ownership/permissions (`file`) or gathering live state needed by later tasks |
 | **`check_mode: true`**  | Simulates only - does not apply real changes (module-dependent) | Executes for real as normal               | Dry-run previews where you do not want the task to touch the system during `--check`             |
 
+Yes—when a later task depends on real state or registered output from an earlier command or shell task (or a real directory/mount check), skipping that earlier task in --check mode can cause a downstream failure or undefined variable error.
 
 # Ansible vault
 
