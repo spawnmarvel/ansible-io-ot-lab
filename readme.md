@@ -3623,16 +3623,29 @@ With mysql01 fully deployed, hardened, and pre-seeded with the Zabbix database a
 
 Whats missing:
 
+1. Get .deb
+2. dpkg -i .deb
+3. install all
+4. init database = done
 
-This must be turned on before and off after.
+5. Enable log_bin_trust_function_creators option
 
 ```sql
-set global log_bin_trust_function_creators = 1
+set global log_bin_trust_function_creators = 1;
 ```
 
+6. import initial schema and data to mysql
+
+7. Disable log_bin_trust_function_creators option
+
+```sql
+set global log_bin_trust_function_creators = 0;
+```
+
+8. Restart and enable all
+9. Go to web admin http://host/zabbix
+
 * https://www.zabbix.com/download?zabbix=7.0&os_distribution=ubuntu&os_version=26.04&components=server_frontend_agent_2&db=mysql&ws=apache
-
-
 
 
 ## deploy_zabbix_server_no_role.yml --check or limit --syntax-check

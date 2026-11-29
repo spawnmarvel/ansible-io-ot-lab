@@ -44,7 +44,11 @@
       # true ensures every host in the group gets the .deb copied to it.
       run_once: true
 
-    # - name: Install the zabbix package on the target host with dpkg
+    - name: Install the zabbix package on the target host with dpkg
+      ansible.builtin.apt:
+        deb : /tmp/zabbix-release_latest_7.0+ubuntu26.04_all.deb
+        update_cache: true
+      when: "'zabbix-server' not in ansible_facts.packages"
 
     # - name: Update apt package lists on the target host
 
