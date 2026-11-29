@@ -54,7 +54,17 @@
         update_cache: true
       when: "'zabbix-server' not in ansible_facts.packages and not ansible_check_mode"
 
+    - name: install all packets for zabbix 7.0 LTS
+      ansible.builtin.apt:
+        name: 
+        - zabbix-server-mysql 
+        - zabbix-frontend-php 
+        - zabbix-apache-conf 
+        - zabbix-sql-scripts 
+        - zabbix-agent2
+        state: present
 
+    # Then we can try to login when we have the mysql client
     - name: Try logging in to MySQL as the Zabbix user to verify zabbix db exists
       ansible.builtin.command: mysql -h 10.68.68.6 -u zabbix -p'ZabbixSecurePassword123!' -e "SHOW DATABASES;"
       register: mysql_databases
