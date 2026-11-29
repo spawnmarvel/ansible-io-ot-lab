@@ -34,7 +34,7 @@
   - [Semaphore UI](#semaphore-ui)
   - [10 habits of great Ansible users](#10-habits-of-great-ansible-users)
     - [8. Understand the serial keyword for rolling updates](#8-understand-the-serial-keyword-for-rolling-updates)
-- [Development with Ai tips](#development-with-ai-tips)
+- [Development with Ai tips for Ansible Workflow](#development-with-ai-tips-for-ansible-workflow)
 - [Playbook Keywords](#playbook-keywords)
   - [failed\_when, Most of the time, you should not set it](#failed_when-most-of-the-time-you-should-not-set-it)
   - [changed\_when is used on command, shell, or conditional checks](#changed_when-is-used-on-command-shell-or-conditional-checks)
@@ -416,13 +416,27 @@ https://www.redhat.com/en/blog/10-great-ansible-practices
 
 
 
-# Development with Ai tips
+# Development with Ai tips for Ansible Workflow
 
 1. Check all modules used, if it suggest ansible.builtin.apt or community.general.parted, verify it in docs.
 2. Add versioning to the playbook, for tracking.
 3. Get a second opinion
 4. Use Combine --check with --diff to see a before-and-after text comparison of any configuration files that would be modified.
-5.   
+
+AI doesn't replace Ansible expertise — it amplifies it. The engineer who understands both Ansible and AI capabilities will be 3-5x more productive than either alone.
+
+
+The 2026 AI + Ansible Workflow
+
+1. Human defines intent → "Deploy app v2.5 with zero downtime"
+2. AI generates draft playbook → First pass, maybe 80% correct
+3. Human reviews + fixes → Security, idempotency, edge cases
+4. ansible-lint validates → Catches deprecated patterns
+5. Molecule tests → Runs against test infrastructure
+6. Human approves → Merge to main
+7. AAP executes → With AI monitoring for anomalies
+
+
 
 # Playbook Keywords
 
