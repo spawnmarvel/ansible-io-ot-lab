@@ -77,6 +77,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
     - [Ansible can configure, provision, and manage several major hypervisors and virtualization platforms](#ansible-can-configure-provision-and-manage-several-major-hypervisors-and-virtualization-platforms)
     - [Octopus Deploy vs. Ansible at a Glance](#octopus-deploy-vs-ansible-at-a-glance)
 - [3. Start IT/OT Lab (or demo)](#3-start-itot-lab-or-demo)
+  - [Semaphore UI for Ansible](#semaphore-ui-for-ansible-1)
   - [Firewall and practical information](#firewall-and-practical-information)
   - [Whitelisted repo for ansiblectr01](#whitelisted-repo-for-ansiblectr01)
   - [Firewall Rule Matrix (Purdue / ISA-95 Architecture)](#firewall-rule-matrix-purdue--isa-95-architecture)
@@ -861,6 +862,23 @@ Live demo or private video, it does the same.
 Let's see it in action private video on youtube.
 
 * https://studio.youtube.com/video/jKFYvw-dxDk/edit
+
+## Semaphore UI for Ansible
+
+Short video
+
+* https://www.youtube.com/watch?v=LVKwud2Wno4
+
+Semaphore UI in your own environment. Start free, choose Pro for team automation and support, or Enterprise for business-critical operations.
+ 
+* https://semaphoreui.com/pricing
+
+
+Docs Getting started with Ansible
+
+* https://semaphoreui.com/
+
+![ui](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ui.png)
 
 
 ## Firewall and practical information
