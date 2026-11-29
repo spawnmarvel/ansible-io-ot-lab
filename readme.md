@@ -75,7 +75,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
     - [Ansible Network Examples](#ansible-network-examples)
     - [Ansible can configure and manage network switches from a wide variety of hardware vendors using specialized](#ansible-can-configure-and-manage-network-switches-from-a-wide-variety-of-hardware-vendors-using-specialized)
     - [Ansible can configure, provision, and manage several major hypervisors and virtualization platforms](#ansible-can-configure-provision-and-manage-several-major-hypervisors-and-virtualization-platforms)
-  - [Octopus Deploy vs. Ansible at a Glance](#octopus-deploy-vs-ansible-at-a-glance)
+    - [Octopus Deploy vs. Ansible at a Glance](#octopus-deploy-vs-ansible-at-a-glance)
 - [3. Start IT/OT Lab (or demo)](#3-start-itot-lab-or-demo)
   - [Firewall and practical information](#firewall-and-practical-information)
   - [Whitelisted repo for ansiblectr01](#whitelisted-repo-for-ansiblectr01)
@@ -829,7 +829,7 @@ Ansible Galaxy
 https://galaxy.ansible.com/ui/
 
 
-## Octopus Deploy vs. Ansible at a Glance
+### Octopus Deploy vs. Ansible at a Glance
 
 | Area                     | Octopus Deploy                                                                                   | Ansible                                                                              |
 | :----------------------- | :----------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
