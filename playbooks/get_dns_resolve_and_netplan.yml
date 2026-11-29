@@ -19,4 +19,11 @@
       ansible.builtin.debug:
         msg: "Resolved.conf {{ resolved_output.stdout }}"
 
-    # - name: Get DNS or servers used in netplan, first check what the filename is, then use it to grep
+    - name : Get init file in /etc/netplan
+      ansible.builtin.command: ls /etc/netplan
+      register: netplan_output
+      changed_when: false
+
+    - name: Display DNS host ips from a cloud-init.yml file
+      ansible.builtin.debug: 
+        msg: "cloud-init.yml file names {{ netplan_output }}" 
