@@ -436,7 +436,7 @@ The 2026 AI + Ansible Workflow
 6. Human approves → Merge to main
 7. AAP executes → With AI monitoring for anomalies
 
-
+ref https://www.ansiblepilot.com/articles/how-ai-is-changing-ansible-automation-2026-guide
 
 # Playbook Keywords
 
