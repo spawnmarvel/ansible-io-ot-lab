@@ -11,7 +11,11 @@
   gather_facts: true
   become: false
   tasks:
-    - name: Get kernel architecture details via facts
+    - name: Get OS details via facts
       ansible.builtin.debug:
-        msg: "The OS {{ansible_facts['os_family']}}"
-        
+        msg: "The OS {{ ansible_facts['os_family'] }}"
+
+    - name: Get image details via facts
+      ansible.builtin.debug:
+        msg: "The image {{ ansible_facts['BOOT_IMAGE'] }}"
+
