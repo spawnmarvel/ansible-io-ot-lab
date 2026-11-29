@@ -30,12 +30,12 @@ In Bg we do the job manually, understand the case and document, then apply autom
 - [Ansible for Infrastructure as Code](#ansible-for-infrastructure-as-code)
     - [Tools to automate data center](#tools-to-automate-data-center)
     - [What Can Be Automated in a Data Center?](#what-can-be-automated-in-a-data-center)
-  - [Ansible Topology Diagram](#ansible-topology-diagram)
   - [Business leaders: The benefits of Infrastructure as Code (IaC)](#business-leaders-the-benefits-of-infrastructure-as-code-iac)
     - [Conclusion](#conclusion)
     - [Red Hat Ansible Automation Platform delivers on high ROI expectations](#red-hat-ansible-automation-platform-delivers-on-high-roi-expectations)
   - [Introduction to Ansible IaC](#introduction-to-ansible-iac)
     - [Ansible is owned and sponsored by Red Hat](#ansible-is-owned-and-sponsored-by-red-hat)
+  - [Ansible Topology Diagram](#ansible-topology-diagram)
   - [Why 10–30 VMs Is a Sweet Spot](#why-1030-vms-is-a-sweet-spot)
     - [Day-two support](#day-two-support)
 - [Use case support department](#use-case-support-department)
@@ -214,49 +214,6 @@ Building a data center—whether on-premises bare-metal, a private cloud, or a v
 
 * https://www.aptlytech.com/data-center-automation/
 
-## Ansible Topology Diagram
-
-```txt
-+-----------------------------------------------------------------------+
-|                           CONTROL NODE                                |
-|  (e.g., Linux control host / execution environment)                   |
-|                                                                       |
-|  Inputs & State:        Execution Engine:       Plugins & Collections:  |
-|  - Inventory (static/   - ansible /           - Connection plugins    |
-|    dynamic hosts)         ansible-playbook      (ssh, winrm, psrp,    |
-|  - Playbooks & Roles      - Fact gathering        local, network_cli)   |
-|  - vars / group_vars /      (setup)           - Modules & API calls   |
-|    host_vars / Vault      - Idempotency &     - Inventory & filter    |
-|                             handlers              plugins             |
-+-----------------------------------+-----------------------------------+
-                                    |
-        +---------------------------+---------------------------+
-        | (SSH / ProxyJump)         | (WinRM / PSRP)            | (HTTPS / REST / SDK)
-        v                           v                           v
-+---------------+           +---------------+           +---------------+
-| LINUX & UNIX  |           | WINDOWS       |           | CLOUD & APIS  |
-| - Ubuntu/RHEL |           | - Windows     |           | - Azure, AWS, |
-| - Debian/BSD  |           |   Server      |           |   GCP         |
-| - VMs & bare  |           | - Active      |           | - VMware/KVM  |
-|   metal       |           |   Directory   |           |   APIs        |
-| (Python on    |           | (PowerShell   |           | - Monitoring/ |
-|  target)      |           |  modules)     |           |   ticketing   |
-+---------------+           +---------------+           +---------------+
-
-        +---------------------------+---------------------------+
-        | (SSH / network_cli / API) | (docker / podman / local) |
-        v                           v                           v
-+---------------+           +---------------+
-| NETWORK & OT  |           | CONTAINERS &  |
-| APPLIANCES    |           | LOCAL HOSTS   |
-| - Switches,   |           | - Containers  |
-|   routers,    |           | - Localhost   |
-|   firewalls   |           |   tasks       |
-| (Often no     |           |               |
-|  Python on    |           |               |
-|  appliance)   |           |               |
-+---------------+           +---------------+
-```
 
 ## Business leaders: The benefits of Infrastructure as Code (IaC)
 
@@ -349,6 +306,52 @@ It is not new and it is no AI, it is an IT automation tool.
 IBM acquired Red Hat in 2019, making IBM the ultimate parent company while Red Hat continues to manage and sponsor Ansible's open-source project and commercial Ansible Automation Platform
 
 https://www.redhat.com/en/technologies/management/ansible
+
+
+## Ansible Topology Diagram
+
+```txt
++-----------------------------------------------------------------------+
+|                           CONTROL NODE                                |
+|  (e.g., Linux control host / execution environment)                   |
+|                                                                       |
+|  Inputs & State:        Execution Engine:       Plugins & Collections:  |
+|  - Inventory (static/   - ansible /           - Connection plugins    |
+|    dynamic hosts)         ansible-playbook      (ssh, winrm, psrp,    |
+|  - Playbooks & Roles      - Fact gathering        local, network_cli)   |
+|  - vars / group_vars /      (setup)           - Modules & API calls   |
+|    host_vars / Vault      - Idempotency &     - Inventory & filter    |
+|                             handlers              plugins             |
++-----------------------------------+-----------------------------------+
+                                    |
+        +---------------------------+---------------------------+
+        | (SSH / ProxyJump)         | (WinRM / PSRP)            | (HTTPS / REST / SDK)
+        v                           v                           v
++---------------+           +---------------+           +---------------+
+| LINUX & UNIX  |           | WINDOWS       |           | CLOUD & APIS  |
+| - Ubuntu/RHEL |           | - Windows     |           | - Azure, AWS, |
+| - Debian/BSD  |           |   Server      |           |   GCP         |
+| - VMs & bare  |           | - Active      |           | - VMware/KVM  |
+|   metal       |           |   Directory   |           |   APIs        |
+| (Python on    |           | (PowerShell   |           | - Monitoring/ |
+|  target)      |           |  modules)     |           |   ticketing   |
++---------------+           +---------------+           +---------------+
+
+        +---------------------------+---------------------------+
+        | (SSH / network_cli / API) | (docker / podman / local) |
+        v                           v                           v
++---------------+           +---------------+
+| NETWORK & OT  |           | CONTAINERS &  |
+| APPLIANCES    |           | LOCAL HOSTS   |
+| - Switches,   |           | - Containers  |
+|   routers,    |           | - Localhost   |
+|   firewalls   |           |   tasks       |
+| (Often no     |           |               |
+|  Python on    |           |               |
+|  appliance)   |           |               |
++---------------+           +---------------+
+```
+
 
 ## Why 10–30 VMs Is a Sweet Spot
 
