@@ -27,7 +27,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
 ## Table of content
 - [Ansible stack in Azure Proof of Concept (PoC) for a IT/OT support department](#ansible-stack-in-azure-proof-of-concept-poc-for-a-itot-support-department)
   - [Table of content](#table-of-content)
-- [Ansible for Infrastructure as Code](#ansible-for-infrastructure-as-code)
+- [1. Ansible for Infrastructure as Code Overview](#1-ansible-for-infrastructure-as-code-overview)
     - [Tools to automate data center](#tools-to-automate-data-center)
     - [What Can Be Automated in a Data Center?](#what-can-be-automated-in-a-data-center)
   - [Business leaders: The benefits of Infrastructure as Code (IaC)](#business-leaders-the-benefits-of-infrastructure-as-code-iac)
@@ -53,7 +53,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
     - [What You Can Do for Free 🆓](#what-you-can-do-for-free-)
     - [Where You Hit a Wall (The Trade-offs) 💸](#where-you-hit-a-wall-the-trade-offs-)
     - [The Bottom Line](#the-bottom-line)
-- [Ansible technical information](#ansible-technical-information)
+- [2. Ansible Technical Information and Resources for learning](#2-ansible-technical-information-and-resources-for-learning)
     - [Ansible on Azure Microsoft (the POC lab)](#ansible-on-azure-microsoft-the-poc-lab)
     - [Ansible explained in 60 seconds youtube and other videos](#ansible-explained-in-60-seconds-youtube-and-other-videos)
     - [Ansible.Builtin](#ansiblebuiltin)
@@ -77,7 +77,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
     - [Ansible can configure, provision, and manage several major hypervisors and virtualization platforms](#ansible-can-configure-provision-and-manage-several-major-hypervisors-and-virtualization-platforms)
 - [IT Automation in OT](#it-automation-in-ot)
   - [Octopus Deploy vs. Ansible at a Glance](#octopus-deploy-vs-ansible-at-a-glance)
-- [Start IT/OT Lab](#start-itot-lab)
+- [3. Start IT/OT Lab](#3-start-itot-lab)
   - [Firewal and practical information](#firewal-and-practical-information)
   - [Whitelisted repo for ansiblectr01](#whitelisted-repo-for-ansiblectr01)
   - [Firewall Rule Matrix (Purdue / ISA-95 Architecture)](#firewall-rule-matrix-purdue--isa-95-architecture)
@@ -170,7 +170,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
 - [Windows new project ansible-io-ot-lab-windows](#windows-new-project-ansible-io-ot-lab-windows)
 
 
-# Ansible for Infrastructure as Code
+# 1. Ansible for Infrastructure as Code Overview
 
 We build data center's by hand, why not automate the job we already do?
 
@@ -584,7 +584,7 @@ If you have a skilled technical team willing to manage your own setup, you never
 
 ---
 
-# Ansible technical information
+# 2. Ansible Technical Information and Resources for learning
 
 ### Ansible on Azure Microsoft (the POC lab)
 
@@ -854,7 +854,7 @@ Yes—you can use Ansible alone for the entire scenario: provisioning VMs on Pro
 
 You only need another tool if you specifically want dedicated release/deployment pipelines, UI approval gates, or a separate operational runbook portal—otherwise, Ansible alone is more than enough to cover this whole environment.
 
-# Start IT/OT Lab
+# 3. Start IT/OT Lab
 
 Now it gets a bit technical, so ready for the ride or just want to see the live demo or video?
 
