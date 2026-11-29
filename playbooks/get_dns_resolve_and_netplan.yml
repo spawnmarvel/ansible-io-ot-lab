@@ -37,4 +37,4 @@
 
     - name: Display servers used in netplan
       ansible.builtin.debug:
-         msg: "Servers: {{ netplan_servers_outout.stdout }}"
+         msg: "Servers: {{ netplan_servers_output.stdout }}"
