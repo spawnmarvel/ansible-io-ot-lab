@@ -54,11 +54,8 @@
   - [verify\_firewall\_isolation.yml](#verify_firewall_isolationyml)
   - [update\_apt.yml](#update_aptyml)
   - [mount\_datadrive\_check.yml](#mount_datadrive_checkyml)
-  - [mount\_datadrive\_for\_mysql\_azure.yml](#mount_datadrive_for_mysql_azureyml)
-  - [mount\_datadrive\_for\_mysql\_generic\_hyperv.yml](#mount_datadrive_for_mysql_generic_hypervyml)
-- [Quickguide for IT OT LAB Advanced 102](#quickguide-for-it-ot-lab-advanced-102)
-  - [deploy\_mysql\_check.yml](#deploy_mysql_checkyml)
-  - [deploy\_mysql.yml with roles](#deploy_mysqlyml-with-roles)
+  - [mount\_datadrive\_for\_mysql\_azure\_collections.yml](#mount_datadrive_for_mysql_azure_collectionsyml)
+  - [deploy\_mysql\_for\_zabbix.yml](#deploy_mysql_for_zabbixyml)
 
 ## azure-ansibel quickguide back in 2023
 
@@ -865,48 +862,11 @@ Here we used:
         msg: "{{ block_devices.stdout_lines }}"
 ```
 
-## mount_datadrive_for_mysql_azure.yml
+## mount_datadrive_for_mysql_azure_collections.yml
 
-This is a big book with roles, it was hard to finish.
+See playbook
 
-Here we used:
+## deploy_mysql_for_zabbix.yml
 
-* 
+This is a big book with roles, see playbook
 
-We also used some new ansible keyword and made this for Azure only
-
-```yml
-```
-
-
-## mount_datadrive_for_mysql_generic_hyperv.yml
-
-Here we used:
-
-* 
-
-We also used some new ansible keyword:
-
-* 
-
-# Quickguide for IT OT LAB Advanced 102
-
-## deploy_mysql_check.yml
-
-Here we used:
-
-* 
-
-We also used some new ansible keyword:
-
-* 
-
-## deploy_mysql.yml with roles
-
-Here we used:
-
-* 
-
-We also used some new ansible keyword:
-
-* 
