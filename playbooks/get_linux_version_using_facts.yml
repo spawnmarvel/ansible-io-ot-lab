@@ -17,5 +17,5 @@
 
     - name: Get ip details via facts
       ansible.builtin.debug:
-        msg: "The image {{ ansible_facts[['ansible_cmdline']['BOOT_IMAGE'] }}"
+        msg: "The image {{ ansible_facts['ansible_cmdline']['BOOT_IMAGE'] }}"
 
