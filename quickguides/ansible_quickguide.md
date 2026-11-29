@@ -154,6 +154,14 @@ Prefer dedicated modules first whenever Ansible has one (ansible.builtin.package
         msg: "The OS {{ ansible_facts['os_family'] }}"
 ```
 
+If you have already created an inventory and configured working SSH credentials, you can see the ‘raw’ information for any host in your inventory by running this ad-hoc ansible command at the command line:
+
+```bash
+
+azureuser@ansiblectr01:~/
+
+ansible-io-ot-lab$ ansible -i inventory/hosts_azure.ini zabbix01 -m ansible.builtin.setu
+```
 
 https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_vars_facts.html
 

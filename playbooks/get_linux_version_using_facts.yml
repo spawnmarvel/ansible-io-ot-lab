@@ -15,7 +15,11 @@
       ansible.builtin.debug:
         msg: "The OS {{ ansible_facts['os_family'] }}"
 
-    - name: Get ip details via facts
+    - name: Get image details via facts
       ansible.builtin.debug:
         msg: "The image {{ ansible_facts['cmdline']['BOOT_IMAGE'] }}"
+
+    - name: Get ip details via facts
+      ansible.builtin.debug:
+        msg: "The image {{ ansible_facts['default_ipv4']['address'] }}"
 
