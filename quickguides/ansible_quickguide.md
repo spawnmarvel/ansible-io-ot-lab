@@ -23,6 +23,7 @@
   - [Install](#install)
   - [Inventory](#inventory)
   - [SSH key-based authentication](#ssh-key-based-authentication)
+  - [Configuration file ansible.cfg](#configuration-file-ansiblecfg)
     - [host\_key\_checking ansible.cfg](#host_key_checking-ansiblecfg)
   - [Ansible Ad-hoc commands](#ansible-ad-hoc-commands)
   - [Sample Ansible setup](#sample-ansible-setup)
@@ -280,6 +281,25 @@ ssh azureuser@10.68.68.6
 
 # and check to make sure that only the key(s) you wanted were added.
 ```
+
+## Configuration file ansible.cfg
+
+Certain settings in Ansible are adjustable with a configuration file (ansible.cfg). The stock configuration should be sufficient for most users, but there may be reasons you would want to change them.
+
+You can generate an Ansible configuration file, ansible.cfg, that lists all default settings as follows:
+
+```bash
+$ ansible-config init --disabled > ansible.cfg
+
+```
+
+Include available plugins to create a more complete Ansible configuration as follows:
+
+```bash
+Include available plugins to create a more complete Ansible configuration as follows:
+```
+
+https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_configuration.html#configuration-file
 
 ### host_key_checking ansible.cfg
 
