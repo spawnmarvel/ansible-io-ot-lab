@@ -7,6 +7,23 @@
 - name: Deploy zabbix server
   hosts: zabbix_servers
   become: true
+  # vars before moving into more secure vault or role
+  vars:
+    zabbix_version: "7.0"
+    ubuntu_release: "ubuntu26.04"
+    zabbix_release_deb: "zabbix-release_latest_{{ zabbix_version }}+{{ ubuntu_release }}_all.deb"
+    zabbix_release_url: "https://repo.zabbix.com/zabbix/{{ zabbix_version }}/ubuntu/pool/main/z/zabbix-release/{{ zabbix_release_deb }}"
+    zabbix_packages:
+      - zabbix-server-mysql
+      - zabbix-frontend-php
+      - zabbix-apache-conf
+      - zabbix-sql-scripts
+      - zabbix-agent2
+    zabbix_db_host: "10.68.68.6"
+    zabbix_db_name: "zabbix"
+    zabbix_db_user: "zabbix"
+    zabbix_db_password: "ZabbixSecurePassword123!"
+
   tasks:
     - name: Check if zabbix-server package is installed
       ansible.builtin.package_facts:
@@ -24,8 +41,8 @@
     - name: Get the latest zabbix package and download on ansible control node
       ansible.builtin.get_url:
         # Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
-        url: "https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_7.0+ubuntu26.04_all.deb"
-        dest: "/tmp/zabbix-release_latest_7.0+ubuntu26.04_all.deb"
+        url: "{{ zabbix_release_url }}"
+        dest: "/tmp/{{ zabbix_release_deb }}"
       # This task is executed only once (run_once: true) and is delegated to the localhost (the Ansible control node) to avoid downloading the package multiple times on each target host.
       run_once: true
       become: false
@@ -38,8 +55,8 @@
     - name: Copy the zabbix package to the target host on /tmp
       ansible.builtin.copy:
         # Copy the downloaded Zabbix package from the Ansible control node to the /tmp/ directory on the target hosts.
-        src: "/tmp/zabbix-release_latest_7.0+ubuntu26.04_all.deb"
-        dest: "/tmp/zabbix-release_latest_7.0+ubuntu26.04_all.deb"
+        src: "/tmp/{{ zabbix_release_deb }}"
+        dest: "/tmp/{{ zabbix_release_deb }}"
         mode: '0644'
       # This task is executed only once, so we dont waste time copying the package to each target host if it is already present.
       # Fine for a single host like zabbix01, though if zabbix_servers ever has multiple hosts, omitting run_once: 
@@ -49,7 +66,7 @@
 
     - name: Install the zabbix package on the target host with apt deb
       ansible.builtin.apt:
-        deb: /tmp/zabbix-release_latest_7.0+ubuntu26.04_all.deb
+        deb: /tmp/{{ zabbix_release_deb }}
         # sudo apt update
         update_cache: true
       when: "'zabbix-server' not in ansible_facts.packages and not ansible_check_mode"
@@ -57,17 +74,13 @@
     - name: install all packets for zabbix 7.0 LTS
       ansible.builtin.apt:
         name: 
-        - zabbix-server-mysql 
-        - zabbix-frontend-php 
-        - zabbix-apache-conf 
-        - zabbix-sql-scripts 
-        - zabbix-agent2
+        - "{{ zabbix_packages }}"
         state: present
 
     # Then we can try to login when we have the mysql client
     # this will go to defaults/main.yml
     - name: Try logging in to MySQL as the Zabbix user to verify zabbix db exists
-      ansible.builtin.command: mysql -h 10.68.68.6 -u zabbix -p'ZabbixSecurePassword123!' -e "SHOW DATABASES;"
+      ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ zabbix_db_user }} -p'{{ zabbix_db_password }}' -e "SHOW DATABASES;"
       register: mysql_databases
       # indicates that it does not change
       failed_when: false
