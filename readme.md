@@ -56,6 +56,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
 - [2. Ansible Technical Information and Resources for learning](#2-ansible-technical-information-and-resources-for-learning)
     - [Ansible on Azure Microsoft (the POC lab)](#ansible-on-azure-microsoft-the-poc-lab)
     - [Ansible explained in 60 seconds youtube and other videos](#ansible-explained-in-60-seconds-youtube-and-other-videos)
+  - [Learn Ansible?](#learn-ansible)
     - [Ansible.Builtin](#ansiblebuiltin)
     - [Ansible Collection Index](#ansible-collection-index)
     - [Semaphore UI for Ansible](#semaphore-ui-for-ansible)
@@ -681,6 +682,11 @@ Docs
 
 
 * https://docs.ansible.com/projects/ansible/latest/getting_started/index.html
+
+## Learn Ansible?
+
+* https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html
+
 
 
 ### Ansible.Builtin
