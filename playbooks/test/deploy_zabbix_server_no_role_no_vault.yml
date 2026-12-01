@@ -116,7 +116,7 @@
 
     - name: Check for existing zabbix tabeles in the database before importing the initial schema and data / idempotency check
       ansible.builtin.command: >
-        mysql -N -h {{ zabbix_db_host }} -u {{ zabbix_db_user }} -p'{{ zabbix_db_password }}' '{{ zabbix_db_name }}';"
+        mysql -N -h {{ zabbix_db_host }} -u {{ zabbix_db_user }} -p'{{ zabbix_db_password }}'
         -D {{ zabbix_db_name }} -e "SHOW TABLES;"
       register: zabbix_tables_check
       failed_when: false
