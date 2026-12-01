@@ -168,6 +168,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
   - [Requirements zabbix 7.0 LTS](#requirements-zabbix-70-lts)
   - [experiments/deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check using vars](#experimentsdeploy_zabbix_server_no_roleyml---check-or-limit---syntax-check-using-vars)
   - [Use socat on ansiblectr01 (your jump/control host) and vist zabbix welcome](#use-socat-on-ansiblectr01-your-jumpcontrol-host-and-vist-zabbix-welcome)
+    - [socat must be started every time](#socat-must-be-started-every-time)
   - [configure\_https\_apache2\_zabbix.yml --check or limit --syntax-check](#configure_https_apache2_zabbixyml---check-or-limit---syntax-check)
   - [deploy\_zabbix\_server.yml --check or limit --syntax-check](#deploy_zabbix_serveryml---check-or-limit---syntax-check)
 - [Windows new project ansible-io-ot-lab-windows](#windows-new-project-ansible-io-ot-lab-windows)
@@ -3867,6 +3868,10 @@ active
 ```
 
 ## Use socat on ansiblectr01 (your jump/control host) and vist zabbix welcome
+
+### socat must be started every time
+
+Yes—running socat in your terminal like that is temporary. It stops as soon as you press Ctrl+C, close the SSH session, or reboot ansiblectr01, so you have to start it again whenever you want to check Zabbix via that relay.
 
 Use socat on ansiblectr01 (your jump/control host) to forward a local port on ansiblectr01 to port 80 on zabbix01, then either browse http://<ansiblectr01-ip>:8080/zabbix directly or tunnel 8080 to your local machine over SSH.
 
