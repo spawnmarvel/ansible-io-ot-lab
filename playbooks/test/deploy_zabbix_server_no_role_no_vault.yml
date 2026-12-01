@@ -8,6 +8,7 @@
   hosts: zabbix_servers
   become: true
   # vars before moving into more secure vault or role
+  # this will go to defaults/main.yml
   vars:
     zabbix_version: "7.0"
     ubuntu_release: "ubuntu26.04"
@@ -95,7 +96,7 @@
       ansible.builtin.debug:
         msg: "rc={{ mysql_databases.rc | default('skipped') }} | stdout={{ mysql_databases.stdout | default('') }} | stderr={{ mysql_databases.stderr | default('') }}"
 
-    
+      # this will go to defaults/main.yml
     - name: On Mysql set global log_bin_trust_function_creators on
       # Set the MySQL global variable log_bin_trust_function_creators to 1 (on) to allow the creation of stored functions and triggers without requiring SUPER privileges.
       ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ mysql_admin_user }} -p'{{ mysql_admin_password }}' -e "set global log_bin_trust_function_creators = 1;"
@@ -114,7 +115,8 @@
     - name: Print the result of the stat check for server.sql.gz
       ansible.builtin.debug:
         msg: "server.sql.gz exists: {{ zabbix_sql_scripts_stat.stat.exists }}"
-
+    
+      # this will go to defaults/main.yml
     - name: Check for existing zabbix tabeles in the database before importing the initial schema and data / idempotency check
       ansible.builtin.command: >
         mysql -N -h {{ zabbix_db_host }} -u {{ zabbix_db_user }} -p'{{ zabbix_db_password }}'
@@ -124,6 +126,7 @@
       changed_when: false
       check_mode: false
     
+      # this will go to defaults/main.yml
     - name: On Mysql host import initial schema and data from the zabbix server package into the zabbix database
     # zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p zabbix
       ansible.builtin.shell: >
@@ -146,13 +149,29 @@
       ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ mysql_admin_user }} -p'{{ mysql_admin_password }}' -e "set global log_bin_trust_function_creators = 0;"
       register: mysql_log_bin_output
 
+      # this will go to defaults/main.yml
+    - name: Configure zabbix server configuration file with database connection details
+      ansible.builtin.lineinfile:
+        path: /etc/zabbix/zabbix_server.conf
+        regexp: '^{{ item.key }}='
+        line: '{{ item.key }}={{ item.value }}'
+      loop:
+        - { key: DBHost, value: {{ zabbix_db_host }} }
+        - { key: DBName, value: {{ zabbix_db_name }} }
+        - { key: DBUser, value: {{ zabbix_db_user }} }
+        - { key: DBPassword, value: {{ zabbix_db_password }} }
 
-    # this will go to defaults/main.yml
-    #- name: Configure the database for Zabbix server
-
-    #- name: On Mysql set global log_bin_trust_function_creators off
 
     # this will go to handler/main.yml
-    #- name: Start Zabbix server and agent processes
+    - name: Start Zabbix server and agent processes
+      ansible.builtin.service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop:
+        - zabbix-server
+        - zabbix-agent2
+        - apache2
+        - php8.5-fpm
 
     #- name: Go to the Zabbix web interface and complete the setup wizard
