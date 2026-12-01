@@ -73,8 +73,7 @@
 
     - name: install all packets for zabbix 7.0 LTS
       ansible.builtin.apt:
-        name: 
-        - "{{ zabbix_packages }}"
+        name: "{{ zabbix_packages }}"
         state: present
 
     # Then we can try to login when we have the mysql client
