@@ -875,6 +875,19 @@ Let's see it in action private video on youtube.
 
 * https://studio.youtube.com/video/jKFYvw-dxDk/edit
 
+I belive you can follow this setup from A to B, but some details may have been changed in configuration files, but not in the readme file.
+
+But I suggest you go to ansible.docs and learn the basics there.
+
+What do you need besides you laptop?
+
+* Azure subscription
+* Azure knowledge advanced i.e Azure Administrator Associate https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/?practice-assessment-type=certification
+* Github account
+* Github knowledge basic
+
+
+
 ## Semaphore UI for Ansible after ansible cli demo
 
 Short video
