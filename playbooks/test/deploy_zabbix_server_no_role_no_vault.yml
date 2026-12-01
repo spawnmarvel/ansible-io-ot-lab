@@ -104,7 +104,27 @@
       ansible.builtin.debug:
         msg: "rc={{ mysql_log_bin_output.rc | default('skipped') }} | stdout={{ mysql_log_bin_output.stdout | default('') }} | stderr={{ mysql_log_bin_output.stderr | default('') }}"
 
-    #- name: On Mysql host import initial schema and data from the zabbix server package into the zabbix database
+
+    - name: Check if /usr/share/zabbix-sql-scripts/mysql/server.sql.gz exists on the target host
+      ansible.builtin.stat:
+          path: /usr/share/zabbix-sql-scripts/mysql/server.sql.gz
+      register: zabbix_sql_scripts_stat
+
+    - name: Print the result of the stat check for server.sql.gz
+      ansible.builtin.debug:
+        msg: "server.sql.gz exists: {{ zabbix_sql_scripts_stat.stat.exists }}"
+    
+    - name: On Mysql host import initial schema and data from the zabbix server package into the zabbix database
+    # zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p zabbix
+      ansible.builtin.shell: >
+        zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | 
+        mysql --default-character-set=utf8mb4 -h {{ zabbix_db_host }} 
+        -u {{ zabbix_db_user }} -p'{{ zabbix_db_password }}' {{ zabbix_db_name }}
+      register: mysql_import_output
+
+    - name: Print the output of the MySQL import attempt
+      ansible.builtin.debug:
+        msg: "rc={{ mysql_import_output.rc | default('skipped') }} | stdout={{ mysql_import_output.stdout | default('') }} | stderr={{ mysql_import_output.stderr | default('') }}"
 
     # this will go to defaults/main.yml
     #- name: Configure the database for Zabbix server
