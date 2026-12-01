@@ -883,7 +883,7 @@ What do you need besides your laptop?
 
 * Azure subscription
 * Azure knowledge advanced i.e Azure Administrator Associate 
-* * https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/?practice-assessment-type=certification
+* * [AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/?practice-assessment-type=certification)
 * Github account
 * Github knowledge basic
 
