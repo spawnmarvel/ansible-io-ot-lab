@@ -156,10 +156,10 @@
         regexp: '^{{ item.key }}='
         line: '{{ item.key }}={{ item.value }}'
       loop:
-        - { key: DBHost, value: {{ zabbix_db_host }} }
-        - { key: DBName, value: {{ zabbix_db_name }} }
-        - { key: DBUser, value: {{ zabbix_db_user }} }
-        - { key: DBPassword, value: {{ zabbix_db_password }} }
+        - { key: 'DBHost', value: '{{ zabbix_db_host }}' }
+        - { key: 'DBName', value: '{{ zabbix_db_name }}' }
+        - { key: 'DBUser', value: '{{ zabbix_db_user }}' }
+        - { key: 'DBPassword', value: '{{ zabbix_db_password }}' }
 
 
     # this will go to handler/main.yml
