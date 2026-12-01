@@ -101,9 +101,10 @@
       ansible.builtin.debug:
         msg: "rc={{ mysql_databases.rc | default('skipped') }} | stdout={{ mysql_databases.stdout | default('') }} | stderr={{ mysql_databases.stderr | default('') }}"
 
-      # this will go to defaults/main.yml
+
+    # Set the MySQL global variable log_bin_trust_function_creators to 1 (on) to allow the creation of stored functions and triggers without requiring SUPER privileges.
+    # this will go to defaults/main.yml
     - name: On Mysql set global log_bin_trust_function_creators on
-      # Set the MySQL global variable log_bin_trust_function_creators to 1 (on) to allow the creation of stored functions and triggers without requiring SUPER privileges.
       ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ mysql_admin_user }} -p'{{ mysql_admin_password }}' -e "set global log_bin_trust_function_creators = 1;"
       register: mysql_log_bin_output
 
@@ -112,6 +113,7 @@
         msg: "rc={{ mysql_log_bin_output.rc | default('skipped') }} | stdout={{ mysql_log_bin_output.stdout | default('') }} | stderr={{ mysql_log_bin_output.stderr | default('') }}"
 
 
+    # Check if the server.sql.gz file exists on the target host before attempting to import it into the database.
     - name: Check if /usr/share/zabbix-sql-scripts/mysql/server.sql.gz exists on the target host
       ansible.builtin.stat:
           path: /usr/share/zabbix-sql-scripts/mysql/server.sql.gz
@@ -121,8 +123,9 @@
       ansible.builtin.debug:
         msg: "server.sql.gz exists: {{ zabbix_sql_scripts_stat.stat.exists }}"
     
-      # this will go to defaults/main.yml
-    - name: Check for existing zabbix tabeles in the database before importing the initial schema and data / idempotency check
+    # Check for existing zabbix tables in the database before importing the initial schema and data to ensure idempotency.
+    # this will go to defaults/main.yml
+    - name: Check for existing zabbix tables in the database before importing the initial schema and data / idempotency check
       ansible.builtin.command: >
         mysql -N -h {{ zabbix_db_host }} -u {{ zabbix_db_user }} -p'{{ zabbix_db_password }}'
         -D {{ zabbix_db_name }} -e "SHOW TABLES;"
@@ -149,6 +152,7 @@
       ansible.builtin.debug:
         msg: "rc={{ mysql_import_output.rc | default('skipped') }} | stdout={{ mysql_import_output.stdout | default('') }} | stderr={{ mysql_import_output.stderr | default('') }}"
 
+    # Set the MySQL global variable log_bin_trust_function_creators back to 0 (off) after the import to restore the default behavior.
     - name: On Mysql set global log_bin_trust_function_creators off
       # Set the MySQL global variable log_bin_trust_function_creators back to 0 (off) after the import to restore the default behavior.
       ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ mysql_admin_user }} -p'{{ mysql_admin_password }}' -e "set global log_bin_trust_function_creators = 0;"
@@ -176,7 +180,7 @@
       #  Changed_when means that the task will be marked as changed if the output of the command does not contain the string 'Module proxy already enabled'.
       changed_when: "'Module proxy already enabled' not in apache_proxy_output.stdout"
 
-
+    # Check the Apache configuration for syntax errors after enabling the proxy module to ensure that the configuration is valid and will not cause issues when starting the Apache service.
     - name: Do apche2ctl configtest to check for syntax errors in the Apache configuration
       ansible.builtin.command: apache2ctl configtest
       register: apache_configtest_output
