@@ -167,6 +167,8 @@ In Bg we do the job manually, understand the case and document, then apply autom
 - [Playbook deploy\_zabbix.yml --check or limit --syntax-check](#playbook-deploy_zabbixyml---check-or-limit---syntax-check)
   - [Requirements zabbix 7.0 LTS](#requirements-zabbix-70-lts)
   - [experiments/deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check using vars](#experimentsdeploy_zabbix_server_no_roleyml---check-or-limit---syntax-check-using-vars)
+  - [Use socat on ansiblectr01 (your jump/control host)](#use-socat-on-ansiblectr01-your-jumpcontrol-host)
+  - [configure\_https\_apache2\_zabbix.yml --check or limit --syntax-check](#configure_https_apache2_zabbixyml---check-or-limit---syntax-check)
   - [deploy\_zabbix\_server.yml --check or limit --syntax-check](#deploy_zabbix_serveryml---check-or-limit---syntax-check)
 - [Windows new project ansible-io-ot-lab-windows](#windows-new-project-ansible-io-ot-lab-windows)
 
@@ -3717,7 +3719,7 @@ ansible-playbook -i inventory/hosts.ini playbooks/test/deploy_zabbix_server_no_r
 
 ```
 
-Var com here in the playbook
+Vars comes here in the playbook
 ```yml
 ---
 # Version: 1.0.0
@@ -3807,6 +3809,96 @@ PLAYBOOK RECAP *****************************************************************
 The missings parts are commented in the playbook at this moment in time.
 
 Lest continue another day.
+
+Day 2 lest do the rest.
+
+
+```bash
+
+azureuser@ansiblectr01:
+
+cd ansible-io-ot-lab/
+
+# if the play is ok, remove --check with --diff and or --limit, --syntax-check
+
+ansible-playbook -i inventory/hosts.ini playbooks/test/deploy_zabbix_server_no_role_no_vault.yml
+
+```
+
+
+Log
+
+```console
+TASKS RECAP *******************************************************************************************************************************
+Tuesday 01 December 2026  19:25:02 +0000 (0:00:02.534)       0:00:12.996 ******
+===============================================================================
+Start Zabbix server and agent processes -------------------------------------------------------------------------------------------- 2.53s
+Check if zabbix-server package is installed ---------------------------------------------------------------------------------------- 1.97s
+Gathering Facts -------------------------------------------------------------------------------------------------------------------- 1.77s
+Configure zabbix server configuration file with database connection details -------------------------------------------------------- 1.66s
+install all packets for zabbix 7.0 LTS --------------------------------------------------------------------------------------------- 1.13s
+Check if /usr/share/zabbix-sql-scripts/mysql/server.sql.gz exists on the target host ----------------------------------------------- 0.62s
+Try logging in to MySQL as the Zabbix user to verify zabbix db exists -------------------------------------------------------------- 0.55s
+Check for existing zabbix tabeles in the database before importing the initial schema and data / idempotency check ----------------- 0.46s
+Enable the Apache proxy module ----------------------------------------------------------------------------------------------------- 0.46s
+On Mysql set global log_bin_trust_function_creators off ---------------------------------------------------------------------------- 0.45s
+Do apche2ctl configtest to check for syntax errors in the Apache configuration ----------------------------------------------------- 0.44s
+On Mysql set global log_bin_trust_function_creators on ----------------------------------------------------------------------------- 0.44s
+On Mysql host import initial schema and data from the zabbix server package into the zabbix database ------------------------------- 0.11s
+Print the output of the MySQL login attempt ---------------------------------------------------------------------------------------- 0.06s
+Print the output of the MySQL log_bin_trust_function_creators ---------------------------------------------------------------------- 0.06s
+Print the output of the MySQL import attempt --------------------------------------------------------------------------------------- 0.06s
+Print the result of the stat check for server.sql.gz ------------------------------------------------------------------------------- 0.04s
+Print the result of the apache2ctl configtest -------------------------------------------------------------------------------------- 0.04s
+Print zabbix-server package installation status ------------------------------------------------------------------------------------ 0.04s
+Get the latest zabbix package and download on ansible control node ----------------------------------------------------------------- 0.03s
+
+PLAYBOOK RECAP ****************************************************************************************************************************
+```
+
+Login to zabbix01 and check that all is running
+
+```bash
+azureuser@zabbix01:~$ systemctl is-active zabbix-server.service zabbix-agent2.service apache2.service php8.5-fpm.service
+active
+active
+active
+active
+```
+
+## Use socat on ansiblectr01 (your jump/control host)
+
+Use socat on ansiblectr01 (your jump/control host) to forward a local port on ansiblectr01 to port 80 on zabbix01, then either browse http://<ansiblectr01-ip>:8080/zabbix directly or tunnel 8080 to your local machine over SSH.
+
+
+Open NSG 8080 in Azure on ansiblectr01
+
+```bash
+
+azureuser@ansiblectr01:
+sudo apt update
+sudo apt install -y socat
+
+# Replace <zabbix01-ip> with zabbix01's IP address (10.68.68.x) and run socat on ansiblectr01:
+socat TCP-LISTEN:8080,bind=0.0.0.0,fork,reuseaddr TCP:10.68.68.5:80
+
+# confirm socat is listening on port 8080 in second terminal or vist zabbix
+ss -tlnp | grep 8080 
+```
+
+After visit zabbix, http://publix-ip-ansiblectr01:8080/zabbix
+
+```bash
+azureuser@ansiblectr01:
+socat TCP-LISTEN:8080,bind=0.0.0.0,fork,reuseaddr TCP:10.68.68.5:80
+2026/12/01 19:31:54 socat[4365] E read(6, 0x5d00698ff000, 8192): Connection reset by peer
+2026/12/01 19:31:54 socat[4366] E read(6, 0x5d00698ff000, 8192): Connection reset by peer
+```
+
+
+
+## configure_https_apache2_zabbix.yml --check or limit --syntax-check
+
 
 ## deploy_zabbix_server.yml --check or limit --syntax-check
 
