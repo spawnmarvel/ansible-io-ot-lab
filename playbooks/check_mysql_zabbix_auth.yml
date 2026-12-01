@@ -36,7 +36,7 @@
     - name: Print the Admin user password for debugging purposes
       ansible.builtin.debug:
         msg: "Admin user password is: {{ mysql_admin_password }}"
-        
+
     # Subsection 2: Verify Admin User Access
     - name: Try logging in to MySQL as the Admin user to verify access
       ansible.builtin.command: mysql -h 127.0.0.1 -u admin -p'{{ mysql_admin_password }}' -e "SELECT CURRENT_USER();"
@@ -54,4 +54,4 @@
 
     - name: Print the error output of the MySQL login attempt
       ansible.builtin.debug:
-        msg: "STDERR: {{ mysql_version_output.stderr }}
+        msg: "STDERR: {{ mysql_version_output.stderr }}"
