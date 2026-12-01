@@ -882,8 +882,10 @@ But I suggest you go to ansible.docs and learn the basics there.
 What do you need besides your laptop?
 
 * Azure subscription
-* Azure knowledge advanced i.e Azure Administrator Associate 
-* * [AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/?practice-assessment-type=certification)
+* Azure knowledge advanced i.e Azure Administrator Associate: 
+* * This teaches you advanced Azure: 
+* * It tests your ability to implement, manage, and monitor Microsoft Azure environments across identity, governance, storage, compute, networking, and monitoring
+* * [AZ-104 Azure Administrator Associate ](https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/?practice-assessment-type=certification)
 * Github account
 * Github knowledge basic
 
