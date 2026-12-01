@@ -203,4 +203,4 @@
         - apache2
         - php8.5-fpm
 
-    #- name: Go to the Zabbix web interface and complete the setup wizard
+    #- name: Go to the Zabbix web interface and complete the setup wizard, yea
