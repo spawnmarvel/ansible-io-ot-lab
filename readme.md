@@ -167,7 +167,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
 - [Playbook deploy\_zabbix.yml --check or limit --syntax-check](#playbook-deploy_zabbixyml---check-or-limit---syntax-check)
   - [Requirements zabbix 7.0 LTS](#requirements-zabbix-70-lts)
   - [experiments/deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check using vars](#experimentsdeploy_zabbix_server_no_roleyml---check-or-limit---syntax-check-using-vars)
-  - [Use socat on ansiblectr01 (your jump/control host)](#use-socat-on-ansiblectr01-your-jumpcontrol-host)
+  - [Use socat on ansiblectr01 (your jump/control host) and vist zabbix welcome](#use-socat-on-ansiblectr01-your-jumpcontrol-host-and-vist-zabbix-welcome)
   - [configure\_https\_apache2\_zabbix.yml --check or limit --syntax-check](#configure_https_apache2_zabbixyml---check-or-limit---syntax-check)
   - [deploy\_zabbix\_server.yml --check or limit --syntax-check](#deploy_zabbix_serveryml---check-or-limit---syntax-check)
 - [Windows new project ansible-io-ot-lab-windows](#windows-new-project-ansible-io-ot-lab-windows)
@@ -3866,7 +3866,7 @@ active
 active
 ```
 
-## Use socat on ansiblectr01 (your jump/control host)
+## Use socat on ansiblectr01 (your jump/control host) and vist zabbix welcome
 
 Use socat on ansiblectr01 (your jump/control host) to forward a local port on ansiblectr01 to port 80 on zabbix01, then either browse http://<ansiblectr01-ip>:8080/zabbix directly or tunnel 8080 to your local machine over SSH.
 
@@ -3895,6 +3895,7 @@ socat TCP-LISTEN:8080,bind=0.0.0.0,fork,reuseaddr TCP:10.68.68.5:80
 2026/12/01 19:31:54 socat[4366] E read(6, 0x5d00698ff000, 8192): Connection reset by peer
 ```
 
+![zabbix_ok](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_ok.png)
 
 
 ## configure_https_apache2_zabbix.yml --check or limit --syntax-check
