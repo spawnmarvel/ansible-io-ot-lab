@@ -3886,7 +3886,7 @@ socat TCP-LISTEN:8080,bind=0.0.0.0,fork,reuseaddr TCP:10.68.68.5:80
 ss -tlnp | grep 8080 
 ```
 
-After visit zabbix, http://publix-ip-ansiblectr01:8080/zabbix
+After visit zabbix, http://public-ip-ansiblectr01:8080/zabbix
 
 ```bash
 azureuser@ansiblectr01:
@@ -3896,6 +3896,12 @@ socat TCP-LISTEN:8080,bind=0.0.0.0,fork,reuseaddr TCP:10.68.68.5:80
 ```
 
 ![zabbix_ok](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_ok.png)
+
+
+Configure zabbix in the gui and voila!
+
+![zabbix_up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_up.png)
+
 
 
 ## configure_https_apache2_zabbix.yml --check or limit --syntax-check
