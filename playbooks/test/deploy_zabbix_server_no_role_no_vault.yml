@@ -161,6 +161,24 @@
         - { key: 'DBUser', value: '{{ zabbix_db_user }}' }
         - { key: 'DBPassword', value: '{{ zabbix_db_password }}' }
 
+    # On Ubuntu 26.04 with zabbix-apache-conf and php8.5-fpm, apache2 typically fails due to a config syntax error
+    # run on zabbix01, sudo apache2ctl configtest, and you will see the error:
+    # AH00526: Syntax error on line 7 of /etc/apache2/conf-enabled/zabbix.conf:
+    # Invalid command 'ProxyTimeout', perhaps misspelled or defined by a module not included in the server configuration
+    - name: Enable the Apache proxy module
+      ansible.builtin.command: a2enmod proxy proxy_fcgi
+      register: apache_proxy_output
+      #  Changed_when means that the task will be marked as changed if the output of the command does not contain the string 'Module proxy already enabled'.
+      changed_when: "'Module proxy already enabled' not in apache_proxy_output.stdout"
+
+
+    - name: Do apche2ctl configtest to check for syntax errors in the Apache configuration
+      ansible.builtin.command: apache2ctl configtest
+      register: apache_configtest_output
+
+    - name: Print the result of the apache2ctl configtest 
+      ansible.builtin.debug:
+        msg: "apache2ctl configtest: {{ apache_configtest_output.stdout }} | rc={{ apache_configtest_output.rc }}"
 
     # this will go to handler/main.yml
     - name: Start Zabbix server and agent processes
