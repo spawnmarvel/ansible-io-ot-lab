@@ -113,6 +113,15 @@
     - name: Print the result of the stat check for server.sql.gz
       ansible.builtin.debug:
         msg: "server.sql.gz exists: {{ zabbix_sql_scripts_stat.stat.exists }}"
+
+    - name: Check for existing zabbix tabeles in the database before importing the initial schema and data / idempotency check
+      ansible.builtin.command: >
+        mysql -N -h {{ zabbix_db_host }} -u {{ zabbix_db_user }} -p'{{ zabbix_db_password }}' '{{ zabbix_db_name }}';"
+        -D {{ zabbix_db_name }} -e "SHOW TABLES;"
+      register: zabbix_tables_check
+      failed_when: false
+      changed_when: false
+      check_mode: false
     
     - name: On Mysql host import initial schema and data from the zabbix server package into the zabbix database
     # zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p zabbix
@@ -120,6 +129,11 @@
         zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | 
         mysql --default-character-set=utf8mb4 -h {{ zabbix_db_host }} 
         -u {{ zabbix_db_user }} -p'{{ zabbix_db_password }}' {{ zabbix_db_name }}
+      when:
+        # Only run the import if the server.sql.gz file exists and there are no existing tables in the zabbix database.
+        - zabbix_sql_scripts_stat.stat.exists
+        - zabbix_tables_check.rc == 0
+        - zabbix_tables_check.stdout_lines | length == 0
       register: mysql_import_output
 
     - name: Print the output of the MySQL import attempt
