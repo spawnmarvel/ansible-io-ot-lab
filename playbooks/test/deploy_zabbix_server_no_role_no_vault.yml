@@ -96,7 +96,7 @@
 
     
     - name: On Mysql set global log_bin_trust_function_creators on
-      # Note: This task checks if the root password is already configured.
+      # Set the MySQL global variable log_bin_trust_function_creators to 1 (on) to allow the creation of stored functions and triggers without requiring SUPER privileges.
       ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ mysql_admin_user }} -p'{{ mysql_admin_password }}' -e "set global log_bin_trust_function_creators = 1;"
       register: mysql_log_bin_output
 
@@ -139,6 +139,12 @@
     - name: Print the output of the MySQL import attempt
       ansible.builtin.debug:
         msg: "rc={{ mysql_import_output.rc | default('skipped') }} | stdout={{ mysql_import_output.stdout | default('') }} | stderr={{ mysql_import_output.stderr | default('') }}"
+
+    - name: On Mysql set global log_bin_trust_function_creators off
+      # Set the MySQL global variable log_bin_trust_function_creators back to 0 (off) after the import to restore the default behavior.
+      ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ mysql_admin_user }} -p'{{ mysql_admin_password }}' -e "set global log_bin_trust_function_creators = 0;"
+      register: mysql_log_bin_output
+
 
     # this will go to defaults/main.yml
     #- name: Configure the database for Zabbix server
