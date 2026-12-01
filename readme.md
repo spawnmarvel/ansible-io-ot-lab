@@ -685,6 +685,10 @@ Docs
 
 ## Learn Ansible?
 
+Getting started with Ansible
+
+* https://docs.ansible.com/projects/ansible/latest/getting_started/index.html
+
 Ready to start using Ansible? Get up and running in a few easy steps.
 
 * https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html
