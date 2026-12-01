@@ -3914,6 +3914,10 @@ Configure zabbix in the gui and voila!
 
 ## deploy_zabbix_server.yml --check or limit --syntax-check
 
+Yes—all three parts can be automated with Ansible: the web frontend config file, the initial setup flag, and Zabbix users/passwords.
+
+Now lets make a role where we do not login in the GUI after installing zabbix server, we do all steps in role.
+
 Use roles/zabbix_server
 
 ```bash

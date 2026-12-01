@@ -4,6 +4,11 @@
 # Description: Master playbook to deploy the zabbix server withoput using a role. 
 # This playbook is designed to install and configure the Zabbix server on all hosts in the zabbix_servers group, 
 # ensuring that the monitoring system is set up correctly and ready for use.
+# Prerequisites:
+# - Ensure that the target hosts are running a supported version of Ubuntu (e.g., Ubuntu 26.04).
+# - Ensure that MySQL is installed and running on the database server and that mysql has a user with the necessary privileges to create and manage the Zabbix database.
+# - Ensure thatmysql has a dedicated data disk or partition for the Zabbix database to optimize performance and prevent data loss.
+# All prerequisites are done with other playbooks.
 - name: Deploy zabbix server
   hosts: zabbix_servers
   become: true
@@ -175,6 +180,8 @@
     - name: Do apche2ctl configtest to check for syntax errors in the Apache configuration
       ansible.builtin.command: apache2ctl configtest
       register: apache_configtest_output
+      # changed_when: false indicates that this task does not change the system state, as it is only checking for syntax errors in the Apache configuration.
+      changed_when: false
 
     - name: Print the result of the apache2ctl configtest 
       ansible.builtin.debug:
