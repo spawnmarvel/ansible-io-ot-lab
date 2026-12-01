@@ -137,7 +137,7 @@
 
 
 # ==============================================================================
-# Subsection 2: Root Password & Access Initialization
+# Subsection 2: Root Password and Admin user & Access Initialization
 # ==============================================================================
 
 - name: Check if root password is already configured
@@ -166,6 +166,21 @@
   ansible.builtin.command: >
     mysql -u root -p'{{ mysql_root_password }}' -e "CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED BY '{{ mysql_root_password }}'; ALTER USER 'root'@'127.0.0.1' IDENTIFIED BY '{{ mysql_root_password }}'; CREATE USER IF NOT EXISTS 'root'@'::1' IDENTIFIED BY '{{ mysql_root_password }}'; ALTER USER 'root'@'::1' IDENTIFIED BY '{{ mysql_root_password }}'; GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' WITH GRANT OPTION; GRANT ALL PRIVILEGES ON *.* TO 'root'@'::1' WITH GRANT OPTION; FLUSH PRIVILEGES;"
   when: root_loopback_check.rc != 0 or root_loopback_check.stdout == ""
+  changed_when: true
+
+
+- name: Check if admin@'%' user exists and is configured
+  # Note: This task checks if the admin@'%' user exists and is configured.
+  ansible.builtin.command: mysql -u root -p'{{ mysql_root_password }}' -e "SELECT User FROM mysql.user WHERE User='admin' AND Host='%';"
+  register: admin_user_check
+  failed_when: false
+  changed_when: false
+
+- name: Create admin user for % host
+  # Note: This task creates the admin user for % host with the specified password and grants all privileges.
+  ansible.builtin.command: >
+    mysql -u root -p'{{ mysql_root_password }}' -e "CREATE USER IF NOT EXISTS 'admin'@'%' IDENTIFIED BY '{{ mysql_admin_password }}'; GRANT ALL PRIVILEGES ON *.* TO 'admin'@'%' WITH GRANT OPTION; FLUSH PRIVILEGES;"
+  when: admin_user_check.rc != 0 or admin_user_check.stdout == ""
   changed_when: true
 
 
