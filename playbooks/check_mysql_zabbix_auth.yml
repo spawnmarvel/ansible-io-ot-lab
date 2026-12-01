@@ -1,6 +1,6 @@
 ---
 # Version: 1.4.1
-# Description: Login to MySQL as the Zabbix user to verify that the user has been created and can access the database.
+# Description: Login to MySQL as the Zabbix user and Admin user to verify that the users have been created and can access the database.
 # aspen
 
 - name: Login to MySQL as Zabbix user
@@ -10,6 +10,7 @@
   vars_files:
     - roles/mysql/defaults/main.yml
   tasks:
+    # Subsection 1: Verify Zabbix User Access
     - name: Print the Zabbix user password for debugging purposes
       ansible.builtin.debug:
         msg: "Zabbix user password is: {{ zabbix_password }}"
@@ -31,3 +32,26 @@
     - name: Print the error output of the MySQL login attempt
       ansible.builtin.debug:
         msg: "STDERR: {{ mysql_version_output.stderr }}"
+
+    - name: Print the Admin user password for debugging purposes
+      ansible.builtin.debug:
+        msg: "Admin user password is: {{ mysql_admin_password }}"
+        
+    # Subsection 2: Verify Admin User Access
+    - name: Try logging in to MySQL as the Admin user to verify access
+      ansible.builtin.command: mysql -h 127.0.0.1 -u admin -p'{{ mysql_admin_password }}' -e "SELECT CURRENT_USER();"
+      register: mysql_version_output
+      failed_when: false
+      changed_when: false
+
+    - name: Print the output of the MySQL login attempt
+      ansible.builtin.debug:
+        msg: "MySQL login output: {{ mysql_version_output.stdout }}"
+
+    - name: Print the return code of the MySQL command
+      ansible.builtin.debug:
+        msg: "RC: {{ mysql_version_output.rc }}"
+
+    - name: Print the error output of the MySQL login attempt
+      ansible.builtin.debug:
+        msg: "STDERR: {{ mysql_version_output.stderr }}
