@@ -165,7 +165,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
   - [Test all current playbook 100% coverage](#test-all-current-playbook-100-coverage)
 - [Playbook deploy\_zabbix.yml --check or limit --syntax-check](#playbook-deploy_zabbixyml---check-or-limit---syntax-check)
   - [Requirements zabbix 7.0 LTS](#requirements-zabbix-70-lts)
-  - [experiments/deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check](#experimentsdeploy_zabbix_server_no_roleyml---check-or-limit---syntax-check)
+  - [experiments/deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check using vars](#experimentsdeploy_zabbix_server_no_roleyml---check-or-limit---syntax-check-using-vars)
   - [deploy\_zabbix\_server.yml --check or limit --syntax-check](#deploy_zabbix_serveryml---check-or-limit---syntax-check)
 - [Windows new project ansible-io-ot-lab-windows](#windows-new-project-ansible-io-ot-lab-windows)
 
@@ -3666,11 +3666,15 @@ set global log_bin_trust_function_creators = 0;
 * https://www.zabbix.com/download?zabbix=7.0&os_distribution=ubuntu&os_version=26.04&components=server_frontend_agent_2&db=mysql&ws=apache
 
 
-## experiments/deploy_zabbix_server_no_role.yml --check or limit --syntax-check
+## experiments/deploy_zabbix_server_no_role.yml --check or limit --syntax-check using vars
 
 With mysql01 fully deployed, hardened, and pre-seeded with the Zabbix database and remote user privileges, your database backend is completely ready for the Zabbix server and proxy nodes.
 
-Lets learn all about roles first, so lets NOT use them and build a big playbook, when that works we have learned.
+Lets learn all about roles when we deploy zabbix (we did this for mysql), so lets NOT use them and build a big playbook with vars, when that works we have learned vars.
+
+Roles are the production way for organizing big playbooks for reuse.
+
+Let's use vars for now and pick up roles in the next playbook
 
 Then we can start to make the roles/zabbix_server
 ```bash
@@ -3682,6 +3686,28 @@ cd ansible-io-ot-lab/
 # if the play is ok, remove --check with --diff and or --limit, --syntax-check
 
 ansible-playbook -i inventory/hosts.ini playbooks/experiments/deploy_zabbix_server_no_role_no_vault.yml
+
+```
+
+Var com here in the playbook
+```yml
+---
+# Version: 1.0.0
+# Author: aspen
+# Description: Master playbook to deploy the zabbix server withoput using a role. 
+# This playbook is designed to install and configure the Zabbix server on all hosts in the zabbix_servers group, 
+# ensuring that the monitoring system is set up correctly and ready for use.
+- name: Deploy zabbix server
+  hosts: zabbix_servers
+  become: true
+  # vars before moving into more secure vault or role
+  vars:
+    zabbix_version: "7.0"
+    ubuntu_release: "ubuntu26.04"
+    zabbix_release_deb: "zabbix-release_latest_{{ zabbix_version }}+{{ ubuntu_release }}_all.deb"
+    # [...]
+  tasks:
+  # [...]
 
 ```
 
