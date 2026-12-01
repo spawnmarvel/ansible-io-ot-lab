@@ -169,8 +169,8 @@ In Bg we do the job manually, understand the case and document, then apply autom
   - [experiments/deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check using vars](#experimentsdeploy_zabbix_server_no_roleyml---check-or-limit---syntax-check-using-vars)
   - [Use socat on ansiblectr01 (your jump/control host) and vist zabbix welcome](#use-socat-on-ansiblectr01-your-jumpcontrol-host-and-vist-zabbix-welcome)
     - [socat must be started every time](#socat-must-be-started-every-time)
-  - [configure\_https\_apache2\_zabbix.yml --check or limit --syntax-check](#configure_https_apache2_zabbixyml---check-or-limit---syntax-check)
   - [deploy\_zabbix\_server.yml --check or limit --syntax-check](#deploy_zabbix_serveryml---check-or-limit---syntax-check)
+  - [configure\_https\_apache2\_zabbix.yml --check or limit --syntax-check](#configure_https_apache2_zabbixyml---check-or-limit---syntax-check)
 - [Windows new project ansible-io-ot-lab-windows](#windows-new-project-ansible-io-ot-lab-windows)
 
 
@@ -3909,9 +3909,6 @@ Configure zabbix in the gui and voila!
 
 
 
-## configure_https_apache2_zabbix.yml --check or limit --syntax-check
-
-
 ## deploy_zabbix_server.yml --check or limit --syntax-check
 
 Yes—all three parts can be automated with Ansible: the web frontend config file, the initial setup flag, and Zabbix users/passwords.
@@ -3936,6 +3933,7 @@ ansible-playbook -i inventory/hosts.ini playbooks/deploy_zabbix_server.yml
 
 ```
 
+## configure_https_apache2_zabbix.yml --check or limit --syntax-check
 
 # Windows new project ansible-io-ot-lab-windows
 
