@@ -1,0 +1,7 @@
+
+1. Follow readme.md
+2. Fix comments in deploy_zabbix_server_no_role_no_vault.yml before go to 3.
+3. Follow readme.md
+4.
+5.
+6.
