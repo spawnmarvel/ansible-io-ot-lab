@@ -22,7 +22,7 @@
       when: >
         data_stat.stat.pw_name != 'root' or
         data_stat.stat.gr_name != 'root' or
-        data_stat.stat.mode != '0755' 
+        data_stat.stat.mode != '0755'
 
     - name: Check permissions of /data/mysql using namei
       ansible.builtin.command: namei -l /data/mysql

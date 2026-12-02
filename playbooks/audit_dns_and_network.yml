@@ -8,7 +8,6 @@
   gather_facts: true
   become: true
   tasks:
-
     - name: Do a DNS query to check resolution
       ansible.builtin.shell: resolvectl status | grep 'Current DNS Server'
       # Register the output to a variable for later use
@@ -26,7 +25,7 @@
       ansible.builtin.command: grep 'DNS=' /etc/systemd/resolved.conf
       register: resolved_output
       changed_when: false
-      # if a host has no matching DNS= line (such as when DNS= is commented out with #DNS=), 
+      # if a host has no matching DNS= line (such as when DNS= is commented out with #DNS=),
       # otherwise grep exiting with 1 will fail the task
       failed_when: false
 
@@ -34,17 +33,17 @@
       ansible.builtin.debug:
         msg: "Resolved.conf {{ resolved_output.stdout }}"
 
-    - name : Get init file in /etc/netplan
+    - name: Get init file in /etc/netplan
       ansible.builtin.command: ls /etc/netplan
       register: netplan_output
       changed_when: false
 
     - name: Display DNS host ips from a cloud-init.yml file
-      ansible.builtin.debug: 
+      ansible.builtin.debug:
         msg: "cloud-init.yml file names {{ netplan_output.stdout_lines }}"
 
-    - name : Search netplan file for servers lines
-      # VMware / KVM VMs: Often use static netplan YAML (addresses, nameservers, routes) 
+    - name: Search netplan file for servers lines
+      # VMware / KVM VMs: Often use static netplan YAML (addresses, nameservers, routes)
       # when provisioned without DHCP.
       ansible.builtin.command: grep 'addresses' /etc/netplan/{{ netplan_output.stdout | trim }}
       register: netplan_servers_output
@@ -53,4 +52,4 @@
 
     - name: Display servers used in netplan
       ansible.builtin.debug:
-         msg: "Servers: {{ netplan_servers_output.stdout }}"
+        msg: "Servers: {{ netplan_servers_output.stdout }}"

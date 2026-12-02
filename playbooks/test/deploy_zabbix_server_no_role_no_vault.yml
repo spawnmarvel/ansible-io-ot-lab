@@ -1,8 +1,8 @@
 ---
 # Version: 1.0.0
 # Author: aspen
-# Description: Master playbook to deploy the zabbix server withoput using a role. 
-# This playbook is designed to install and configure the Zabbix server on all hosts in the zabbix_servers group, 
+# Description: Master playbook to deploy the zabbix server withoput using a role.
+# This playbook is designed to install and configure the Zabbix server on all hosts in the zabbix_servers group,
 # ensuring that the monitoring system is set up correctly and ready for use.
 # Prerequisites:
 # - Ensure that the target hosts are running a supported version of Ubuntu (e.g., Ubuntu 26.04).
@@ -44,12 +44,12 @@
     # 2: Print the installation status of the zabbix-server package to provide feedback on whether the package is already installed or needs to be installed.
     - name: Print zabbix-server package installation status
       ansible.builtin.debug:
-        # and then your expression ('zabbix-server' in ansible_facts.packages) checks whether a 
+        # and then your expression ('zabbix-server' in ansible_facts.packages) checks whether a
         # package literally named zabbix-server is in that dictionary.
         # you can check on zabbix server, dpkg -l | grep -i zabbix
         msg: "Zabbix server mysql package is installed: {{ 'zabbix-server-mysql' in ansible_facts.packages }}"
 
-   # 3: Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
+    # 3: Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
     - name: Get the latest zabbix package and download on ansible control node
       ansible.builtin.get_url:
         # Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
@@ -70,9 +70,9 @@
         # Copy the downloaded Zabbix package from the Ansible control node to the /tmp/ directory on the target hosts.
         src: "/tmp/{{ zabbix_release_deb }}"
         dest: "/tmp/{{ zabbix_release_deb }}"
-        mode: '0644'
+        mode: "0644"
       # This task is executed only once, so we dont waste time copying the package to each target host if it is already present.
-      # Fine for a single host like zabbix01, though if zabbix_servers ever has multiple hosts, omitting run_once: 
+      # Fine for a single host like zabbix01, though if zabbix_servers ever has multiple hosts, omitting run_once:
       # true ensures every host in the group gets the .deb copied to it.
       run_once: true
       when: "'zabbix-server-mysql' not in ansible_facts.packages and not ansible_check_mode"
@@ -102,11 +102,10 @@
       changed_when: false
       # Run even during --check mode because SHOW DATABASES is read-only; avoids skipping mysql_databases.
       check_mode: false
-    
+
     - name: Print the output of the MySQL login attempt
       ansible.builtin.debug:
         msg: "rc={{ mysql_databases.rc | default('skipped') }} | stdout={{ mysql_databases.stdout | default('') }} | stderr={{ mysql_databases.stderr | default('') }}"
-
 
     # 8: Set the MySQL global variable log_bin_trust_function_creators to 1 (on) to allow the creation of stored functions and triggers without requiring SUPER privileges.
     # this will go to defaults/main.yml
@@ -118,17 +117,16 @@
       ansible.builtin.debug:
         msg: "rc={{ mysql_log_bin_output.rc | default('skipped') }} | stdout={{ mysql_log_bin_output.stdout | default('') }} | stderr={{ mysql_log_bin_output.stderr | default('') }}"
 
-
     # 9: Check if the server.sql.gz file exists on the target host before attempting to import it into the database.
     - name: Check if /usr/share/zabbix-sql-scripts/mysql/server.sql.gz exists on the target host
       ansible.builtin.stat:
-          path: /usr/share/zabbix-sql-scripts/mysql/server.sql.gz
+        path: /usr/share/zabbix-sql-scripts/mysql/server.sql.gz
       register: zabbix_sql_scripts_stat
 
     - name: Print the result of the stat check for server.sql.gz
       ansible.builtin.debug:
         msg: "server.sql.gz exists: {{ zabbix_sql_scripts_stat.stat.exists }}"
-    
+
     # 10: Check for existing zabbix tables in the database before importing the initial schema and data to ensure idempotency.
     # this will go to defaults/main.yml
     - name: Check for existing zabbix tables in the database before importing the initial schema and data / idempotency check
@@ -139,12 +137,12 @@
       failed_when: false
       changed_when: false
       check_mode: false
-    
+
     # 11: Import the initial schema and data from the Zabbix server package into the Zabbix database on the MySQL host, but only if the server.sql.gz file exists and there are no existing tables in the database.
     # This depends on the previous tasks to ensure that the import is only performed when necessary, maintaining idempotency and avoiding data loss.
     # this will go to defaults/main.yml
     - name: On Mysql host import initial schema and data from the zabbix server package into the zabbix database
-    # zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p zabbix
+      # zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p zabbix
       ansible.builtin.shell: >
         zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | 
         mysql --default-character-set=utf8mb4 -h {{ zabbix_db_host }} 
@@ -167,19 +165,18 @@
       ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ mysql_admin_user }} -p'{{ mysql_admin_password }}' -e "set global log_bin_trust_function_creators = 0;"
       register: mysql_log_bin_output
 
-  
       # this will go to defaults/main.yml
       # 14: Configure the Zabbix server configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
     - name: Configure zabbix server configuration file with database connection details
       ansible.builtin.lineinfile:
         path: /etc/zabbix/zabbix_server.conf
-        regexp: '^{{ item.key }}='
-        line: '{{ item.key }}={{ item.value }}'
+        regexp: "^{{ item.key }}="
+        line: "{{ item.key }}={{ item.value }}"
       loop:
-        - { key: 'DBHost', value: '{{ zabbix_db_host }}' }
-        - { key: 'DBName', value: '{{ zabbix_db_name }}' }
-        - { key: 'DBUser', value: '{{ zabbix_db_user }}' }
-        - { key: 'DBPassword', value: '{{ zabbix_db_password }}' }
+        - { key: "DBHost", value: "{{ zabbix_db_host }}" }
+        - { key: "DBName", value: "{{ zabbix_db_name }}" }
+        - { key: "DBUser", value: "{{ zabbix_db_user }}" }
+        - { key: "DBPassword", value: "{{ zabbix_db_password }}" }
 
     # 15: On Ubuntu 26.04 with zabbix-apache-conf and php8.5-fpm, apache2 typically fails due to a config syntax error
     # run on zabbix01, sudo apache2ctl configtest, and you will see the error:
@@ -198,7 +195,7 @@
       # changed_when: false indicates that this task does not change the system state, as it is only checking for syntax errors in the Apache configuration.
       changed_when: false
 
-    - name: Print the result of the apache2ctl configtest 
+    - name: Print the result of the apache2ctl configtest
       ansible.builtin.debug:
         msg: "apache2ctl configtest: {{ apache_configtest_output.stdout }} | rc={{ apache_configtest_output.rc }}"
 
