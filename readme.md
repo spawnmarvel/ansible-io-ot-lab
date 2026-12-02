@@ -171,6 +171,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
     - [socat must be started every time](#socat-must-be-started-every-time)
   - [deploy\_zabbix\_server.yml --check or limit --syntax-check](#deploy_zabbix_serveryml---check-or-limit---syntax-check)
   - [configure\_https\_apache2\_zabbix.yml --check or limit --syntax-check](#configure_https_apache2_zabbixyml---check-or-limit---syntax-check)
+- [Optimize Linux playbooks](#optimize-linux-playbooks)
 - [Windows new project ansible-io-ot-lab-windows](#windows-new-project-ansible-io-ot-lab-windows)
 
 
@@ -3934,6 +3935,8 @@ ansible-playbook -i inventory/hosts.ini playbooks/deploy_zabbix_server.yml
 ```
 
 ## configure_https_apache2_zabbix.yml --check or limit --syntax-check
+
+# Optimize Linux playbooks
 
 # Windows new project ansible-io-ot-lab-windows
 
