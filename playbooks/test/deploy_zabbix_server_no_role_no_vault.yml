@@ -107,15 +107,6 @@
       ansible.builtin.debug:
         msg: "rc={{ mysql_databases.rc | default('skipped') }} | stdout={{ mysql_databases.stdout | default('') }} | stderr={{ mysql_databases.stderr | default('') }}"
 
-    # 8: Set the MySQL global variable log_bin_trust_function_creators to 1 (on) to allow the creation of stored functions and triggers without requiring SUPER privileges.
-    # this will go to defaults/main.yml
-    - name: On Mysql set global log_bin_trust_function_creators on
-      ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ mysql_admin_user }} -p'{{ mysql_admin_password }}' -e "set global log_bin_trust_function_creators = 1;"
-      register: mysql_log_bin_output
-
-    - name: Print the output of the MySQL log_bin_trust_function_creators
-      ansible.builtin.debug:
-        msg: "rc={{ mysql_log_bin_output.rc | default('skipped') }} | stdout={{ mysql_log_bin_output.stdout | default('') }} | stderr={{ mysql_log_bin_output.stderr | default('') }}"
 
     # 9: Check if the server.sql.gz file exists on the target host before attempting to import it into the database.
     - name: Check if /usr/share/zabbix-sql-scripts/mysql/server.sql.gz exists on the target host
@@ -137,6 +128,22 @@
       failed_when: false
       changed_when: false
       check_mode: false
+
+    # 8: Set the MySQL global variable log_bin_trust_function_creators to 1 (on) to allow the creation of stored functions and triggers without requiring SUPER privileges.
+    # this will go to defaults/main.yml
+    - name: On Mysql set global log_bin_trust_function_creators on
+      ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ mysql_admin_user }} -p'{{ mysql_admin_password }}' -e "set global log_bin_trust_function_creators = 1;"
+      register: mysql_log_bin_output_on
+      when:
+        # Only run the import if the server.sql.gz file exists and there are no existing tables in the zabbix database.
+        - zabbix_sql_scripts_stat.stat.exists
+        - zabbix_tables_check.rc == 0
+        - zabbix_tables_check.stdout_lines | length == 0
+    
+
+    - name: Print the output of the MySQL log_bin_trust_function_creators
+      ansible.builtin.debug:
+        msg: "rc={{ mysql_log_bin_output_on.rc | default('skipped') }} | stdout={{ mysql_log_bin_output_on.stdout | default('') }} | stderr={{ mysql_log_bin_output_on.stderr | default('') }}"
 
     # 11: Import the initial schema and data from the Zabbix server package into the Zabbix database on the MySQL host, but only if the server.sql.gz file exists and there are no existing tables in the database.
     # This depends on the previous tasks to ensure that the import is only performed when necessary, maintaining idempotency and avoiding data loss.
@@ -163,7 +170,16 @@
     - name: On Mysql set global log_bin_trust_function_creators off
       # Set the MySQL global variable log_bin_trust_function_creators back to 0 (off) after the import to restore the default behavior.
       ansible.builtin.command: mysql -h {{ zabbix_db_host }} -u {{ mysql_admin_user }} -p'{{ mysql_admin_password }}' -e "set global log_bin_trust_function_creators = 0;"
-      register: mysql_log_bin_output
+      register: mysql_log_bin_output_off
+      when:
+        # Only run the import if the server.sql.gz file exists and there are no existing tables in the zabbix database.
+        - zabbix_sql_scripts_stat.stat.exists
+        - zabbix_tables_check.rc == 0
+        - zabbix_tables_check.stdout_lines | length == 0
+      
+    - name: Print the output of the MySQL log_bin_trust_function_creators
+      ansible.builtin.debug:
+        msg: "rc={{ mysql_log_bin_output_off.rc | default('skipped') }} | stdout={{ mysql_log_bin_output_off.stdout | default('') }} | stderr={{ mysql_log_bin_output_off.stderr | default('') }}"
 
       # this will go to defaults/main.yml
       # 14: Configure the Zabbix server configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
