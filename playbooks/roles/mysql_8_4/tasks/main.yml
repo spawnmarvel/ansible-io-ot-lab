@@ -105,6 +105,9 @@
     recurse: true
     mode: '0750'
   check_mode: false
+  # Note: This task is executed only if the persistent MySQL data directory does not already exist, 
+  #indicating that migration is necessary.
+  when: not persistent_mysql_stat.stat.exists
 
 - name: Apply custom MySQL configuration override pointing to datadir
   # Note: This task applies a custom MySQL configuration override to point to the new data directory.
