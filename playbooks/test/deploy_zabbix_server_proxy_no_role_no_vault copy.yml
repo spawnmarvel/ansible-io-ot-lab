@@ -1,0 +1,133 @@
+---
+# Version: 1.0.0
+# Author: aspen
+# Description: Master playbook to deploy the zabbix server withoput using a role. 
+# This playbook is designed to install and configure the Zabbix server on all hosts in the zabbix_servers group, 
+# ensuring that the monitoring system is set up correctly and ready for use.
+# Prerequisites:
+# - Ensure that the target hosts are running a supported version of Ubuntu (e.g., Ubuntu 26.04).
+# - Ensure that MySQL is installed and running on the database server and that mysql has a user with the necessary privileges to create and manage the Zabbix database.
+# - Ensure thatmysql has a dedicated data disk or partition for the Zabbix database to optimize performance and prevent data loss.
+# All prerequisites are done with other playbooks.
+- name: Deploy zabbix server
+  hosts: zabbix_servers
+  become: true
+  # vars before moving into more secure vault or role
+  # this will go to defaults/main.yml
+  vars:
+    zabbix_version: "7.0"
+    ubuntu_release: "ubuntu26.04"
+    zabbix_release_deb: "zabbix-release_latest_{{ zabbix_version }}+{{ ubuntu_release }}_all.deb"
+    zabbix_release_url: "https://repo.zabbix.com/zabbix/{{ zabbix_version }}/ubuntu/pool/main/z/zabbix-release/{{ zabbix_release_deb }}"
+    zabbix_packages:
+      - zabbix-proxy_sqlite3
+      - zabbix-agent2
+    # Remote zabbix server used for proxy configuration
+    zabbix_server_name: "10.68.68.5"
+    # Where the proxy will be installed, localhost
+    zabbix_proxy_name: "zabbix02"
+    zabbix_proxy_path: "/var/lib/zabbix"
+    zabbix_proxy_mode: "0"
+
+  tasks:
+    # 1: Check if the zabbix-proxy_sqlite3 package is already installed on the target hosts to avoid unnecessary reinstallation.
+    - name: Check if zabbix-proxy_sqlite3 is installed
+      ansible.builtin.package_facts:
+        # Gather package facts to check if the zabbix-proxy_sqlite3 package is installed on the target hosts.
+        # This module collects information about installed packages, which can be used to determine the installation status of specific packages.
+        # It does not know anything about "zabbix" in particular—package_facts simply pulls the entire list of installed packages into ansible_facts.packages.
+        manager: auto
+
+    # 2: Print the installation status of the zabbix-proxy_sqlite3 package to provide feedback on whether the package is already installed or needs to be installed.
+    - name: Print zabbix-proxy_sqlite3 package installation status
+      ansible.builtin.debug:
+        # and then your expression ('zabbix-proxy_sqlite3' in ansible_facts.packages) checks whether a 
+        # package literally named zabbix-proxy_sqlite3 is in that dictionary.
+        # you can check on zabbix server, dpkg -l | grep -i zabbix
+        msg: "Zabbix proxy sqlite3 package is installed: {{ 'zabbix-proxy_sqlite3' in ansible_facts.packages }}"
+
+   # 3: Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
+    - name: Get the latest zabbix package and download on ansible control node
+      ansible.builtin.get_url:
+        # Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
+        url: "{{ zabbix_release_url }}"
+        dest: "/tmp/{{ zabbix_release_deb }}"
+      # This task is executed only once (run_once: true) and is delegated to the localhost (the Ansible control node) to avoid downloading the package multiple times on each target host.
+      run_once: true
+      become: false
+      delegate_to: localhost
+      # The task will only run if the zabbix-proxy_sqlite3 package is not already installed on the target hosts, as determined by the previous package_facts check.
+      # In --check mode, ansible.builtin.get_url simulates making the change
+      # and reports changed without actually downloading the .deb file to /tmp/ on localhost.
+      when: "'zabbix-proxy_sqlite3' not in ansible_facts.packages"
+
+    # 4: Copy the downloaded Zabbix package from the Ansible control node to the /tmp/ directory on the target hosts.
+    - name: Copy the zabbix package to the target host on /tmp
+      ansible.builtin.copy:
+        # Copy the downloaded Zabbix package from the Ansible control node to the /tmp/ directory on the target hosts.
+        src: "/tmp/{{ zabbix_release_deb }}"
+        dest: "/tmp/{{ zabbix_release_deb }}"
+        mode: '0644'
+      # This task is executed only once, so we dont waste time copying the package to each target host if it is already present.
+      # Fine for a single host like zabbix01, though if zabbix_servers ever has multiple hosts, omitting run_once: 
+      # true ensures every host in the group gets the .deb copied to it.
+      run_once: true
+      when: "'zabbix-proxy_sqlite3' not in ansible_facts.packages and not ansible_check_mode"
+
+    # 5: Install the Zabbix package on the target hosts using the apt module, which handles package installation and dependency resolution.
+    - name: Install the zabbix package on the target host with apt deb
+      ansible.builtin.apt:
+        deb: /tmp/{{ zabbix_release_deb }}
+        # sudo apt update
+        update_cache: true
+      when: "'zabbix-proxy_sqlite3' not in ansible_facts.packages and not ansible_check_mode"
+
+    # 6: Install all required packages for Zabbix 7.0 LTS
+    - name: install all packets for zabbix 7.0 LTS
+      ansible.builtin.apt:
+        name: "{{ zabbix_packages }}"
+        state: present
+   
+       # this will go to defaults/main.yml
+      # 7 Configure the Zabbix server proxy configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
+    - name: Configure zabbix server proxy configuration file with database connection details
+      ansible.builtin.lineinfile:
+        path: /etc/zabbix/zabbix_proxy.conf
+        regexp: '^{{ item.key }}='
+        line: '{{ item.key }}={{ item.value }}'
+      loop:
+        - { key: 'ProxyMode', value: '{{ zabbix_proxy_mode }}' }
+        - { key: 'Server', value: '{{ zabbix_server_name }}' }
+        - { key: 'Hostname', value: '{{ zabbix_proxy_name }}' }
+        - { key: 'DBName', value: '{{ zabbix_proxy_path_db }}' }
+
+    # 8: Set ownership and permissions for the Zabbix proxy path to ensure that the Zabbix user has the necessary access to the directory.
+    - name: Set ownership and permissions for zabbix_proxy path 
+      ansible.builtin.file:
+        path: '{{ zabbix_proxy_path }}'
+        state: directory
+        owner: zabbix
+        group: zabbix
+        mode: '0750' 
+        recursive: true
+    
+    # 9: Set ownership and permissions for the Zabbix proxy configuration file to ensure that the Zabbix user can read and write to the configuration file.
+    - name: Set permission for zabbix proxy.conf file
+      ansible.builtin.file:
+        path: '/etc/zabbix/zabbix_proxy.conf'
+        owner: zabbix
+        group: zabbix
+        mode: '0644'
+
+    # this will go to handler/main.yml
+    # 10: Start the Zabbix server proxy and Zabbix agent services 
+    - name: Start Zabbix server proxy agent processes
+      ansible.builtin.service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop:
+        - zabbix-proxy
+        - zabbix-agent2
+
+    #- name: Go to the Zabbix web interface and complete the setup wizard, yea
