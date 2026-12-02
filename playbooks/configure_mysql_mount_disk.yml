@@ -8,7 +8,6 @@
   # Gather facts to ensure accurate device and mount information
   gather_facts: true
   tasks:
-
     # =========================================================================
     # Step 1: Deterministic Azure LUN Discovery (LUN 0 Data Disk)
     # =========================================================================
@@ -57,7 +56,7 @@
     #- name: Abort playbook if user declined confirmation
     #  ansible.builtin.fail:
     #    msg: "Playbook execution aborted by user at Step 3 confirmation."
-    #  when: 
+    #  when:
     #    - confirmation_input.user_input is defined
     #    - confirmation_input.user_input | lower != 'yes'
 
@@ -80,7 +79,7 @@
         state: directory
         owner: root
         group: root
-        mode: '0755'
+        mode: "0755"
 
     - name: Ensure persistent mount using UUID in fstab for /data
       # Use ansible.posix.mount module to manage fstab entry and mount the data disk

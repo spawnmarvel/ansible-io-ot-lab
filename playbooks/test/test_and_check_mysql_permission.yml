@@ -2,13 +2,13 @@
 # Version: 1.0.2
 # Description: Check permissions of /data/mysql using namei command with proper block scalar indentation.
 
-- name: Check permissions namei -l /data/mysql    
+- name: Check permissions namei -l /data/mysql
   hosts: db_servers_mysql
   gather_facts: false
   become: true
   tasks:
     - name: Check permissions of /data/mysql using namei
-      ansible.builtin.command: namei -l /data/mysql 
+      ansible.builtin.command: namei -l /data/mysql
       register: namei_output
       # Indicate that this task does not change the system state
       changed_when: false
