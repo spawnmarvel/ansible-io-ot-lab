@@ -12,7 +12,7 @@
 - [Using Ansible and Windows](#using-ansible-and-windows)
   - [Managing Windows hosts with Ansible](#managing-windows-hosts-with-ansible)
     - [What is WinRM?](#what-is-winrm)
-    - [WinRM Setup 5985](#winrm-setup-5985)
+    - [WinRM Setup 5985/86 or 22 OpenSSH](#winrm-setup-598586-or-22-openssh)
 
 
 
@@ -91,8 +91,14 @@ WinRM is a management protocol used by Windows to remotely communicate with anot
 
 Ansible can use WinRM through the psrp or winrm connection plugins. These plugins have their own Python requirements that are not included in the Ansible package and must be installed separately.
 
-### WinRM Setup 5985
+### WinRM Setup 5985/86 or 22 OpenSSH
 
+
+
+* Windows	WinRM (HTTPS)	5986 (TCP)	Encrypted (Recommended)
+* Windows	WinRM (HTTP)	5985 (TCP)	Unencrypted (unless using Kerberos/NTLM payload encryption)
+
+SSH on Windows. Modern Windows Server and Windows 10/11 versions support OpenSSH. If you install and enable OpenSSH on Windows, Ansible can connect to it over TCP port 22 by setting ansible_connection=ssh and ansible_shell_type=powershell (or cmd)
 
 Before Ansible can connect using WinRM, the Windows host must have a WinRM listener configured. This listener will listen on the configured port and accept incoming WinRM requests.
 
