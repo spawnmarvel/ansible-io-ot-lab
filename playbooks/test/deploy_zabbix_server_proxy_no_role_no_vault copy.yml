@@ -27,6 +27,7 @@
     # Where the proxy will be installed, localhost
     zabbix_proxy_name: "zabbix02"
     zabbix_proxy_path: "/var/lib/zabbix"
+    zabbix_proxy_path_db: "/var/lib/zabbix/zabbix_proxy.db"
     zabbix_proxy_mode: "0"
 
   tasks:
