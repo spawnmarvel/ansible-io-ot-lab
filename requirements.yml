@@ -1,6 +1,6 @@
----
+# ---
 # Add this to suppress warnings about collections not being installed 
 # But we have not used it yet, so we can remove it later
-collections:
-  - name: community.general
-  - name: ansible.posix
+# collections:
+# - name: community.general
+# - name: ansible.posix
