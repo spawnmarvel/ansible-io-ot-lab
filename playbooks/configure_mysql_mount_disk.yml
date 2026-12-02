@@ -19,6 +19,7 @@
     - name: Fail if Azure LUN 0 data disk is missing
       ansible.builtin.fail:
         msg: "Critical: Azure data disk at LUN 0 (/dev/disk/azure/scsi1/lun0) not found."
+      # This task will only execute if the Azure LUN 0 symlink does not exist, indicating that the data disk is not present.
       when: not azure_lun_check.stat.exists
 
     - name: Display resolved data disk LUN path
@@ -66,6 +67,7 @@
     - name: Get UUID of the data disk partition
       ansible.builtin.command: "blkid -s UUID -o value /dev/disk/azure/scsi1/lun0-part1"
       register: disk_uuid_output
+      # Indicate that this task does not change the system state
       changed_when: false
 
     - name: Set fact for disk UUID
@@ -110,6 +112,7 @@
     - name: Verify mount point is active after reboot
       ansible.builtin.command: "df -h /data"
       register: mount_check_output
+      # Indicate that this task does not change the system state
       changed_when: false
 
     - name: Display mount verification result

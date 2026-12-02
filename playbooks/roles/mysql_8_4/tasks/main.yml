@@ -30,6 +30,7 @@
   ansible.builtin.service:
     name: mysql
     state: stopped
+  # Note: This task is executed only if the persistent MySQL data directory does not already exist and the default MySQL system database exists, indicating that migration is necessary.
   when: not persistent_mysql_stat.stat.exists and default_mysql_stat.stat.exists
   check_mode: false
 
@@ -41,7 +42,9 @@
     owner: root
     group: root
     mode: '0755'
+  # Note: This task is executed only if the persistent MySQL data directory does not already exist, indicating that migration is necessary.
   when: not persistent_mysql_stat.stat.exists
+  # Note: Setting check_mode to false ensures that this task will create the directory even during a dry run, as it is a prerequisite for the subsequent tasks.
   check_mode: false
 
 - name: Ensure persistent MySQL target directory is absent before migration
@@ -49,7 +52,9 @@
   ansible.builtin.file:
     path: /data/mysql
     state: absent
+  # Note: This task is executed only if the persistent MySQL data directory does not already exist, indicating that migration is necessary.
   when: not persistent_mysql_stat.stat.exists
+  # Note: Setting check_mode to false ensures that this task will remove the directory even during a dry run, as it is a prerequisite for the subsequent tasks.
   check_mode: false
 
 - name: Create persistent MySQL target directory
@@ -60,6 +65,7 @@
     owner: mysql
     group: mysql
     mode: '0750'
+  # Note: This task is executed only if the persistent MySQL data directory does not already exist, indicating that migration is necessary.
   when: not persistent_mysql_stat.stat.exists
   check_mode: false
 
@@ -68,7 +74,9 @@
   ansible.builtin.shell: |
     rsync -av /var/lib/mysql/ /data/mysql/
   when: not persistent_mysql_stat.stat.exists and default_mysql_stat.stat.exists
+  # Note: changed_when is set to true to indicate that this task modifies the system state by migrating data.
   changed_when: true
+  # Note: Setting check_mode to false ensures that this task will perform the migration even during a dry run, as it is a critical operation for setting up persistent storage.
   check_mode: false
 
 - name: Update AppArmor profile to allow access to custom datadir

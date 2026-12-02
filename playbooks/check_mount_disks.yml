@@ -8,8 +8,9 @@
   gather_facts: true
   tasks:
     - name: Gather block device information
-      # Use the shell module to run 'lsblk' command to list block devices and their mount points
-      ansible.builtin.shell: lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS
+      # Use the command module to list block devices and their mount points, sizes, and file system types.
+      # use shell module if you are using a command that requires shell features like pipes or redirection.
+      ansible.builtin.command: lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS
       register: block_devices
       # Indicate that this task does not change the system state
       changed_when: false
