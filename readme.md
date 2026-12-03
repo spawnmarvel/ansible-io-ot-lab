@@ -161,20 +161,20 @@ In Bg we do the job manually, understand the case and document, then apply autom
   - [4. Ansible Vault (Secure Secret Management)](#4-ansible-vault-secure-secret-management)
   - [5. Custom Facts and Block/Rescue Error Handling](#5-custom-facts-and-blockrescue-error-handling)
 - [Let's start Enterprise Ansible Scalability](#lets-start-enterprise-ansible-scalability)
-  - [Playbook deploy\_mysql.yml with Roles --check or limit or hosts:groups](#playbook-deploy_mysqlyml-with-roles---check-or-limit-or-hostsgroups)
+  - [Playbook deploy\_mysql\_zabbix\_8\_4.yml with Roles --check or limit or hosts:groups](#playbook-deploy_mysql_zabbix_8_4yml-with-roles---check-or-limit-or-hostsgroups)
     - [1 Role Directory Structure](#1-role-directory-structure)
-    - [2. playbooks/deploy\_mysql\_check.yml](#2-playbooksdeploy_mysql_checkyml)
-    - [3. playbooks/deploy\_mysql\_for\_zabbix.yml --limit mysql01 --check --diff](#3-playbooksdeploy_mysql_for_zabbixyml---limit-mysql01---check---diff)
+    - [2. playbooks/deploy\_mysql\_avaliable.yml](#2-playbooksdeploy_mysql_avaliableyml)
+    - [3. playbooks/deploy\_mysql\_zabbix\_8\_4.yml --limit mysql01 --check --diff](#3-playbooksdeploy_mysql_zabbix_8_4yml---limit-mysql01---check---diff)
       - [Check AppArmor Reload Task Is Triggered --limit mysql01 --check --diff](#check-apparmor-reload-task-is-triggered---limit-mysql01---check---diff)
       - [Verify mysql as root and zabbix via ssh on localhost](#verify-mysql-as-root-and-zabbix-via-ssh-on-localhost)
-    - [4. playbooks/login\_mysql\_check.yml --limit mysql01 with var zabbix\_password](#4-playbookslogin_mysql_checkyml---limit-mysql01-with-var-zabbix_password)
+    - [4. playbooks/check\_mysql\_zabbix\_and\_admin\_auth.yml --limit mysql01 with var zabbix\_password](#4-playbookscheck_mysql_zabbix_and_admin_authyml---limit-mysql01-with-var-zabbix_password)
   - [playbooks/deploy\_mysql\_for\_zabbix.yml --limit mysql01 Ansible Vault](#playbooksdeploy_mysql_for_zabbixyml---limit-mysql01-ansible-vault)
     - [1. Encrypt Your Variables File (implemented)](#1-encrypt-your-variables-file-implemented)
       - [Option A: Interactive Prompt (Best for Manual Runs) --ask-vault-pass](#option-a-interactive-prompt-best-for-manual-runs---ask-vault-pass)
       - [Option B: Vault Password File (Best for Automation / CI/CD) implemented](#option-b-vault-password-file-best-for-automation--cicd-implemented)
       - [Configure Semaphore with a Vault Password](#configure-semaphore-with-a-vault-password)
 - [Reboot mysql01 and verify all playbooks before install zabbix](#reboot-mysql01-and-verify-all-playbooks-before-install-zabbix)
-  - [deploy\_mysql\_for\_zabbix.yml information on multiple deploy bg1](#deploy_mysql_for_zabbixyml-information-on-multiple-deploy-bg1)
+  - [deploy\_mysql\_zabbix\_8\_4.yml information on multiple deploy bg1](#deploy_mysql_zabbix_8_4yml-information-on-multiple-deploy-bg1)
 - [Azure IAC Bicep for Ansible lab](#azure-iac-bicep-for-ansible-lab)
 - [Azure IaC: Removed all nodes and ran Bicep](#azure-iac-removed-all-nodes-and-ran-bicep)
   - [Test all current playbook 100% coverage](#test-all-current-playbook-100-coverage)
@@ -3104,7 +3104,7 @@ Custom Facts: You can gather environment-specific variables dynamically during t
 
 # Let's start Enterprise Ansible Scalability
 
-## Playbook deploy_mysql.yml with Roles --check or limit or hosts:groups
+## Playbook deploy_mysql_zabbix_8_4.yml with Roles --check or limit or hosts:groups
 
 ### 1 Role Directory Structure
 Create the following directory layout inside your repository root (roles/mysql/):
@@ -3164,18 +3164,18 @@ remote: Compressing objects: 100% (7/7), done.
 # list files and folders
 azureuser@ansiblectr01:~/ansible-io-ot-lab/playbooks$ ls
 configure_apt_proxy.yml  mount_datadrive.yml        roles
-deploy_mysql.yml         mount_datadrive_check.yml  update_apt.yml
+deploy_mysql_zabbix_8_4.yml         mount_datadrive_check.yml  update_apt.yml
 get_linux_version.yml    ping_hosts.yml             verify_firewall_isolation.yml
 ```
 
 The directory structure is fully populated and correctly aligned with the roles/ directory containing your MySQL setup.
 
-### 2. playbooks/deploy_mysql_check.yml
+### 2. playbooks/deploy_mysql_avaliable.yml
 
 Let's run our playbook for check candidate on ubunt 26.04, mysql is shipped default!
 
 ```bash
-ansible-playbook -i inventory/hosts.ini playbooks/deploy_mysql_check.yml
+ansible-playbook -i inventory/hosts.ini playbooks/deploy_mysql_avaliable.yml
 ```
 
 log
@@ -3216,12 +3216,12 @@ To allow remote hosts (such as zabbix01 at 10.68.68.5) to connect to your MySQL 
 
 2. User Privileges: MySQL user accounts must be granted access from remote hosts (either a specific IP like 10.68.68.5, a subnet like 10.68.68.%, or globally via %).
 
-### 3. playbooks/deploy_mysql_for_zabbix.yml --limit mysql01 --check --diff
+### 3. playbooks/deploy_mysql_zabbix_8_4.yml --limit mysql01 --check --diff
 
 
 Run in check mode
 ```bash
-ansible-playbook -i inventory/hosts_azure.ini playbooks/deploy_mysql_for_zabbix.yml --limit mysql01 --check --diff
+ansible-playbook -i inventory/hosts_azure.ini playbooks/deploy_mysql_zabbix_8_4.yml --limit mysql01 --check --diff
 
 
 ```
@@ -3240,7 +3240,7 @@ Now deploy it
 
 ```bash
 
-ansible-playbook -i inventory/hosts.ini playbooks/deploy_mysql_for_zabbix.yml --limit mysql01
+ansible-playbook -i inventory/hosts.ini playbooks/deploy_mysql_zabbix_8_4.yml --limit mysql01
 ```
 log
 
@@ -3290,7 +3290,7 @@ Run deploy_mysql.yml --limit mysql01 --check --diff once to confirm both tasks r
 
 ```bash
 
-ansible-playbook -i inventory/hosts_azure.ini playbooks/deploy_mysql_for_zabbix.yml --limit mysql01 --check --diff
+ansible-playbook -i inventory/hosts_azure.ini playbooks/deploy_mysql_zabbix_8_4.yml --limit mysql01 --check --diff
 ```
 
 ```console
@@ -3330,7 +3330,7 @@ Run deploy_mysql.yml --limit mysql01 without --check --diff next so you confirm 
 
 
 ```bash
-ansible-playbook -i inventory/hosts_azure.ini playbooks/deploy_mysql_for_zabbix.yml --limit mysql01
+ansible-playbook -i inventory/hosts_azure.ini playbooks/deploy_mysql_zabbix_8_4.yml --limit mysql01
 ```
 
 log
@@ -3414,7 +3414,7 @@ mysql: [Warning] Using a password on the command line interface can be insecure.
 ```
 
 
-### 4. playbooks/login_mysql_check.yml --limit mysql01 with var zabbix_password
+### 4. playbooks/check_mysql_zabbix_and_admin_auth.yml --limit mysql01 with var zabbix_password
 
 Let's try to login and verfiy our zabbix user.
 
@@ -3452,15 +3452,15 @@ Now all playbooks can use that password and it works.
 
 ```bash
 # Test deploy and check that is works, it does.
-ansible-playbook -i inventory/hosts.ini playbooks/deploy_mysql_for_zabbix.yml --limit mysql01 --check
+ansible-playbook -i inventory/hosts.ini playbooks/deploy_mysql_zabbix_8_4.yml --limit mysql01 --check
 
 # Run deploy
 
-ansible-playbook -i inventory/hosts.ini playbooks/deploy_mysql_for_zabbix.yml --limit mysql01
+ansible-playbook -i inventory/hosts.ini playbooks/deploy_mysql_zabbix_8_4.yml --limit mysql01
 
 # Now back to verify user
 
-ansible-playbook -i inventory/hosts.ini playbooks/login_mysql_user_zabbix.yml --limit mysql01
+ansible-playbook -i inventory/hosts.ini playbooks/check_mysql_zabbix_and_admin_auth.yml --limit mysql01
 ```
 
 
@@ -3631,7 +3631,7 @@ In the Ansible Semaphore UI, "Login with password" is the correct key type to us
 7. playbooks/deploy_mysql.yml
 8. playbooks/login_mysql_user_zabbix.yml
 
-## deploy_mysql_for_zabbix.yml information on multiple deploy bg1
+## deploy_mysql_zabbix_8_4.yml information on multiple deploy bg1
 
 It if fixed view:
 
