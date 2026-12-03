@@ -81,7 +81,7 @@
         path: "{{ zabbix_conf_backup_output.dest | default(zabbix_server_conf_dest) }}"
         # absent: "Remove the backup file after displaying the result"
         # present: "Ensure the backup file is present on the remote host"
-        state: absent
+        state: present
 
 
     # run it for syntax check
