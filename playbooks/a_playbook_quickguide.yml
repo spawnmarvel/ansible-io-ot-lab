@@ -36,43 +36,38 @@
       # Overrides when a task counts as changed.
       # Use case: Set to false on read-only checks (resolvectl, grep, systemctl is-active);
       # Declarative modules already track changes. Omit changed_when on declarative modules (apt, file, copy, template, service)
-      
+
       # changed_when: false
       # Default when omitted: true for command/shell tasks; module-defined for declarative modules.
 
       # Overrides when a task counts as failed.
       # Use case: Usually omit; set on diagnostic commands where non-zero exit codes do not mean failure. (resolvectl, grep, systemctl is-active)
-      
+
       # failed_when: false
       # Default when omitted: false (task fails on non-zero return code or module error).
 
       # Controls if a task runs normally or simulates changes during check mode (--check).
       # Use case: Set to false on read-only checks when later tasks need real output during --check.
-      
+
       # check_mode: false
       # Default when omitted: false normally; true when running with --check.
 
     # Task to display the result of the backup operation using the registered variable zabbix_conf_backup_output.
     - name: Display zabbix_server.conf backup result
       ansible.builtin.debug:
-        # We now use the registered variable zabbix_conf_backup_output to display the output of the backup task.
-        # Available attributes of the registered variable include:
-        # stdout: The standard output of the command.
-        # stderr: The standard error output of the command.
-        # rc: The return code of the command. 0 = success, non-zero = failure.
-        # stdout_lines / stderr_lines: Output split into a list of lines.
         msg: "Backup changed={{ zabbix_conf_backup_output.changed | default(false) }} dest={{ zabbix_conf_backup_output.dest | default(zabbix_server_conf_dest) }}"
-       # This task will only run if the zabbix_conf_backup_output variable is defined and the backup task has changed the file.
-      when: "{{ zabbix_conf_backup_output is defined and zabbix_conf_backup_output.changed | default(false) }}"
+      # Do not wrap boolean expressions in {{ }} inside 'when:'.
+      when: zabbix_conf_backup_output is defined and zabbix_conf_backup_output.changed | default(false)
 
-
-      # Task to loop over the vars dictionary items and display their key-value pairs.
-    - name: Loop over vars dictionary items
+    # Task to loop over a dedicated list of playbook variables cleanly (avoids the deprecated 'vars' dict).
+    - name: Loop over playbook variables
       ansible.builtin.debug:
-        msg: "{{ item.key }} = {{ item.value }}"
-      loop: "{{ vars | dict2items }}"
-      # This task will only run for specific keys in the vars dictionary, as defined in the when condition.
-      when: item.key in ['playbook_version', 'playbook_release', 'zabbix_server_conf_src', 'zabbix_server_conf_dest']
+        msg: "{{ item.name }} = {{ item.value }}"
+      loop:
+        - { name: "playbook_version", value: "{{ playbook_version }}" }
+        - { name: "playbook_release", value: "{{ playbook_release }}" }
+        - { name: "zabbix_server_conf_src", value: "{{ zabbix_server_conf_src }}"}
+        - { name: "zabbix_server_conf_dest",value: "{{ zabbix_server_conf_dest }}"}
 
     # run it for syntax check
     # ansible-playbook <playbook.yml> --syntax-check
@@ -84,4 +79,4 @@
     # ansible-playbook <playbook.yml> --limit <host>
 
     # run it for all hosts in the inventory defined in the playbook
-    # ansible-playbook <playbook.yml> 
+    # ansible-playbook <playbook.yml>
