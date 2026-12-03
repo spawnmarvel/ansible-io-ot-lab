@@ -15,34 +15,27 @@
   become: true
 
   tasks:
-    - name: Do a DNS query to check resolution
+    - name: Example Do a DNS query to check resolution
       ansible.builtin.shell: resolvectl status | grep 'Current DNS Server'
 
       # Name of variable that will contain task status and module return data.
       register: resolvectl_output
 
-      # Conditional expression that overrides the task's normal 'changed' status.
-      # Use case:
-      # Built-in modules like apt, copy, and template already detect changes on their own,
-      # so you usually only set changed_when on command, shell, or conditional checks.
-      # Read-only checks and diagnostic commands (resolvectl status | grep ..., grep 'DNS=' ...,
-      # ls /etc/netplan, systemctl is-active ...).
+      # Overrides when a task counts as changed.
+      # Use case: Set to false on read-only checks (resolvectl, grep, systemctl is-active);
+      # declarative modules already track changes. Omit changed_when on declarative modules (apt, file, copy, template, service)
       changed_when: false
-      # When omitted, default value is true for command/shell tasks (unless overridden by changed_when).
+      # Default when omitted: true for command/shell tasks; module-defined for declarative modules.
 
-      # Conditional expression that overrides the task's normal 'failed' status.
-      # Use case:
-      # Most of the time, you should not set it,
-      # but it can be useful for diagnostic commands that may return non-zero exit codes even when the system is healthy.
+      # Overrides when a task counts as failed.
+      # Use case: Usually omit; set on diagnostic commands where non-zero exit codes do not mean failure. (resolvectl, grep, systemctl is-active)
       failed_when: false
-      # When omitted, default value is non-zero return code (rc != 0) from the task/command.
+      # Default when omitted: false (task fails on non-zero return code or module error).
 
-      # A boolean that controls if a task is run normally or avoids changes to the target
-      # and tries to report what it would have done (check mode/dry run).
-      # Use case:
-      # Set to false on read-only discovery/check tasks when later tasks need real command output during --check mode.
+      # Controls if a task runs normally or simulates changes during check mode (--check).
+      # Use case: Set to false on read-only checks when later tasks need real output during --check.
       check_mode: false
-      # When omitted, default value is inherited from the play/environment (false by default; true when running with --check).
+      # Default when omitted: false normally; true when running with --check.
 
     - name: Display DNS query result
       ansible.builtin.debug:
