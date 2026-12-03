@@ -21,7 +21,9 @@
     zabbix_server_conf_src: "/etc/zabbix/zabbix_server.conf"
     zabbix_server_conf_dest: "/etc/zabbix/zabbix_server.conf.bak"
 
+  # A list of tasks to be executed on the target hosts. Each task is defined with a name, module, and parameters.
   tasks:
+    # Task to take a backup of the zabbix_server.conf file on the remote host.
     - name: Example Take a backup of zabbix_server.conf on the remote host
       ansible.builtin.copy:
         src: "{{ zabbix_server_conf_src }}"
@@ -50,6 +52,7 @@
       # check_mode: false
       # Default when omitted: false normally; true when running with --check.
 
+    # Task to display the result of the backup operation using the registered variable zabbix_conf_backup_output.
     - name: Display zabbix_server.conf backup result
       ansible.builtin.debug:
         # We now use the registered variable zabbix_conf_backup_output to display the output of the backup task.
@@ -59,7 +62,16 @@
         # rc: The return code of the command. 0 = success, non-zero = failure.
         # stdout_lines / stderr_lines: Output split into a list of lines.
         msg: "Backup changed={{ zabbix_conf_backup_output.changed | default(false) }} dest={{ zabbix_conf_backup_output.dest | default(zabbix_server_conf_dest) }}"
+       # This task will only run if the zabbix_conf_backup_output variable is defined and the backup task has changed the file.
+      when: "{{ zabbix_conf_backup_output is defined and zabbix_conf_backup_output.changed | default(false) }}"
 
+
+      # Task to loop over the vars dictionary items and display their key-value pairs.
+    - name: Loop over vars dictionary items
+      ansible.builtin.debug:
+        msg: "{{ item.key }} = {{ item.value }}"
+      loop: "{{ vars | dict2items }}"
+      when: item.key in ['playbook_version', 'playbook_release', 'zabbix_server_conf_src', 'zabbix_server_conf_dest']
 
     # run it for syntax check
     # ansible-playbook <playbook.yml> --syntax-check
@@ -69,6 +81,6 @@
 
     # run it for a specific host or group of hosts
     # ansible-playbook <playbook.yml> --limit <host>
-    
+
     # run it for all hosts in the inventory defined in the playbook
     # ansible-playbook <playbook.yml> 
