@@ -1,0 +1,6 @@
+---
+# Version: 1.0.0
+# Empty requirements while focusing on ansible.builtin modules.
+
+collections: []
+roles: []
