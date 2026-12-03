@@ -15,7 +15,7 @@ KVM is open source software. The kernel component of KVM is included in mainline
 
 * https://github.com/spawnmarvel/kvm-lab/tree/main
 
-From here and we only focus on:
+From here on and out, we only focus on:
 
 1. Azure Bicep Infrastructure as Code (IaC) tool
 2. Ansible Infrastructure as Code (IaC) tool
