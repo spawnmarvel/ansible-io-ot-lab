@@ -1178,6 +1178,11 @@ ansible-config view
 
 To enable passwordless, secure SSH authentication from your Ansible controller node (ansiblectr01, 10.68.68.4) to your target host (10.68.68.5), you need to generate an SSH key pair on the controller and copy the public key to the remote host.
 
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+
+
 ```bash
 
 azureuser@ansiblectr01
