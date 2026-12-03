@@ -24,6 +24,8 @@ In Bg we do the job manually, understand the case and document, then apply autom
 
 </details>
 
+---
+
 
 > [!NOTE]  
 > Highlights information that users should take into account, even when skimming.
@@ -31,6 +33,8 @@ In Bg we do the job manually, understand the case and document, then apply autom
 
 > [!TIP]
 > Optional information to help a user be more successful.
+
+---
 
 ## Table of content
 - [Ansible stack in Azure Proof of Concept (PoC) for a IT/OT support department](#ansible-stack-in-azure-proof-of-concept-poc-for-a-itot-support-department)
