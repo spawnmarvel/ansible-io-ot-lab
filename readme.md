@@ -22,11 +22,15 @@ Things that we need to investgate and test is marked with bg and a number, bg in
 
 In Bg we do the job manually, understand the case and document, then apply automation with playbooks.
 
+</details>
+
 
 > [!NOTE]  
 > Highlights information that users should take into account, even when skimming.
 
-</details>
+
+> [!TIP]
+> Optional information to help a user be more successful.
 
 ## Table of content
 - [Ansible stack in Azure Proof of Concept (PoC) for a IT/OT support department](#ansible-stack-in-azure-proof-of-concept-poc-for-a-itot-support-department)
