@@ -80,7 +80,7 @@
       ansible.builtin.file:
         path: "{{ zabbix_conf_backup_output.dest | default(zabbix_server_conf_dest) }}"
         # absent: "Remove the backup file after displaying the result"
-        # file: "Ensure the backup file is present on the remote host"
+        # file: "Ensure the backup file is present on the remote host", verify that a regular file already exists at path
         state: file
 
 
