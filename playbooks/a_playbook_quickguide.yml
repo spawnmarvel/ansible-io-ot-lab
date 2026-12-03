@@ -4,45 +4,71 @@
 # This we must remember in playbooks
 # https://docs.ansible.com/projects/ansible/latest/reference_appendices/playbooks_keywords.html
 # A blueprint for keywords used in playbooks, including their descriptions and usage guidelines.
-# Description: Does a DNS query and fetches all places where a DNS may be configured
-- name: Gather and Display DNS Resolution and Netplan Configuration
-  hosts: ot_nodes:idmz_nodes
+# Description: Takes a backup of the Zabbix server configuration file
+- name: Gather and Display Zabbix Server Configuration
+  hosts: zabbix_servers
 
   # A boolean that controls if the play will automatically run the 'setup' task to gather facts for the hosts.
   gather_facts: true
 
   # Boolean that controls if privilege escalation is used or not on Task execution.
   become: true
+  # example variable definitions for the playbook, which can be used in tasks and templates.
+  # before moving them to defaults/main.yml for a role, or group_vars/all.yml for a playbook.
+  vars:
+    playbook_version: "1.0"
+    playbook_release: "quickguide"
+    zabbix_server_conf_src: "/etc/zabbix/zabbix_server.conf"
+    zabbix_server_conf_dest: "/etc/zabbix/zabbix_server.conf.bak"
 
   tasks:
-    - name: Example Do a DNS query to check resolution
-      ansible.builtin.shell: resolvectl status | grep 'Current DNS Server'
+    - name: Example Take a backup of zabbix_server.conf on the remote host
+      ansible.builtin.copy:
+        src: "{{ zabbix_server_conf_src }}"
+        dest: "{{ zabbix_server_conf_dest }}"
+        remote_src: true
 
       # Name of variable that will contain task status and module return data.
-      register: resolvectl_output
+      register: zabbix_conf_backup_output
 
       # Overrides when a task counts as changed.
       # Use case: Set to false on read-only checks (resolvectl, grep, systemctl is-active);
       # Declarative modules already track changes. Omit changed_when on declarative modules (apt, file, copy, template, service)
-      changed_when: false
+      
+      # changed_when: false
       # Default when omitted: true for command/shell tasks; module-defined for declarative modules.
 
       # Overrides when a task counts as failed.
       # Use case: Usually omit; set on diagnostic commands where non-zero exit codes do not mean failure. (resolvectl, grep, systemctl is-active)
-      failed_when: false
+      
+      # failed_when: false
       # Default when omitted: false (task fails on non-zero return code or module error).
 
       # Controls if a task runs normally or simulates changes during check mode (--check).
       # Use case: Set to false on read-only checks when later tasks need real output during --check.
-      check_mode: false
+      
+      # check_mode: false
       # Default when omitted: false normally; true when running with --check.
 
-    - name: Display DNS query result
+    - name: Display zabbix_server.conf backup result
       ansible.builtin.debug:
-        # We now use the registered variable resolvectl_output to display the output of the DNS query.
+        # We now use the registered variable zabbix_conf_backup_output to display the output of the backup task.
         # Available attributes of the registered variable include:
         # stdout: The standard output of the command.
         # stderr: The standard error output of the command.
         # rc: The return code of the command. 0 = success, non-zero = failure.
         # stdout_lines / stderr_lines: Output split into a list of lines.
-        msg: "Resolvectl status {{ resolvectl_output.stdout | default('No match') }}"
+        msg: "Backup changed={{ zabbix_conf_backup_output.changed | default(false) }} dest={{ zabbix_conf_backup_output.dest | default(zabbix_server_conf_dest) }}"
+
+
+    # run it for syntax check
+    # ansible-playbook <playbook.yml> --syntax-check
+
+    # run it for dry run
+    # ansible-playbook <playbook.yml> --check
+
+    # run it for a specific host or group of hosts
+    # ansible-playbook <playbook.yml> --limit <host>
+    
+    # run it for all hosts in the inventory defined in the playbook
+    # ansible-playbook <playbook.yml> 
