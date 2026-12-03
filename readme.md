@@ -15,15 +15,6 @@ KVM is open source software. The kernel component of KVM is included in mainline
 
 * https://github.com/spawnmarvel/kvm-lab/tree/main
 
-<details>
-<summary>BG</summary>
-
-Things that we need to investgate and test is marked with bg and a number, bg information can be found in the bg folder.
-
-In Bg we do the job manually, understand the case and document, then apply automation with playbooks.
-
-</details>
-
 ---
 
 
@@ -33,6 +24,17 @@ In Bg we do the job manually, understand the case and document, then apply autom
 
 > [!TIP]
 > Optional information to help a user be more successful.
+
+---
+
+<details>
+<summary>BG</summary>
+
+Things that we need to investgate and test is marked with bg and a number, bg information can be found in the bg folder.
+
+In Bg we do the job manually, understand the case and document, then apply automation with playbooks.
+
+</details>
 
 ---
 
