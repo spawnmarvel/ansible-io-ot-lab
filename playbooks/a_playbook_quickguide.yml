@@ -28,6 +28,8 @@
       ansible.builtin.copy:
         src: "{{ zabbix_server_conf_src }}"
         dest: "{{ zabbix_server_conf_dest }}"
+        # remote_src: true indicates that the source file is on the remote host, not the control machine.
+        # rempote_src: false indicates that the source file is on the control machine and will be copied to the remote host.
         remote_src: true
 
       # Name of variable that will contain task status and module return data.
@@ -37,19 +39,19 @@
       # Use case: Set to false on read-only checks (resolvectl, grep, systemctl is-active);
       # Declarative modules already track changes. Omit changed_when on declarative modules (apt, file, copy, template, service)
 
-      # changed_when: false
+      # # changed_when: false
       # Default when omitted: true for command/shell tasks; module-defined for declarative modules.
 
       # Overrides when a task counts as failed.
       # Use case: Usually omit; set on diagnostic commands where non-zero exit codes do not mean failure. (resolvectl, grep, systemctl is-active)
 
-      # failed_when: false
+      # # failed_when: false
       # Default when omitted: false (task fails on non-zero return code or module error).
 
       # Controls if a task runs normally or simulates changes during check mode (--check).
       # Use case: Set to false on read-only checks when later tasks need real output during --check.
 
-      # check_mode: false
+      # # check_mode: false
       # Default when omitted: false normally; true when running with --check.
 
     # Task to display the result of the backup operation using the registered variable zabbix_conf_backup_output.
@@ -57,6 +59,8 @@
       ansible.builtin.debug:
         msg: "Backup changed={{ zabbix_conf_backup_output.changed | default(false) }} dest={{ zabbix_conf_backup_output.dest | default(zabbix_server_conf_dest) }}"
       # Do not wrap boolean expressions in {{ }} inside 'when:'.
+      # This when condition checks if the zabbix_conf_backup_output variable is defined 
+      # and if the backup operation resulted in a change (i.e., the backup was created or updated).
       when: zabbix_conf_backup_output is defined and zabbix_conf_backup_output.changed | default(false)
 
     # Task to loop over a dedicated list of playbook variables cleanly (avoids the deprecated 'vars' dict).
