@@ -69,6 +69,8 @@
         - { name: "zabbix_server_conf_src", value: "{{ zabbix_server_conf_src }}"}
         - { name: "zabbix_server_conf_dest",value: "{{ zabbix_server_conf_dest }}"}
 
+
+
     # run it for syntax check
     # ansible-playbook <playbook.yml> --syntax-check
 
