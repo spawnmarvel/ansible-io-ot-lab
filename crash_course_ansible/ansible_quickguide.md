@@ -20,7 +20,7 @@
     - [Ansible Galaxy](#ansible-galaxy)
     - [How to Check and Install a Collection When You Only Have ansible-core](#how-to-check-and-install-a-collection-when-you-only-have-ansible-core)
   - [Getting Started with Ansible: A Beginner’s Guide](#getting-started-with-ansible-a-beginners-guide)
-  - [Install](#install)
+  - [Install ansible-core and basic collections](#install-ansible-core-and-basic-collections)
   - [Inventory](#inventory)
   - [SSH key-based authentication](#ssh-key-based-authentication)
   - [Configuration file ansible.cfg](#configuration-file-ansiblecfg)
@@ -211,7 +211,7 @@ ansible-galaxy collection install ./community-general-*.tar.gz
 https://docs.ansible.com/projects/ansible-core/2.13/getting_started/index.html
 
 
-## Install
+## Install ansible-core and basic collections
 
 
 ```bash
@@ -251,6 +251,8 @@ ansible.posix                            2.2.2
 ansible.utils                            6.1.1
 ansible.windows                          3.8.0
 ```
+
+What requirements.yml does separately: requirements.yml (and Semaphore's requirements.yml_collection.md5 / requirements.yml_role.md5 tracking) is for extra collections or roles downloaded via ansible-galaxy beyond what apt already installed.
 
 ## Inventory
 
