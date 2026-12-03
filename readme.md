@@ -22,6 +22,10 @@ Things that we need to investgate and test is marked with bg and a number, bg in
 
 In Bg we do the job manually, understand the case and document, then apply automation with playbooks.
 
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+
 </details>
 
 ## Table of content
