@@ -10,3 +10,6 @@
 9. Follow readme.md
 10. Make role of deploy_zabbix_server_proxy_7.yml
 11. 
+12.
+13.
+14.
