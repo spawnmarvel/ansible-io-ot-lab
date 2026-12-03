@@ -13,6 +13,12 @@
   - [Managing Windows hosts with Ansible](#managing-windows-hosts-with-ansible)
     - [What is WinRM?](#what-is-winrm)
     - [WinRM Setup 5985/86 or 22 OpenSSH](#winrm-setup-598586-or-22-openssh)
+  - [Install ansible-core and basic collections](#install-ansible-core-and-basic-collections)
+  - [Ansible windows modules](#ansible-windows-modules)
+  - [Set up connections to windows](#set-up-connections-to-windows)
+- [Windows playbooks](#windows-playbooks)
+  - [ping\_windows.yml](#ping_windowsyml)
+  - [configure\_log\_tracking\_windows.yml](#configure_log_tracking_windowsyml)
 
 
 
@@ -136,3 +142,64 @@ You can add a HTTPS listener with a self signed certificate, read more at the li
 
 
 * https://docs.ansible.com/projects/ansible/latest/os_guide/intro_windows.html
+
+## Install ansible-core and basic collections
+
+We ran:
+
+```bash
+azureuser@ansiblectr01
+
+sudo apt update
+sudo apt install software-properties-common
+sudo add-apt-repository --yes --update ppa:ansible/ansible
+sudo apt install ansible
+
+# install
+sudo apt install ansible
+
+# check v
+ansible --version
+
+
+# list collections
+ansible-galaxy collection list
+
+
+```
+
+Yes—when you install the ansible meta-package from ppa:ansible/ansible via apt, you get ansible-core (which includes ansible.builtin) plus a curated bundle of popular collections (such as ansible.posix, community.general, and others) shipped by the ansible package.
+
+There are many
+
+```console
+
+Collection                               Version
+---------------------------------------- -------
+amazon.aws                               11.4.0
+ansible.mariadb                          6.0.2
+ansible.mysql                            5.2.0
+ansible.netcommon                        8.7.1
+ansible.posix                            2.2.2
+ansible.utils                            6.1.1
+ansible.windows                          3.8.0
+```
+
+So we deault have ansible.windows.
+
+## Ansible windows modules
+
+1.  
+2.  
+3. 
+
+## Set up connections to windows
+
+# Windows playbooks
+
+
+## ping_windows.yml
+
+
+## configure_log_tracking_windows.yml
+
