@@ -149,7 +149,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
       - [We can add prompts to semaphore later, let's continue cli](#we-can-add-prompts-to-semaphore-later-lets-continue-cli)
   - [3. Restart mysql01 and verify datadisk](#3-restart-mysql01-and-verify-datadisk)
   - [4. Run the mount\_datadrive\_for\_mysql\_azure.yml with boot step](#4-run-the-mount_datadrive_for_mysql_azureyml-with-boot-step)
-    - [Re run the ount\_datadrive\_for\_mysql\_azure\_collections.yml](#re-run-the-ount_datadrive_for_mysql_azure_collectionsyml)
+    - [Re run the mount\_datadrive\_for\_mysql\_azure\_collections.yml](#re-run-the-mount_datadrive_for_mysql_azure_collectionsyml)
     - [The output from blkid and findmnt confirms that your storage configuration is working exactly as designed to handle Azure's device letter shuffling.](#the-output-from-blkid-and-findmnt-confirms-that-your-storage-configuration-is-working-exactly-as-designed-to-handle-azures-device-letter-shuffling)
 - [Set up github integration on ansiblectr01 for git pull origin main](#set-up-github-integration-on-ansiblectr01-for-git-pull-origin-main)
 - [Update Semaphore to use ansible-io-ot-lab and not io\_io\_lab folder](#update-semaphore-to-use-ansible-io-ot-lab-and-not-io_io_lab-folder)
@@ -180,7 +180,7 @@ In Bg we do the job manually, understand the case and document, then apply autom
   - [Test all current playbook 100% coverage](#test-all-current-playbook-100-coverage)
 - [Playbook deploy\_zabbix.yml --check or limit --syntax-check](#playbook-deploy_zabbixyml---check-or-limit---syntax-check)
   - [Requirements zabbix 7.0 LTS](#requirements-zabbix-70-lts)
-  - [experiments/deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check using vars](#experimentsdeploy_zabbix_server_no_roleyml---check-or-limit---syntax-check-using-vars)
+  - [test/deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check using vars](#testdeploy_zabbix_server_no_roleyml---check-or-limit---syntax-check-using-vars)
   - [Use socat on ansiblectr01 (your jump/control host) and vist zabbix welcome](#use-socat-on-ansiblectr01-your-jumpcontrol-host-and-vist-zabbix-welcome)
     - [socat must be started every time](#socat-must-be-started-every-time)
   - [deploy\_zabbix\_server.yml --check or limit --syntax-check](#deploy_zabbix_serveryml---check-or-limit---syntax-check)
@@ -1553,6 +1553,9 @@ Now we have more output for time and date and more.
 
 ### We could do it with Ansible playbook also/ this is manual install to get to know it
 
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+
 To install Ansible Semaphore (a modern UI for Ansible) on your ansiblectr01 node, you can run Semaphore as a systemd service backed by a database (such as SQLite, which is lightweight and ideal for standalone controller nodes).
 
 ```bash
@@ -1986,6 +1989,9 @@ ansible_python_interpreter=auto_silent
 
 ### Add ssh keys for new hosts
 
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+
 ```bash
 
 # Copy SSH Public Key to mysql01
@@ -2318,6 +2324,9 @@ Playbook run took 0 days, 0 hours, 0 minutes, 1 seconds
 ```
 
 # Manually attach a data disk to a Linux VM UUID
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
 
 This step is very risky to automate, we muste make sure that.
 
@@ -2766,7 +2775,10 @@ Fail if Azure LUN 0 data disk is missing ---------------------------------------
 PLAYBOOK RECAP *********************************************************************************************************
 ```
 
-### Re run the ount_datadrive_for_mysql_azure_collections.yml
+### Re run the mount_datadrive_for_mysql_azure_collections.yml
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
 
 Now there will be no changes when we run it.
 
@@ -2914,7 +2926,12 @@ Settings in Ui
 
 # Pause and inspect all playbooks with comments
 
-At this point we have done many things, lest.
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+
+
+At this point we have done many things, let's:
+
 
 1. Comment all our playbooks
 2. Understand all functions we have used
@@ -2923,7 +2940,7 @@ We update the quickguides/ansible_quickguide for this
 
 # Introduction to Enterprise Ansible Scalability
 
-Ok, we have done a lot, let's sti back for some moments and recap and go into the right direction.
+Ok, we have done a lot, let's sit back for some moments and recap and go into the right direction.
 
 Up to this point, our proof-of-concept has relied on flat, linear playbooks containing tasks and inline variables. 
 
@@ -2932,6 +2949,10 @@ While this is efficient for bootstrapping and basic operations (like updating pa
 Before diving into the full software stack deployment, adopting core enterprise Ansible patterns—specifically Roles, Templates, Handlers, and Vault—will keep your code clean, modular, and maintainable.
 
 ## 1. Ansible Roles (Modular Structure)
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+
 
 Instead of cramming every task for MySQL or Zabbix into a single massive playbook, Ansible Roles allow you to break your automation down into logical, reusable directory structures.
 
@@ -3717,7 +3738,10 @@ set global log_bin_trust_function_creators = 0;
 * https://www.zabbix.com/download?zabbix=7.0&os_distribution=ubuntu&os_version=26.04&components=server_frontend_agent_2&db=mysql&ws=apache
 
 
-## experiments/deploy_zabbix_server_no_role.yml --check or limit --syntax-check using vars
+## test/deploy_zabbix_server_no_role.yml --check or limit --syntax-check using vars
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
 
 With mysql01 fully deployed, hardened, and pre-seeded with the Zabbix database and remote user privileges, your database backend is completely ready for the Zabbix server and proxy nodes.
 
@@ -3890,6 +3914,9 @@ active
 ## Use socat on ansiblectr01 (your jump/control host) and vist zabbix welcome
 
 ### socat must be started every time
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
 
 Yes—running socat in your terminal like that is temporary. It stops as soon as you press Ctrl+C, close the SSH session, or reboot ansiblectr01, so you have to start it again whenever you want to check Zabbix via that relay.
 
