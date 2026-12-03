@@ -235,6 +235,8 @@ ansible-galaxy collection list
 
 ```
 
+Yes—when you install the ansible meta-package from ppa:ansible/ansible via apt, you get ansible-core (which includes ansible.builtin) plus a curated bundle of popular collections (such as ansible.posix, community.general, and others) shipped by the ansible package.
+
 There are many
 
 ```console
