@@ -180,11 +180,13 @@ In Bg we do the job manually, understand the case and document, then apply autom
   - [Test all current playbook 100% coverage](#test-all-current-playbook-100-coverage)
 - [Playbook deploy\_zabbix.yml --check or limit --syntax-check](#playbook-deploy_zabbixyml---check-or-limit---syntax-check)
   - [Requirements zabbix 7.0 LTS](#requirements-zabbix-70-lts)
-  - [test/deploy\_zabbix\_server\_no\_role.yml --check or limit --syntax-check using vars](#testdeploy_zabbix_server_no_roleyml---check-or-limit---syntax-check-using-vars)
+  - [test/deploy\_zabbix\_server\_no\_role\_no\_vault\_7.yml --check or limit --syntax-check using vars](#testdeploy_zabbix_server_no_role_no_vault_7yml---check-or-limit---syntax-check-using-vars)
   - [Use socat on ansiblectr01 (your jump/control host) and vist zabbix welcome](#use-socat-on-ansiblectr01-your-jumpcontrol-host-and-vist-zabbix-welcome)
     - [socat must be started every time](#socat-must-be-started-every-time)
-  - [deploy\_zabbix\_server.yml --check or limit --syntax-check](#deploy_zabbix_serveryml---check-or-limit---syntax-check)
+  - [test/deploy\_zabbix\_server\_proxy\_no\_role\_no\_vault\_7.yml --check or limit --syntax-check using vars](#testdeploy_zabbix_server_proxy_no_role_no_vault_7yml---check-or-limit---syntax-check-using-vars)
   - [configure\_https\_apache2\_zabbix.yml --check or limit --syntax-check](#configure_https_apache2_zabbixyml---check-or-limit---syntax-check)
+  - [deploy\_zabbix\_server\_7.yml --check or limit --syntax-check](#deploy_zabbix_server_7yml---check-or-limit---syntax-check)
+  - [deploy\_zabbix\_server\_proxy\_7.yml --check or limit --syntax-check](#deploy_zabbix_server_proxy_7yml---check-or-limit---syntax-check)
 - [Optimize Linux playbooks](#optimize-linux-playbooks)
 - [Windows new project ansible-io-ot-lab-windows](#windows-new-project-ansible-io-ot-lab-windows)
 
@@ -3740,7 +3742,7 @@ set global log_bin_trust_function_creators = 0;
 * https://www.zabbix.com/download?zabbix=7.0&os_distribution=ubuntu&os_version=26.04&components=server_frontend_agent_2&db=mysql&ws=apache
 
 
-## test/deploy_zabbix_server_no_role.yml --check or limit --syntax-check using vars
+## test/deploy_zabbix_server_no_role_no_vault_7.yml --check or limit --syntax-check using vars
 
 > [!NOTE]  
 > Highlights information that users should take into account, even when skimming.
@@ -3762,7 +3764,7 @@ cd ansible-io-ot-lab/
 
 # if the play is ok, remove --check with --diff and or --limit, --syntax-check
 
-ansible-playbook -i inventory/hosts.ini playbooks/test/deploy_zabbix_server_no_role_no_vault.yml
+ansible-playbook -i inventory/hosts.ini playbooks/test/deploy_zabbix_server_no_role_no_vault_7.yml
 
 ```
 
@@ -3868,7 +3870,7 @@ cd ansible-io-ot-lab/
 
 # if the play is ok, remove --check with --diff and or --limit, --syntax-check
 
-ansible-playbook -i inventory/hosts.ini playbooks/test/deploy_zabbix_server_no_role_no_vault.yml
+ansible-playbook -i inventory/hosts.ini playbooks/test/deploy_zabbix_server_no_role_no_vault_7.yml
 
 ```
 
@@ -3957,8 +3959,29 @@ Configure zabbix in the gui and voila!
 ![zabbix_up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_up.png)
 
 
+## test/deploy_zabbix_server_proxy_no_role_no_vault_7.yml --check or limit --syntax-check using vars
 
-## deploy_zabbix_server.yml --check or limit --syntax-check
+```bash
+
+azureuser@ansiblectr01:
+
+cd ansible-io-ot-lab/
+
+cd playbooks/roles/zabbix_server/
+ls
+defaults  handlers  tasks  templates
+
+# if the play is ok, remove --check with --diff and or --limit, --syntax-check
+
+ansible-playbook -i inventory/hosts.ini playbooks/test/deploy_zabbix_server_proxy_no_role_no_vault_7.yml
+
+```
+
+## configure_https_apache2_zabbix.yml --check or limit --syntax-check
+
+
+
+## deploy_zabbix_server_7.yml --check or limit --syntax-check
 
 Yes—all three parts can be automated with Ansible: the web frontend config file, the initial setup flag, and Zabbix users/passwords.
 
@@ -3982,7 +4005,29 @@ ansible-playbook -i inventory/hosts.ini playbooks/deploy_zabbix_server.yml
 
 ```
 
-## configure_https_apache2_zabbix.yml --check or limit --syntax-check
+## deploy_zabbix_server_proxy_7.yml --check or limit --syntax-check
+
+
+Now lets make a role where we do all steps in role.
+
+Use roles/zabbix_server
+
+```bash
+
+azureuser@ansiblectr01:
+
+cd ansible-io-ot-lab/
+
+cd playbooks/roles/zabbix_server/
+ls
+defaults  handlers  tasks  templates
+
+# if the play is ok, remove --check with --diff and or --limit, --syntax-check
+
+ansible-playbook -i inventory/hosts.ini playbooks/deploy_zabbix_server_proxy.yml
+
+```
+
 
 # Optimize Linux playbooks
 
