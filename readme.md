@@ -3533,7 +3533,9 @@ Encryption successful
 ```
 
 
-(Note: Ensure .vault_pass.txt is added to your .gitignore so it never gets committed to source control).
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+> Ensure .vault_pass.txt is added to your .gitignore so it never gets committed to source control.
 
 ![ignore](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ignore.png)
 
