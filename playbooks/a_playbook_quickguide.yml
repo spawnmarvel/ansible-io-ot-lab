@@ -71,6 +71,7 @@
       ansible.builtin.debug:
         msg: "{{ item.key }} = {{ item.value }}"
       loop: "{{ vars | dict2items }}"
+      # This task will only run for specific keys in the vars dictionary, as defined in the when condition.
       when: item.key in ['playbook_version', 'playbook_release', 'zabbix_server_conf_src', 'zabbix_server_conf_dest']
 
     # run it for syntax check
