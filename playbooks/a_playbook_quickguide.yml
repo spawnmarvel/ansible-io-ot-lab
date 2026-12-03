@@ -76,7 +76,7 @@
     # Task to remove the backup file after displaying the result, ensuring that the backup does not persist on the remote host.
     # This is just to show changed status for each run of the playbook, and to avoid leaving backup files on the remote host.
     # If you change to present, the backup file will remain on the remote host after the playbook runs and the next run will not show changed status.
-    - name: Remove the backup file after displaying the result
+    - name: Remove or keep the backup file after displaying the result
       ansible.builtin.file:
         path: "{{ zabbix_conf_backup_output.dest | default(zabbix_server_conf_dest) }}"
         # absent: "Remove the backup file after displaying the result"
