@@ -18,6 +18,8 @@ KVM is open source software. The kernel component of KVM is included in mainline
 ---
 
 
+Notes and tips is marked:
+
 > [!NOTE]  
 > Highlights information that users should take into account, even when skimming.
 
@@ -36,6 +38,10 @@ In Bg we do the job manually, understand the case and document, then apply autom
 
 </details>
 
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+> Names for the playbooks may change throughout this tutorial.
 ---
 
 ## Table of content
