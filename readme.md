@@ -21,7 +21,7 @@ From here on and out, we only focus on:
 2. Ansible Infrastructure as Code (IaC) tool
 3. POC for IT/OT support department with a datacenter
 4. Deploy monitoring stack
-5. Do day 2 operations as easy as poosible
+5. Do day 2 operations as easy as posible for Linux and Windows
 
 ---
 
