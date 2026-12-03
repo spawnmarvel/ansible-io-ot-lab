@@ -23,7 +23,7 @@
 
       # Overrides when a task counts as changed.
       # Use case: Set to false on read-only checks (resolvectl, grep, systemctl is-active);
-      # declarative modules already track changes. Omit changed_when on declarative modules (apt, file, copy, template, service)
+      # Declarative modules already track changes. Omit changed_when on declarative modules (apt, file, copy, template, service)
       changed_when: false
       # Default when omitted: true for command/shell tasks; module-defined for declarative modules.
 
