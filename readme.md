@@ -31,16 +31,20 @@ Notes and tips is marked:
 
 
 > [!NOTE]  
-> Highlights information that users should take into account, even when skimming.
+> First note:
 > Names for the playbooks may change throughout this tutorial.
 ---
 
 <details>
-<summary>BG</summary>
+<summary>BG: Background</summary>
 
 Things that we need to investgate and test is marked with bg and a number, bg information can be found in the bg folder.
 
-In Bg we do the job manually, understand the case and document, then apply automation with playbooks.
+In Bg we do the following:
+
+1. Do the job manually
+2. Understand the case and document
+3. Then apply automation with playbooks.
 
 </details>
 

@@ -4,17 +4,21 @@
 
 - [BG](#bg)
   - [Table of content](#table-of-content)
-  - [bg](#bg-1)
+  - [bg background](#bg-background)
   - [bg 1 deploy\_mysql.yml information on multiple deploy](#bg-1-deploy_mysqlyml-information-on-multiple-deploy)
     - [Playbooks bg1](#playbooks-bg1)
   - [bg2](#bg2)
 
 
-## bg
+## bg background
 
 Things that we need to investgate and test is marked with bg and a number.
 
-In Bg we do the job manually, understand the case and document, then apply automation with playbooks.
+In Bg we do the following:
+
+1. Do the job manually
+2. Understand the case and document
+3. Then apply automation with playbooks.
 
 ## bg 1 deploy_mysql.yml information on multiple deploy 
 
