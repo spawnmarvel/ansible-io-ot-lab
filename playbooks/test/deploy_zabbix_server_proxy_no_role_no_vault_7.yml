@@ -29,21 +29,21 @@
     zabbix_proxy_mode: "0"
 
   tasks:
-    # 1: Check if the zabbix-proxy_sqlite3 package is already installed on the target hosts to avoid unnecessary reinstallation.
-    - name: Check if zabbix-proxy_sqlite3 is installed
+    # 1: Check if the zabbix-proxy-sqlite3 package is already installed on the target hosts to avoid unnecessary reinstallation.
+    - name: Check if zabbix-proxy-sqlite3 is installed
       ansible.builtin.package_facts:
-        # Gather package facts to check if the zabbix-proxy_sqlite3 package is installed on the target hosts.
+        # Gather package facts to check if the zabbix-proxy-sqlite3 package is installed on the target hosts.
         # This module collects information about installed packages, which can be used to determine the installation status of specific packages.
         # It does not know anything about "zabbix" in particular—package_facts simply pulls the entire list of installed packages into ansible_facts.packages.
         manager: auto
 
-    # 2: Print the installation status of the zabbix-proxy_sqlite3 package to provide feedback on whether the package is already installed or needs to be installed.
-    - name: Print zabbix-proxy_sqlite3 package installation status
+    # 2: Print the installation status of the zabbix-proxy-sqlite3 package to provide feedback on whether the package is already installed or needs to be installed.
+    - name: Print zabbix-proxy-sqlite3 package installation status
       ansible.builtin.debug:
-        # and then your expression ('zabbix-proxy_sqlite3' in ansible_facts.packages) checks whether a
-        # package literally named zabbix-proxy_sqlite3 is in that dictionary.
+        # and then your expression ('zabbix-proxy-sqlite3' in ansible_facts.packages) checks whether a
+        # package literally named zabbix-proxy-sqlite3 is in that dictionary.
         # you can check on zabbix server, dpkg -l | grep -i zabbix
-        msg: "Zabbix proxy sqlite3 package is installed: {{ 'zabbix-proxy_sqlite3' in ansible_facts.packages }}"
+        msg: "Zabbix proxy sqlite3 package is installed: {{ 'zabbix-proxy-sqlite3' in ansible_facts.packages }}"
 
     # 3: Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
     - name: Get the latest zabbix package and download on ansible control node
