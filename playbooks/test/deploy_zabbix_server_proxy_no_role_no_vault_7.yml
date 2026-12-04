@@ -27,6 +27,7 @@
     zabbix_proxy_path_db: "/var/lib/zabbix/zabbix_proxy.db"
     # zabbix_proxy_mode: "0"  # 0 for active, 1 for passive
     zabbix_proxy_mode: "0"
+    zabbix_proxy_config_file: "/etc/zabbix/zabbix_proxy.conf"
 
   tasks:
     # 1: Check if the zabbix-proxy-sqlite3 package is already installed on the target hosts to avoid unnecessary reinstallation.
@@ -55,10 +56,10 @@
       run_once: true
       become: false
       delegate_to: localhost
-      # The task will only run if the zabbix-proxy_sqlite3 package is not already installed on the target hosts, as determined by the previous package_facts check.
+      # The task will only run if the zabbix-proxy-sqlite3 package is not already installed on the target hosts, as determined by the previous package_facts check.
       # In --check mode, ansible.builtin.get_url simulates making the change
       # and reports changed without actually downloading the .deb file to /tmp/ on localhost.
-      when: "'zabbix-proxy_sqlite3' not in ansible_facts.packages"
+      when: "'zabbix-proxy-sqlite3' not in ansible_facts.packages"
 
     # 4: Copy the downloaded Zabbix package from the Ansible control node to the /tmp/ directory on the target hosts.
     - name: Copy the zabbix package to the target host on /tmp
@@ -71,7 +72,7 @@
       # Fine for a single host like zabbix01, though if zabbix_servers ever has multiple hosts, omitting run_once:
       # true ensures every host in the group gets the .deb copied to it.
       run_once: true
-      when: "'zabbix-proxy_sqlite3' not in ansible_facts.packages and not ansible_check_mode"
+      when: "'zabbix-proxy-sqlite3' not in ansible_facts.packages and not ansible_check_mode"
 
     # 5: Install the Zabbix package on the target hosts using the apt module, which handles package installation and dependency resolution.
     - name: Install the zabbix package on the target host with apt deb
@@ -79,7 +80,7 @@
         deb: /tmp/{{ zabbix_release_deb }}
         # sudo apt update
         update_cache: true
-      when: "'zabbix-proxy_sqlite3' not in ansible_facts.packages and not ansible_check_mode"
+      when: "'zabbix-proxy-sqlite3' not in ansible_facts.packages and not ansible_check_mode"
 
     # 6: Install all required packages for Zabbix 7.0 LTS
     - name: install all packets for zabbix 7.0 LTS
@@ -91,7 +92,7 @@
       # 7 Configure the Zabbix server proxy configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
     - name: Configure zabbix server proxy configuration file with database connection details
       ansible.builtin.lineinfile:
-        path: {{ zabbix_config_file }}
+        path: "{{ zabbix_proxy_config_file }}"
          # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#), 
         # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=). 
         # This allows the task to update existing configuration lines or uncomment them if they are commented out.
@@ -104,6 +105,8 @@
         - { key: "DBName", value: "{{ zabbix_proxy_path_db }}" }
       # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
       when: not ansible_check_mode
+      # Add notify: Restart zabbix-proxy to your lineinfile task that updates /etc/zabbix/zabbix_server.conf so it only restarts when the file changes.
+      notify: Restart zabbix-proxy
 
     # 8: Set ownership and permissions for the Zabbix proxy path to ensure that the Zabbix user has the necessary access to the directory.
     - name: Set ownership and permissions for zabbix_proxy path
@@ -131,6 +134,7 @@
     - name: Start Zabbix server proxy agent processes
       ansible.builtin.service:
         name: "{{ item }}"
+        # does not restart zabbix-proxy or zabbix-agent2 if already running, just ensures they are started and enabled on boot, we add notify above in config steps to restart if config changes
         state: started
         enabled: true
       loop:

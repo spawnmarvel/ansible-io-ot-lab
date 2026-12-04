@@ -205,6 +205,10 @@
         - { key: "DBUser", value: "{{ zabbix_db_user }}" }
         - { key: "DBPassword", value: "{{ zabbix_db_password }}" }
         - { key: "LogFileSize", value: "{{ zabbix_log_file_size }}" }
+      # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
+      when: not ansible_check_mode
+      # Add notify: Restart zabbix-server to your lineinfile task that updates /etc/zabbix/zabbix_server.conf so it only restarts when the file changes.
+      notify: Restart zabbix-server
 
     # 15: On Ubuntu 26.04 with zabbix-apache-conf and php8.5-fpm, apache2 typically fails due to a config syntax error
     # run on zabbix01, sudo apache2ctl configtest, and you will see the error:
@@ -232,6 +236,7 @@
     - name: Start Zabbix server and agent processes
       ansible.builtin.service:
         name: "{{ item }}"
+        # does not restart apache2 or php8.5-fpm if already running, just ensures they are started and enabled on boot, we add notify above in config steps to restart if config changes
         state: started
         enabled: true
       loop:
