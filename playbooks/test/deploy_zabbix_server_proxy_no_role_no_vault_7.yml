@@ -113,6 +113,8 @@
         group: zabbix
         mode: "0750"
         recursive: true
+      # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
+      when: not ansible_check_mode
 
     # 9: Set ownership and permissions for the Zabbix proxy configuration file to ensure that the Zabbix user can read and write to the configuration file.
     - name: Set permission for zabbix proxy.conf file
@@ -121,6 +123,8 @@
         owner: zabbix
         group: zabbix
         mode: "0644"
+      # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
+      when: not ansible_check_mode
 
     # this will go to handler/main.yml
     # 10: Start the Zabbix server proxy and Zabbix agent services
@@ -132,5 +136,7 @@
       loop:
         - zabbix-proxy
         - zabbix-agent2
+      # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
+      when: not ansible_check_mode
 
     #- name: Go to the Zabbix web interface and complete the setup wizard for adding proxy, yea
