@@ -34,6 +34,7 @@
     zabbix_db_host: "10.68.68.6"
     zabbix_db_name: "zabbix"
     zabbix_db_user: "zabbix"
+    zabbix_log_file_size: "100"
     zabbix_db_password: "ZabbixSecurePassword123!"
     mysql_admin_user: "admin"
     mysql_admin_password: "SecureLabRootPassword567!"
@@ -200,6 +201,7 @@
         - { key: "DBName", value: "{{ zabbix_db_name }}" }
         - { key: "DBUser", value: "{{ zabbix_db_user }}" }
         - { key: "DBPassword", value: "{{ zabbix_db_password }}" }
+        - { key: "LogFileSize", value: "{{ zabbix_log_file_size }}" }
 
     # 15: On Ubuntu 26.04 with zabbix-apache-conf and php8.5-fpm, apache2 typically fails due to a config syntax error
     # run on zabbix01, sudo apache2ctl configtest, and you will see the error:
