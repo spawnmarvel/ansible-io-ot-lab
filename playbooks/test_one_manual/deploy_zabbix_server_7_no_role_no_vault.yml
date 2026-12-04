@@ -252,12 +252,13 @@
         - apache2
         - php8.5-fpm
 
+
     - name: Print manual Zabbix frontend setup instructions
       ansible.builtin.debug:
-      msg:
-        - "Complete Zabbix 7.0 web setup at: http://{{ inventory_hostname }}:8080/zabbix (or http://{{ ansible_default_ipv4.address }}/zabbix)"
-        - "Database host: {{ zabbix_db_host }} | DB name: {{ zabbix_db_name }}"
-        - "Database user: {{ zabbix_db_user }} | DB password: {{ zabbix_db_password }}"
-        - "Database port: 3306"
-        - "TLS options: unchecked unless using DB TLS "
-        - "Default login after wizard: Admin / zabbix"
+        msg:
+          - "Complete Zabbix 7.0 web setup at: http://{{ inventory_hostname }}:8080/zabbix (or http://{{ ansible_default_ipv4.address }}/zabbix)"
+          - "Database host: {{ zabbix_db_host }} | DB name: {{ zabbix_db_name }}"
+          - "Database user: {{ zabbix_db_user }} | DB password: {{ zabbix_db_password }}"
+          - "Database port: 3306"
+          - "TLS options: unchecked unless using DB TLS "
+          - "Default login after wizard: Admin / zabbix"
