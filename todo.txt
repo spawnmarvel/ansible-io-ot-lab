@@ -23,7 +23,13 @@ wait, do above before go here.
 18. Make role of deploy_zabbix_server_7_standalone_guided_setup.yml = 
 19. Follow readme.md
 20. Make role of deploy_zabbix_server_proxy_7_standalone_guided_setup.yml = 
-21. 
-22.
-23.
-24.
+21. Then we are done = 
+22. Create readme for ansiblectr01_setup, install ansible, apt cacher ng, create ansible user for host = 
+22.2 Add ansible bicep for that particular vm so we dont mix them = 
+22.3 Explain socat also = 
+23. Tear down all = 
+24. Create new from bicep = 
+25. Verify setup for monitoring
+
+Then
+26. Windows
