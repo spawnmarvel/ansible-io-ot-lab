@@ -1,9 +1,9 @@
 
 1. Follow readme.md = ok
-2. Fix comments in test/deploy_zabbix_server_no_role_no_vault_7.yml = 
+2. Fix comments in test/deploy_zabbix_server_no_role_no_vault_7.yml = DO THIS
 3. Follow readme.md
-4. test/deploy_zabbix_server_proxy_no_role_7.yml
-5. Follow readme.md
+4. test/deploy_zabbix_server_proxy_no_role_no_vault_7.yml = ok, DO THIS FIX comments
+5. Follow readme.md m= ok
 6. configure_https_apache2_zabbix.yml
 7. Follow readme.md
 8. Make role of deploy_zabbix_server_7.yml with no GUI login or set up 100% Ansible
