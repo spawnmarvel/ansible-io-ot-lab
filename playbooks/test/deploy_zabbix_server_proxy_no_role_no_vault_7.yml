@@ -91,8 +91,11 @@
       # 7 Configure the Zabbix server proxy configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
     - name: Configure zabbix server proxy configuration file with database connection details
       ansible.builtin.lineinfile:
-        path: /etc/zabbix/zabbix_proxy.conf
-        regexp: "^{{ item.key }}="
+        path: {{ zabbix_config_file }}
+         # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#), 
+        # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=). 
+        # This allows the task to update existing configuration lines or uncomment them if they are commented out.
+        regexp: "^#?\\s*{{ item.key }}="
         line: "{{ item.key }}={{ item.value }}"
       loop:
         - { key: "ProxyMode", value: "{{ zabbix_proxy_mode }}" }

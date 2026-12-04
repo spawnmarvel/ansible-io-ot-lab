@@ -36,6 +36,7 @@
     zabbix_db_user: "zabbix"
     zabbix_log_file_size: "100"
     zabbix_db_password: "ZabbixSecurePassword123!"
+    zabbix_config_file: "/etc/zabbix/zabbix_server.conf"
     mysql_admin_user: "admin"
     mysql_admin_password: "SecureLabRootPassword567!"
 
@@ -192,7 +193,7 @@
       # 14: Configure the Zabbix server configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
     - name: Configure zabbix server configuration file with database connection details
       ansible.builtin.lineinfile:
-        path: /etc/zabbix/zabbix_server.conf
+        path: {{ zabbix_config_file }}
         # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#), 
         # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=). 
         # This allows the task to update existing configuration lines or uncomment them if they are commented out.
