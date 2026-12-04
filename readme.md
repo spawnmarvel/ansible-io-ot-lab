@@ -4023,7 +4023,14 @@ Go to zabbix gui and configure the proxy.
 
 Add a host with same name and use monitored by proxy and pick self
 
-![proxy up]()
+![proxy up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_proxy_up.png)
+
+And add it to the front page.
+
+
+![front page](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/front_page.png)
+
+
 
 
 
