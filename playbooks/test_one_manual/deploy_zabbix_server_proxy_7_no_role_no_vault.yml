@@ -176,7 +176,7 @@
         - zabbix-proxy
         - zabbix-agent2
 
-    #- name: Print manual Zabbix proxy registration instructions
+    - name: Print manual Zabbix proxy registration instructions
       ansible.builtin.debug:
         msg:
           - "Go to the Zabbix server web UI (http://{{ zabbix_server_name }}/zabbix) and add proxy"
