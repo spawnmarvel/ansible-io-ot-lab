@@ -101,6 +101,8 @@
         - { key: "Server", value: "{{ zabbix_server_name }}" }
         - { key: "Hostname", value: "{{ zabbix_proxy_name }}" }
         - { key: "DBName", value: "{{ zabbix_proxy_path_db }}" }
+      # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
+      when: not ansible_check_mode
 
     # 8: Set ownership and permissions for the Zabbix proxy path to ensure that the Zabbix user has the necessary access to the directory.
     - name: Set ownership and permissions for zabbix_proxy path
