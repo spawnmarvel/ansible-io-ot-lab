@@ -4021,6 +4021,8 @@ PLAYBOOK RECAP *****************************************************************
 
 Go to zabbix gui and configure the proxy.
 
+Add a host with same name and use monitored by proxy and pick self
+
 ![proxy up]()
 
 
