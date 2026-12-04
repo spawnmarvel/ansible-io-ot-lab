@@ -17,7 +17,7 @@
     zabbix_release_deb: "zabbix-release_latest_{{ zabbix_version }}+{{ ubuntu_release }}_all.deb"
     zabbix_release_url: "https://repo.zabbix.com/zabbix/{{ zabbix_version }}/ubuntu/pool/main/z/zabbix-release/{{ zabbix_release_deb }}"
     zabbix_packages:
-      - zabbix-proxy_sqlite3
+      - zabbix-proxy-sqlite3
       - zabbix-agent2
     # Remote zabbix server used for proxy configuration to connect to zabbix server, this is the IP address of the zabbix server
     zabbix_server_name: "10.68.68.5"
