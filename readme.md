@@ -4021,6 +4021,8 @@ PLAYBOOK RECAP *****************************************************************
 
 Go to zabbix gui and configure the proxy.
 
+![proxy up]()
+
 
 
 ## configure_https_apache2_zabbix.yml --check or limit --syntax-check

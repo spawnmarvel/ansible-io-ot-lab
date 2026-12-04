@@ -105,12 +105,12 @@
         state: present
 
       # this will go to defaults/main.yml
-      # 7 Configure the Zabbix server proxy configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
-    - name: Configure zabbix server proxy configuration file with database connection details
+      # 7 Configure the Zabbix server proxy configuration file
+    - name: Configure zabbix server proxy configuration file 
       ansible.builtin.lineinfile:
         path: "{{ zabbix_proxy_config_file }}"
          # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#), 
-        # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=). 
+        # followed by any whitespace, and then the key (e.g., Server, DBName, etc.) followed by an equals sign (=). 
         # This allows the task to update existing configuration lines or uncomment them if they are commented out.
         regexp: "^#?\\s*{{ item.key }}="
         line: "{{ item.key }}={{ item.value }}"
