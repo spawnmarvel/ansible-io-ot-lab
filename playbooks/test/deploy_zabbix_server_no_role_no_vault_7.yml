@@ -15,7 +15,7 @@
 # - Ensure that MySQL has a dedicated data disk or partition for the Zabbix database to optimize performance and prevent data loss.
 # All prerequisites are done with other playbooks.
 
-- name: Deploy zabbix server
+- name: Deploy zabbix server on a target host without using a role or vault
   hosts: zabbix_servers
   become: true
   # vars before moving into more secure vault or role
