@@ -40,6 +40,12 @@
     mysql_admin_user: "admin"
     mysql_admin_password: "SecureLabRootPassword567!"
 
+  # When a task uses notify: Restart zabbix-server, Ansible looks for a handler named Restart zabbix-server under a handlers:
+  handlers:
+    - name: Restart zabbix-server
+      ansible.builtin.service:
+        name: zabbix-server
+        state: restarted
   tasks:
     # 1: Check if the zabbix-server package is already installed on the target hosts to avoid unnecessary reinstallation.
     - name: Check if zabbix-server package is installed
