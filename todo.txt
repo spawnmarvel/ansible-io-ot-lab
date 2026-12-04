@@ -10,16 +10,19 @@
 9.
 10.
 11. Follow readme.md = ok
-12. Fix comments in test/deploy_zabbix_server_no_role_no_vault_7.yml = DO THIS
+12. Fix comments in zabbix_7_standalone_guided_setup/deploy_zabbix_server_7.yml = DO THIS FIX comments
 33. Follow readme.md
-14. test/deploy_zabbix_server_proxy_no_role_no_vault_7.yml = ok, DO THIS FIX comments
+14. zabbix_7_standalone_guided_setup/deploy_zabbix_server_proxy_7.yml = ok, DO THIS FIX comments
 15. Follow readme.md m= ok
 16. configure_https_apache2_zabbix.yml = 
 17. Follow readme.md
 17.1 deploy_zabbix_agent2_mysql.yml = 
-18. Make role of deploy_zabbix_server_7.yml keep last GUI steps
+
+wait, do above before go here.
+
+18. Make role of deploy_zabbix_server_7_standalone_guided_setup.yml = 
 19. Follow readme.md
-20. Make role of deploy_zabbix_server_proxy_7.yml (keep last GUI steps for setup)
+20. Make role of deploy_zabbix_server_proxy_7_standalone_guided_setup.yml = 
 21. 
 22.
 23.
