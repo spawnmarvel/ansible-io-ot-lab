@@ -3995,9 +3995,35 @@ ansible-playbook -i inventory/hosts.ini playbooks/test/deploy_zabbix_server_prox
 
 ```
 
+```console
+PLAY RECAP *************************************************************************************************************
+zabbix02                   : ok=8    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0
+
+
+TASKS RECAP ************************************************************************************************************
+Friday 04 December 2026  14:29:21 +0000 (0:00:01.338)       0:00:08.315 *******
+===============================================================================
+Check if zabbix-proxy-sqlite3 is installed ---------------------------------------------------------------------- 1.77s
+Gathering Facts ------------------------------------------------------------------------------------------------- 1.65s
+Configure zabbix server proxy configuration file with database connection details ------------------------------- 1.54s
+Start Zabbix server proxy agent processes ----------------------------------------------------------------------- 1.34s
+install all packets for zabbix 7.0 LTS -------------------------------------------------------------------------- 1.01s
+Set ownership and permissions for zabbix_proxy path ------------------------------------------------------------- 0.50s
+Set permission for zabbix proxy.conf file ----------------------------------------------------------------------- 0.39s
+Print zabbix-proxy-sqlite3 package installation status ---------------------------------------------------------- 0.03s
+Get the latest zabbix package and download on ansible control node ---------------------------------------------- 0.03s
+Copy the zabbix package to the target host on /tmp -------------------------------------------------------------- 0.03s
+Install the zabbix package on the target host with apt deb ------------------------------------------------------ 0.03s
+
+PLAYBOOK RECAP *********************************************************************************************************
+
+```
+
+Go to zabbix gui and configure the proxy.
+
+
+
 ## configure_https_apache2_zabbix.yml --check or limit --syntax-check
-
-
 
 ## deploy_zabbix_server_7.yml --check or limit --syntax-check
 

@@ -28,6 +28,8 @@
     # zabbix_proxy_mode: "0"  # 0 for active, 1 for passive
     zabbix_proxy_mode: "0"
     zabbix_proxy_config_file: "/etc/zabbix/zabbix_proxy.conf"
+    zabbix_agent_config_file: "/etc/zabbix/zabbix_agent2.conf"
+    zabbix_agent_log_file_size: "300"
 
   # This means we can do in place conig changes at playbook level and force to zabbix
   # When a task uses notify: Restart zabbix-proxy, Ansible looks for a handler named Restart zabbix-proxy under a handlers:
@@ -36,6 +38,12 @@
       ansible.builtin.service:
         name: zabbix-proxy
         state: restarted
+    
+    - name: Restart zabbix-agent2
+      ansible.builtin.service:
+        name: zabbix-agent2
+        state: restarted
+  
 
   tasks:
     # 1: Check if the zabbix-proxy-sqlite3 package is already installed on the target hosts to avoid unnecessary reinstallation.
@@ -136,6 +144,25 @@
         mode: "0644"
       # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
       when: not ansible_check_mode
+
+
+      # this will go to defaults/main.yml
+      # Configure the Zabbix server agent configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
+    - name: Configure zabbix server agent configuration file with database connection details
+      ansible.builtin.lineinfile:
+        path: "{{ zabbix_agent_config_file }}"
+        # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#), 
+        # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=). 
+        # This allows the task to update existing configuration lines or uncomment them if they are commented out.
+        regexp: "^#?\\s*{{ item.key }}="
+        line: "{{ item.key }}={{ item.value }}"
+      loop:
+        - { key: "Hostname", value: "{{ zabbix_proxy_name }}" }
+        - { key: "LogFileSize", value: "{{ zabbix_agent_log_file_size }}" }
+      # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
+      when: not ansible_check_mode
+      # Add notify: Restart zabbix-proxy to your lineinfile task that updates /etc/zabbix/zabbix_server.conf so it only restarts when the file changes.
+      notify: Restart zabbix-agent2
 
     # this will go to handler/main.yml
     # 10: Start the Zabbix server proxy and Zabbix agent services
