@@ -29,7 +29,8 @@
     zabbix_proxy_mode: "0"
     zabbix_proxy_config_file: "/etc/zabbix/zabbix_proxy.conf"
 
-    # When a task uses notify: Restart zabbix-proxy, Ansible looks for a handler named Restart zabbix-proxy under a handlers:
+  # This means we can do in place conig changes at playbook level and force to zabbix
+  # When a task uses notify: Restart zabbix-proxy, Ansible looks for a handler named Restart zabbix-proxy under a handlers:
   handlers:
     - name: Restart zabbix-proxy
       ansible.builtin.service:

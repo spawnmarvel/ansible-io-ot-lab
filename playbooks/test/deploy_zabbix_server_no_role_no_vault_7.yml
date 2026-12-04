@@ -40,6 +40,7 @@
     mysql_admin_user: "admin"
     mysql_admin_password: "SecureLabRootPassword567!"
 
+  # This means we can do in place conig changes at playbook level and force to zabbix
   # When a task uses notify: Restart zabbix-server, Ansible looks for a handler named Restart zabbix-server under a handlers:
   handlers:
     - name: Restart zabbix-server
