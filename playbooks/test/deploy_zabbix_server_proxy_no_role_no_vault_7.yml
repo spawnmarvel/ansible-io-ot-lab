@@ -134,4 +134,4 @@
         - zabbix-proxy
         - zabbix-agent2
 
-    #- name: Go to the Zabbix web interface and complete the setup wizard for adding proxy, yea
+    #- name: Go to the Zabbix web interface and complete the setup wizard for adding proxy, yea 10.68.20.4
