@@ -193,7 +193,7 @@
       ansible.builtin.lineinfile:
         path: /etc/zabbix/zabbix_server.conf
         # Use a regular expression to match the existing configuration lines for the database connection details and replace them with the new values.
-        regexp: "^#?\\s*{{ item.key }}="
+        regexp: "^# ?{{ item.key }}="
         line: "{{ item.key }}={{ item.value }}"
       loop:
         - { key: "DBHost", value: "{{ zabbix_db_host }}" }
