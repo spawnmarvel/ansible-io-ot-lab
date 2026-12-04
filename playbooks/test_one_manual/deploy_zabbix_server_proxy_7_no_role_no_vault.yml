@@ -176,4 +176,10 @@
         - zabbix-proxy
         - zabbix-agent2
 
-    #- name: Go to the Zabbix web interface and complete the setup wizard for adding proxy, yea 10.68.20.4
+    #- name: Print manual Zabbix proxy registration instructions
+      ansible.builtin.debug:
+        msg:
+          - "Go to the Zabbix server web UI (http://{{ zabbix_server_name }}/zabbix) and add proxy"
+          - "Proxy name: {{ zabbix_proxy_name }} | Proxy mode: Active ({{ zabbix_proxy_mode }})"
+          - "Proxy IP: {{ ansible_facts['default_ipv4']['address'] | default('10.68.20.4') }} | Local agent2 Hostname: {{ zabbix_proxy_name }}"
+          - "After adding proxy {{ zabbix_proxy_name }}, create/link a template on host {{ zabbix_proxy_name }} monitored via proxy {{ zabbix_proxy_name }}"
