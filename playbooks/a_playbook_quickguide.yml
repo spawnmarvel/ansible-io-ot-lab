@@ -53,6 +53,8 @@
 
       # # check_mode: false
       # Default when omitted: false normally; true when running with --check.
+      # when: not ansible_check_mode is used to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
+      when: not ansible_check_mode
 
     # Task to display the result of the backup operation using the registered variable zabbix_conf_backup_output.
     - name: Display zabbix_server.conf backup result

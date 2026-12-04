@@ -86,6 +86,8 @@
       ansible.builtin.apt:
         name: "{{ zabbix_packages }}"
         state: present
+      # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
+      when: not ansible_check_mode
 
         # this will go to defaults/main.yml
       # 7 Configure the Zabbix server proxy configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
