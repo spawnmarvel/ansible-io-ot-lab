@@ -120,7 +120,7 @@ In Bg we do the following:
   - [Virtual machines in Rg-swc-vms-01](#virtual-machines-in-rg-swc-vms-01)
 - [Ansible configuration POC](#ansible-configuration-poc)
   - [Create ansiblectr01 Subnet 1 (iDMZ / Management)](#create-ansiblectr01-subnet-1-idmz--management)
-  - [Install Ansible on ansiblectr01 goto ansiblectr01\_setup](#install-ansible-on-ansiblectr01-goto-ansiblectr01_setup)
+  - [ansiblectr01\_setup](#ansiblectr01_setup)
 - [Playbooks baseline and setup monitoring stack](#playbooks-baseline-and-setup-monitoring-stack)
   - [Executing playbooks](#executing-playbooks)
   - [playbooks/linux/ping\_hosts.yml](#playbookslinuxping_hostsyml)
@@ -979,12 +979,15 @@ This is what we are building.
 
 ![ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansiblectr01.png)
 
-## Install Ansible on ansiblectr01 goto ansiblectr01_setup
+## ansiblectr01_setup
+
+Go to ansiblectr01_setup\ansible_setup_linux.md
 
 
 # Playbooks baseline and setup monitoring stack
 
-Playbooks baseline and setup monitoring stack, init nodes and some extra templates that are useful
+Playbooks baseline and setup monitoring stack, init nodes and some extra templates that are useful.
+
 
 ## Executing playbooks
 
@@ -1176,6 +1179,22 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/check_mysql_8_4_av
 
 ## playbooks/linux/deploy_mysql_8_4_for_zabbix_7.yml
 
+This uses a role
+
+```yml
+
+---
+# Version: 1.0.0
+# Description: Master playbook to deploy the MySQL role across database servers.
+
+- name: Deploy Secure MySQL Database Server
+  hosts: db_servers_mysql
+  become: true
+  # Note: This playbook deploys the MySQL role to all hosts in the db_servers_mysql group, ensuring that the MySQL database server is installed, secured, and configured properly.
+  # It also creates a Zabbix database and user for monitoring purposes.
+  roles:
+    - mysql_8_4
+```
 
 ```bash
 azureuser@ansiblectr01
@@ -1278,6 +1297,10 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_agen
 ```
 
 # Playbooks baseline extended
+
+Here we start with extended playbooks and more roles.
+
+
 
 ## playbooks/linux/configure_https_zabbix_apache.yml
 
