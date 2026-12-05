@@ -1196,6 +1196,12 @@ This uses a role
     - mysql_8_4
 ```
 
+Roles let you automatically load related vars, files, tasks, handlers, and other Ansible artifacts based on a known file structure. After you group your content into roles, you can easily reuse them and share them with other users.
+
+
+
+* https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_reuse_roles.html
+
 ```bash
 azureuser@ansiblectr01
 
@@ -1213,6 +1219,25 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_mysql_8_4_f
 ```
 
 ## playbooks/linux/check_mysql_zabbix_and_admin_auth.yml
+
+This uses the role we created in the step above
+
+```yml
+
+---
+# Version: 1.4.1
+# Description: Login to MySQL as the Zabbix user and Admin user to verify that the users have been created and can access the database.
+# aspen
+
+- name: Login to MySQL as Zabbix user
+  hosts: mysql01
+  become: true
+  # Here we are using vars_files to include the default variables from the mysql role, which contains the zabbix_password variable
+  vars_files:
+    - roles/mysql_8_4/defaults/main.yml
+  tasks:
+    # Verify Zabbix User Access
+```
 
 
 ```bash
