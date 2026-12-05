@@ -6,9 +6,10 @@
   - [Table of content](#table-of-content)
   - [1. Install ansible on ubuntu 26.04](#1-install-ansible-on-ubuntu-2604)
   - [2. Create folder structure example](#2-create-folder-structure-example)
-  - [3 Setup ssh](#3-setup-ssh)
-  - [4 Populate folder structure](#4-populate-folder-structure)
-  - [5 Run ping pong](#5-run-ping-pong)
+  - [3. Setup ssh](#3-setup-ssh)
+  - [4. Populate folder structure](#4-populate-folder-structure)
+  - [5. Run ping pong](#5-run-ping-pong)
+  - [6. Set up apt-cacher-ng](#6-set-up-apt-cacher-ng)
 
 ## 1. Install ansible on ubuntu 26.04
 
@@ -52,7 +53,18 @@ sudo mkdir -p /opt/ansible
 sudo chown -R azureuser:azureuser /opt/ansible
 ```
 
-## 3 Setup ssh
+Now you can start with populating ansible.cfg with some basic information.
+
+* https://docs.ansible.com/projects/ansible/latest/reference_appendices/config.html
+
+## 3. Setup ssh
+
+Usually the vm team only sets up 1 admin account on vms, we dont want to use that account.
+
+Ask them always to set up 2 accounts:
+
+1. Admin sudo
+2. ansibleman sudo
 
 
 First we must make a key.
@@ -72,16 +84,18 @@ ls -la ~/.ssh/id_rsa.pub
 # If we already have a dedicated user on remote host, we can do:
 
 # Copy Public Key to Target Node
-ssh-copy-id -i ~/.ssh/id_rsa.pub azureuser@10.68.68.5
+ssh-copy-id -i ~/.ssh/id_rsa.pub ansibleman@10.68.68.5
 
 # ssh login with key no pass
-ssh azureuser@10.68.68.5
+ssh ansibleman@10.68.68.5
+
+whoami
 
 ```
 
 > [!NOTE]  
 > Highlights information that users should take into account, even when skimming.
-> The best thing is to create a new user for Ansible, view steps below:
+> The best thing is to create a new user for Ansible, if the vm team has not already doen so, view steps below:
 
 
 1.Log in directly to the VM and write the script:Connect to the VM over SSH or console, create create_ansibleman.sh, and mark it executable.
@@ -140,7 +154,7 @@ rm -f ~/ansibleman_key.pub
 exit
 ```
 
-## 4 Populate folder structure 
+## 4. Populate folder structure 
 
 Now use your new ansibleman as user for the first server
 
@@ -168,7 +182,7 @@ ansiblectr01 ansible_host=10.68.68.4 ansible_user=azureuser ansible_connection=l
 zabbix01 ansible_host=10.68.68.5 ansible_user=ansibleman ansible_ssh_private_key_file=~/.ssh/id_rsa
 ```
 
-## 5 Run ping pong
+## 5. Run ping pong
 
 
 ```bash
@@ -191,4 +205,11 @@ zabbix01 | SUCCESS => {
     "changed": false,
     "ping": "pong"
 }
+```
+
+
+## 6. Set up apt-cacher-ng
+
+```bash
+
 ```
