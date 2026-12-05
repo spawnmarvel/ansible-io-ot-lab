@@ -106,6 +106,15 @@
       # Add notify: Restart zabbix-proxy to your lineinfile task that updates /etc/zabbix/zabbix_server.conf so it only restarts when the file changes.
       notify: Restart zabbix-agent2
 
+    # 7.1
+    - name: Comment out ServerActive=127.0.0.1 in zabbix_agent2.conf
+      ansible.builtin.lineinfile:
+        path: "{{ zabbix_agent_config_file }}"
+        regexp: "^\\s*ServerActive=127\\.0\\.0\\.1\\s*$"
+        line: "# ServerActive=127.0.0.1"
+      when: not ansible_check_mode
+      notify: Restart zabbix-agent2
+
     # this will go to handler/main.yml
     # 8: Start the zabbix-agent2 services
     - name: Start zabbix-agent2 processes
