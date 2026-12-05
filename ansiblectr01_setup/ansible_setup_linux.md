@@ -61,11 +61,14 @@ ssh-keygen is a command-line utility used to generate, manage, and convert crypt
 
 
 ```bash
+azureuser@ansiblectr01
+
 ssh-keygen -t rsa -b 4096 -N "" -f ~/.ssh/id_rsa
 
 ls -la ~/.ssh/id_rsa.pub
 
-# Copy Public Key to Target Node in a later step
+# We copy Public Key to Target Node in a later step
+
 # If we already have a dedicated user on remote host, we can do:
 
 # Copy Public Key to Target Node
@@ -76,10 +79,16 @@ ssh azureuser@10.68.68.5
 
 ```
 
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+> The best thing is to create a new user for Ansible, view steps below:
+
+
 1.Log in directly to the VM and write the script:Connect to the VM over SSH or console, create create_ansibleman.sh, and mark it executable.
 
 
 ```bash
+azureuser@ansiblectr01
 
 cd /home/azureuser/ansible-io-ot-lab/ansiblectr01_setup
 
@@ -127,6 +136,7 @@ sudo -i -u ansibleman sudo -n whoami
 # root
 rm -f ~/ansibleman_key.pub
 
+# exit the vm and back to ansiblectr01
 exit
 ```
 
