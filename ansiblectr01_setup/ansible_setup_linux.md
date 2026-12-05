@@ -10,6 +10,8 @@
   - [4. Populate folder structure](#4-populate-folder-structure)
   - [5. Run ping pong](#5-run-ping-pong)
   - [6. Set up apt-cacher-ng](#6-set-up-apt-cacher-ng)
+    - [6.1 Allowed remote repositories](#61-allowed-remote-repositories)
+      - [Scenario](#scenario)
 
 ## 1. Install ansible on ubuntu 26.04
 
@@ -56,6 +58,14 @@ sudo chown -R azureuser:azureuser /opt/ansible
 Now you can start with populating ansible.cfg with some basic information.
 
 * https://docs.ansible.com/projects/ansible/latest/reference_appendices/config.html
+
+```bash
+#  Verification: Run ansible-config view to confirm the active configuration.
+ansible-config
+
+# or view your active ansible.cfg configuration file cleanly, use the view action argument:
+ansible-config view
+```
 
 ## 3. Setup ssh
 
@@ -212,4 +222,67 @@ zabbix01 | SUCCESS => {
 
 ```bash
 
+# This is part of archive.ubuntu.com
+
+sudo apt update
+sudo apt install apt-cacher-ng 
+
+# Allow HTTP tunnels through Apt-Cacher NG? Yes
+
+# Apache 2 is just for serving the zabbix windows msi to windows nodes at a later stage
+sudo apt install apache2
+
+
 ```
+
+### 6.1 Allowed remote repositories
+
+```bash
+
+# Backup the existing configuration file
+sudo cp /etc/apt-cacher-ng/acng.conf /etc/apt-cacher-ng/acng.conf.bak
+
+# check what we have first
+sudo grep -E "PassThroughPattern|Remap-(ubuntu|ppa|ansible|zabbix)" /etc/apt-cacher-ng/acng.conf
+
+# The grep results show that PassThroughPattern is currently commented out or set to specific defaults, and none of your custom Remap rules are present yet.
+
+# You can safely add your whitelisted repositories and update the PassThroughPattern to allow secure connections.
+
+# Run the following command block to append your repository remapping rules to /etc/apt-cacher-ng/acng.conf:
+sudo bash -c 'cat << '\''EOF'\'' >> /etc/apt-cacher-ng/acng.conf
+
+# Ubuntu official mirrors and security updates
+Remap-ubuntu: ubuntu.com archive.ubuntu.com security.ubuntu.com ; security.ubuntu.com/ubuntu
+
+# Zabbix official repository
+Remap-zabbix: repo.zabbix.com ; repo.zabbix.com/
+EOF'
+
+sudo tail -n 15 /etc/apt-cacher-ng/acng.conf
+
+# Append the PassThroughPattern rule to allow secure APT traffic handling:
+sudo bash -c 'echo "PassThroughPattern: .*" >> /etc/apt-cacher-ng/acng.conf'
+
+sudo systemctl restart apt-cacher-ng
+
+sudo systemctl status apt-cacher-ng
+
+```
+
+/etc/apt/apt.conf.d/01proxy only configures APT (apt, apt-get, apt-cache). Tools outside APT—such as wget, curl, Python, and ansible.builtin.get_url—do not read /etc/apt/apt.conf.d/.
+
+/etc/apt/apt.conf.d/01proxy only configures APT (apt, apt-get, apt-cache). Tools outside APT—such as wget, curl, Python, and ansible.builtin.get_url—do not read /etc/apt/apt.conf.d/.
+
+What your acng.conf changes on ansiblectr01 do for you:
+
+* Remap-zabbix: repo.zabbix.com ; [repo.zabbix.com/](https://repo.zabbix.com/) lets APT cache and serve packages from repo.zabbix.com through apt-cacher-ng once the Zabbix repository is added to APT sources.
+
+* PassThroughPattern: .* allows HTTPS/CONNECT traffic to pass through apt-cacher-ng for APT repositories that use HTTPS.
+
+#### Scenario
+
+Download the .deb on ansiblectr01 (or delegate_to: ansiblectr01) and copy it to /tmp/ on zabbix01 with ansible.builtin.copy
+
+Once zabbix-release_latest_7.0+ubuntu26.04_all.deb is staged onto /tmp/ on zabbix01 and installed with ansible.builtin.apt (deb: ...), APT will read the new Zabbix repository configuration and route future apt update and apt upgrade / package installs for Zabbix through your /etc/apt/apt.conf.d/01proxy setting and apt-cacher-ng on ansiblectr01 (10.68.68.4:3142).
+
