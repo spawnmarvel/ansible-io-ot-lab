@@ -120,7 +120,7 @@ In Bg we do the following:
   - [Virtual machines in Rg-swc-vms-01](#virtual-machines-in-rg-swc-vms-01)
 - [Ansible configuration POC](#ansible-configuration-poc)
   - [Create ansiblectr01 Subnet 1 (iDMZ / Management)](#create-ansiblectr01-subnet-1-idmz--management)
-  - [Install Ansible on ansiblectr01 got ansiblectr01\_setup](#install-ansible-on-ansiblectr01-got-ansiblectr01_setup)
+  - [Install Ansible on ansiblectr01 goto ansiblectr01\_setup](#install-ansible-on-ansiblectr01-goto-ansiblectr01_setup)
 - [Playbooks](#playbooks)
   - [Executing playbooks](#executing-playbooks)
   - [Playbook linux/ping\_hosts.yml](#playbook-linuxping_hostsyml)
@@ -959,7 +959,7 @@ https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outb
 
 ![ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansiblectr01.png)
 
-## Install Ansible on ansiblectr01 got ansiblectr01_setup
+## Install Ansible on ansiblectr01 goto ansiblectr01_setup
 
 
 # Playbooks
