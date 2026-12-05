@@ -140,7 +140,7 @@ In Bg we do the following:
   - [Verify in zabbix management](#verify-in-zabbix-management)
 - [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
   - [Need to do config changes?](#need-to-do-config-changes)
-  - [playbooks/linux/configure\_https\_zabbix\_apache.yml](#playbookslinuxconfigure_https_zabbix_apacheyml)
+  - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [playbooks/ zabbix server role TODO](#playbooks-zabbix-server-role-todo)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
 - [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
@@ -1361,7 +1361,7 @@ zabbix_agent_log_file_size: "200"
 
 And run the playbook again, since we are ussing notify and handlers.
 
-## playbooks/linux/configure_https_zabbix_apache.yml
+## playbooks/linux/configure_https_zabbix_apache.yml TODO
 
 
 ```bash
