@@ -292,7 +292,7 @@ Once zabbix-release_latest_7.0+ubuntu26.04_all.deb is staged onto /tmp/ on zabbi
 
 
 ```bash
-ssh azureuser@10.68.68.5
+ssh ansibleman@10.68.68.5
 
 sudo apt update
 
@@ -309,7 +309,7 @@ azureuser@ansiblectr01
 
 sudo systemctl stop apt-cacher-ng
 
-ssh azureuser@10.68.68.5
+ssh ansible@10.68.68.5
 ```
 
 No updates
@@ -318,4 +318,4 @@ The Connection refused error on port 3142 confirms that zabbix01 is actively try
 
 Yes, exactly. The connection refusal error when the proxy service was stopped—followed by the successful package fetch once started—proves that zabbix01 relies entirely on your internal proxy (ansiblectr01 at 10.68.68.4:3142) for package updates.
 
-![zabbix01 update fail](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix01_update_fail.png
+![zabbix01 update fail](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix01_update_fail.png)
