@@ -16,7 +16,7 @@
 15. Follow readme.md m= ok
 16. configure_https_apache2_zabbix.yml = 
 17. Follow readme.md
-17.1 deploy_zabbix_agent2_mysql.yml = 
+17.1 deploy_zabbix_agent2_mysql.yml = ok
 
 wait, do above before go here.
 
