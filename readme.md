@@ -138,8 +138,8 @@ In Bg we do the following:
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_proxy\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_proxy_7_no_roleyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_agent2\_to\_mysql\_8\_4.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_agent2_to_mysql_8_4yml)
   - [Verify in zabbix management](#verify-in-zabbix-management)
-- [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
   - [Need to do config changes?](#need-to-do-config-changes)
+- [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [playbooks/ zabbix server role TODO](#playbooks-zabbix-server-role-todo)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
@@ -1337,11 +1337,6 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 
 ![baseline up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/baseline_up.png)
 
-
-# Playbooks baseline extended TODO
-
-Here we start with extended playbooks and more roles.
-
 ## Need to do config changes?
 
 Just run the playbooks again with new changes, example:
@@ -1359,7 +1354,14 @@ zabbix_agent_log_file_size: "200"
 
 ```
 
-And run the playbook again, since we are ussing notify and handlers.
+And run the playbook again, since we are using notify and handlers.
+
+Then only the config changes, nothing else, so then we have all the configuration saved.
+
+# Playbooks baseline extended TODO
+
+Here we start with extended playbooks and more roles.
+
 
 ## playbooks/linux/configure_https_zabbix_apache.yml TODO
 
