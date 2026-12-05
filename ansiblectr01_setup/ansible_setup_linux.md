@@ -81,29 +81,53 @@ ssh azureuser@10.68.68.5
 
 ```bash
 
+cd /home/azureuser/ansible-io-ot-lab/ansiblectr01_setup
+
 # 10.68.68.5 zabbix01
 # 10.68.68.6 mysql01
 # 10.68.20.4 zabbix02
 
-ssh azureuser@10.68.68.5
-cat << 'EOF' > ~/create_ansibleman.sh
-# Paste the script above here
-EOF
-chmod +x ~/create_ansibleman.sh
+scp ~/ansible-io-ot-lab/ansiblectr01_setup/create_ansibleman.sh azureuser@10.68.68.5:~/create_ansibleman.sh
+
+# copy the pub key also
+scp ~/.ssh/id_rsa.pub azureuser@10.68.68.5:~/ansibleman_key.pub
 ```
+
+create_ansibleman.sh is now copied to zabbix01 (10.68.68.5). Next, run it with sudo on zabbix01 (passing your SSH public key if you want key-based login set up in the same step) and verify ansibleman and passwordless sudo
 
 2.Execute the script with sudo and pass your control-node public key:Run the script with sudo so ansibleman gets a home directory, passwordless sudo, and your SSH public key from ansiblectr01.
 
 ```bash
 
-sudo ANSIBLEMAN_SSH_PUBKEY="ssh-ed25519 AAAA... ansibleman@ansiblectr01" ~/create_ansibleman.sh
+ssh azureuser@10.68.68.5
+ls
+# ansibleman_key.pub  create_ansibleman.sh
+
+chmod +x ~/create_ansibleman.sh
+sudo ANSIBLEMAN_SSH_PUBKEY_FILE="$HOME/ansibleman_key.pub" ~/create_ansibleman.sh
+
+
+```
+
+Log
+
+```console
+Created user ansibleman with locked password.
+Configured passwordless sudo in /etc/sudoers.d/ansibleman.
+Added SSH public key for ansibleman.
+Done for ansibleman.
 ```
 
 3.Verify passwordless sudo and key login:Test sudo -n as ansibleman on the VM, and test SSH login from your control node once Ansible/SSH is in place.
 
 
 ```bash
+# azureuser@zabbix01:
 sudo -i -u ansibleman sudo -n whoami
+# root
+rm -f ~/ansibleman_key.pub
+
+exit
 ```
 
 ## 4 Populate folder structure 
