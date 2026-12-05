@@ -948,7 +948,7 @@ https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outb
 
 ## Virtual machines in Rg-swc-vms-01
 
-* zabbix01, 10.68.68.5, (with public ip also, but no outbund internet, deny with NSG) later
+* zabbix01, 10.68.68.5, (access via temporary socat from ansiblectr01 vias bash)
 * mysql01, 10.68.68.52, no outbund internet by default
 * zabbix02, 10.68.20.15, no outbund internet by default
 
@@ -981,6 +981,9 @@ https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_execut
 
 --limit
 ```
+
+> [!TIP]
+> Optional information to help a user be more successful.
 
 
 ## Playbook linux/ping_hosts.yml
