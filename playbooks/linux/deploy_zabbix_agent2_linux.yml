@@ -80,8 +80,8 @@
         update_cache: true
       when: "'zabbix-agent2' not in ansible_facts.packages and not ansible_check_mode"
 
-    # 6: Install all required packages for Zabbix 7.0 LTS
-    - name: install all packets for zabbix 7.0 LTS
+    # 6: Install zabbix-agent2 packages for Zabbix 7.0 LTS
+    - name: install zabbix-agent2 for zabbix 7.0 LTS
       ansible.builtin.apt:
         name: "{{ zabbix_packages }}"
         state: present
