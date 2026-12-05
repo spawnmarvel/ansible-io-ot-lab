@@ -1,0 +1,125 @@
+# Ansible setup Linux
+
+## Table of content
+
+- [Ansible setup Linux](#ansible-setup-linux)
+  - [Table of content](#table-of-content)
+  - [1. Install ansible on ubuntu 26.04](#1-install-ansible-on-ubuntu-2604)
+  - [2. Create folder structure example](#2-create-folder-structure-example)
+  - [3 Setup ssh](#3-setup-ssh)
+  - [4 Populate folder structure](#4-populate-folder-structure)
+  - [5 Run first playbook](#5-run-first-playbook)
+
+## 1. Install ansible on ubuntu 26.04
+
+```bash
+sudo apt update
+sudo apt install software-properties-common
+sudo add-apt-repository --yes --update ppa:ansible/ansible
+sudo apt install ansible
+
+install
+sudo apt install ansible
+
+check v
+ansible --version
+
+# check collections
+ansible-galaxy collection list
+
+```
+
+
+## 2. Create folder structure example
+
+
+```bash
+mkdir ansble-io_ot_lab
+cd io_ot_lab
+mkdir inventory
+cd inventory
+touch hosts_azure.ini
+cd..
+mkdir playbooks
+touch ansible.cfg
+
+ls
+ansible.cfg  inventory  playbooks
+
+
+# permission annd access to /opt/ansible, our log dir used in ansible.cfg
+sudo mkdir -p /opt/ansible
+sudo chown -R azureuser:azureuser /opt/ansible
+```
+
+## 3 Setup ssh
+
+
+First we must makea key.
+
+ssh-keygen is a command-line utility used to generate, manage, and convert cryptographic authentication keys for the Secure Shell (SSH) protocol.
+
+
+```bash
+ssh-keygen -t rsa -b 4096 -N "" -f ~/.ssh/id_rsa
+
+ls -la ~/.ssh/id_rsa.pub
+
+# Copy Public Key to Target Node in a later step
+# If we already have a dedicated user on remote host, we can do:
+
+# Copy Public Key to Target Node
+ssh-copy-id -i ~/.ssh/id_rsa.pub azureuser@10.68.68.5
+
+# ssh login with key no pass
+ssh azureuser@10.68.68.5
+
+```
+
+1.Log in directly to the VM and write the script:Connect to the VM over SSH or console, create create_ansibleman.sh, and mark it executable.
+
+
+```bash
+
+# 10.68.68.5 zabbix01
+# 10.68.68.6 mysql01
+# 10.68.20.4 zabbix02
+
+ssh azureuser@10.68.68.5
+cat << 'EOF' > ~/create_ansibleman.sh
+# Paste the script above here
+EOF
+chmod +x ~/create_ansibleman.sh
+```
+
+2.Execute the script with sudo and pass your control-node public key:Run the script with sudo so ansibleman gets a home directory, passwordless sudo, and your SSH public key from ansiblectr01.
+
+```bash
+
+sudo ANSIBLEMAN_SSH_PUBKEY="ssh-ed25519 AAAA... ansibleman@ansiblectr01" ~/create_ansibleman.sh
+```
+
+3.Verify passwordless sudo and key login:Test sudo -n as ansibleman on the VM, and test SSH login from your control node once Ansible/SSH is in place.
+
+
+```bash
+sudo -i -u ansibleman sudo -n whoami
+```
+
+## 4 Populate folder structure 
+
+Here we need to create a dedicated ansible user on our machines
+
+
+```bash
+
+
+sudo nano inventory/hosts.ini
+
+# verify list
+
+ansible-inventory -i inventory/hosts.ini --list
+```
+
+
+## 5 Run first playbook
