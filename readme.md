@@ -133,6 +133,8 @@ In Bg we do the following:
   - [playbooks/disk\_azure/configure\_mysql\_mount\_disk.yml](#playbooksdisk_azureconfigure_mysql_mount_diskyml)
   - [playbooks/linux/check\_mysql\_8\_4\_available.yml](#playbookslinuxcheck_mysql_8_4_availableyml)
   - [playbooks/linux/deploy\_mysql\_8\_4\_for\_zabbix\_7.yml](#playbookslinuxdeploy_mysql_8_4_for_zabbix_7yml)
+  - [playbooks/linux/check\_mysql\_zabbix\_and\_admin\_auth.yml](#playbookslinuxcheck_mysql_zabbix_and_admin_authyml)
+  - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_7.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_7yml)
 
 
 # 1. Ansible for Infrastructure as Code Overview
@@ -1179,6 +1181,45 @@ cd ansible-io-ot-lab
 --limit
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_mysql_8_4_for_zabbix_7.yml
+
+
+```
+
+## playbooks/linux/check_mysql_zabbix_and_admin_auth.yml
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/check_mysql_zabbix_and_admin_auth.yml
+
+
+```
+
+
+## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_7.yml
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_7.yml
 
 
 ```
