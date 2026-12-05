@@ -1004,6 +1004,8 @@ Playbooks baseline and setup monitoring stack, init nodes and some extra templat
 
 
 ```bash
+--syntax-check 
+
 --check
 
 --diff
@@ -1024,6 +1026,8 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--syntax-check 
+
 --check
 
 --diff
@@ -1042,6 +1046,8 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/configure_apt_cach
 azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
+
+--syntax-check 
 
 --check
 
@@ -1063,6 +1069,8 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--syntax-check 
+
 --check
 
 --diff
@@ -1081,6 +1089,8 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/audit_firewall_iso
 azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
+
+--syntax-check 
 
 --check
 
@@ -1101,6 +1111,8 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--syntax-check 
+
 --check
 
 --diff
@@ -1119,6 +1131,8 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/configure_apt_cach
 azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
+
+--syntax-check 
 
 --check
 
@@ -1139,6 +1153,8 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--syntax-check 
+
 --check
 
 --diff
@@ -1158,6 +1174,8 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--syntax-check 
+
 --check
 
 --diff
@@ -1176,6 +1194,8 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/disk_azure/configure_mys
 azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
+
+--syntax-check 
 
 --check
 
@@ -1218,6 +1238,8 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--syntax-check 
+
 --check
 
 --diff
@@ -1256,6 +1278,8 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--syntax-check 
+
 --check
 
 --diff
@@ -1279,6 +1303,8 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--syntax-check 
+
 --check
 
 --diff
@@ -1301,6 +1327,8 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--syntax-check 
+
 --check
 
 --diff
@@ -1320,6 +1348,8 @@ Deploy zabbix agent2 to mysql01, then only one we are missing.
 azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
+
+--syntax-check 
 
 --check
 
@@ -1358,6 +1388,8 @@ And run the playbook again, since we are using notify and handlers.
 
 Then only the config changes, nothing else, so then we have all the configuration saved.
 
+Add a new field to change, well yes, go ahead, but run it in --diff or --check first
+
 # Playbooks baseline extended TODO
 
 Here we start with extended playbooks and more roles.
@@ -1370,6 +1402,8 @@ Here we start with extended playbooks and more roles.
 azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
+
+--syntax-check 
 
 --check
 
@@ -1393,6 +1427,8 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--syntax-check 
+
 --check
 
 --diff
@@ -1414,6 +1450,8 @@ Either you ran the zabbix_7_standalone_guided_setup or you can run this
 azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
+
+--syntax-check 
 
 --check
 
