@@ -163,4 +163,22 @@ zabbix01 ansible_host=10.68.68.5 ansible_user=ansibleman ansible_ssh_private_key
 
 ```bash
 
+# Single host example:
+ansible -i inventory/hosts_azure.ini all -m ping --limit zabbix01
+
+# Or group example:
+ansible -i inventory/hosts_azure.ini all -m ping --limit zabbix_servers
+
+```
+
+Log
+
+```console
+zabbix01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.14"
+    },
+    "changed": false,
+    "ping": "pong"
+}
 ```
