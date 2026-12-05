@@ -955,6 +955,11 @@ https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outb
 
 # Ansible configuration POC
 
+
+This is what we are building.
+
+![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/topology2.png)
+
 ## Create ansiblectr01 Subnet 1 (iDMZ / Management)
 
 ![ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansiblectr01.png)
