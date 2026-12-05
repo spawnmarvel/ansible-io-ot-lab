@@ -120,18 +120,12 @@ In Bg we do the following:
   - [Virtual machines in Rg-swc-vms-01](#virtual-machines-in-rg-swc-vms-01)
 - [Ansible configuration POC](#ansible-configuration-poc)
   - [Create ansiblectr01 Subnet 1 (iDMZ / Management)](#create-ansiblectr01-subnet-1-idmz--management)
-  - [Install Ansible on ansiblectr01](#install-ansible-on-ansiblectr01)
-    - [Create folder structure](#create-folder-structure)
-  - [Create zabbix01 Subnet 1 (iDMZ / Management)](#create-zabbix01-subnet-1-idmz--management)
-  - [Populate folder structure and verify ssh](#populate-folder-structure-and-verify-ssh)
-    - [Enable passwordless, secure SSH authentication and log on ansiblectr01 in /opt/ansible](#enable-passwordless-secure-ssh-authentication-and-log-on-ansiblectr01-in-optansible)
-  - [Playbook linux ping\_hosts.yml](#playbook-linux-ping_hostsyml)
-  - [Set up apt-cacher-ng and Apache on ansiblectr01](#set-up-apt-cacher-ng-and-apache-on-ansiblectr01)
-    - [Allowed remote repositories](#allowed-remote-repositories)
-      - [Scenario](#scenario)
+  - [Install Ansible on ansiblectr01 got ansiblectr01\_setup](#install-ansible-on-ansiblectr01-got-ansiblectr01_setup)
 - [Playbooks](#playbooks)
   - [Executing playbooks](#executing-playbooks)
+  - [Playbook linux/ping\_hosts.yml](#playbook-linuxping_hostsyml)
   - [Playbook linux/configure\_apt\_cacher\_ng.yml](#playbook-linuxconfigure_apt_cacher_ngyml)
+  - [Playbook linux/](#playbook-linux)
 
 
 # 1. Ansible for Infrastructure as Code Overview
@@ -965,319 +959,7 @@ https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outb
 
 ![ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansiblectr01.png)
 
-## Install Ansible on ansiblectr01
-
-
-ansiblectr01 | Network settings Outbund port rule added
-
-Allow_internet
-
-![nsg inet](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/nsg_inet.png)
-
-10.68.68.4
-
-```bash
-
-azureuser@ansiblectr01
-
-sudo apt update
-sudo apt install software-properties-common
-sudo add-apt-repository --yes --update ppa:ansible/ansible
-sudo apt install ansible
-
-# install
-sudo apt install ansible
-
-# check v
-ansible --version
-
-# check collections
-ansible-galaxy collection list
-```
-Log
-
-```console
-ansible [core 2.21.5]
-  config file = /etc/ansible/ansible.cfg
-  configured module search path = ['/home/azureuser/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
-  ansible python module location = /usr/lib/python3/dist-packages/ansible
-  ansible collection location = /home/azureuser/.ansible/collections:/usr/share/ansible/collections
-  executable location = /usr/bin/ansible
-  python version = 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0] (/usr/bin/python3)
-  jinja version = 3.1.6
-  pyyaml version = 6.0.3 (with libyaml v0.2.5)
-```
-
-https://docs.ansible.com/projects/ansible/latest/installation_guide/installation_distros.html
-
-### Create folder structure
-
-```bash
-mkdir io_ot_lab
-cd io_ot_lab
-mkdir inventory
-cd inventory
-touch hosts.ini
-cd..
-mkdir playbooks
-touch ansible.cfg
-
-ls
-ansible.cfg  inventory  playbooks
-```
-
-
-## Create zabbix01 Subnet 1 (iDMZ / Management)
-
-10.68.68.5
-
-```bash
-# ssh into vm
-Last login: Wed Nov 11 18:25:27 2026 from 10.68.68.4
-azureuser@zabbix01
-```
-
-![zabbix01](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix01.png)
-
-## Populate folder structure and verify ssh
-
-```bash
-
-azureuser@ansiblectr01
-
-cd io_ot_lab/
-
-sudo nano inventory/hosts.ini
-```
-
-Configure inventory/hosts.ini
-
-```ini
-[ot_nodes]
-zabbix01 ansible_host=10.68.68.5 ansible_user=azureuser
-
-[ot_nodes:vars]
-ansible_connection=ssh
-```
-
-```bash
-ansible-inventory -i inventory/hosts.ini --list
-```
-Verification: Run ansible-inventory -i inventory/hosts.ini --list to ensure Ansible parses the host definition correctly.
-
-```console
-azureuser@ansiblectr01:~/io_ot_lab$ ansible-inventory -i inventory/hosts.ini --list
-{
-    "_meta": {
-        "hostvars": {
-            "10.68.68.5": {
-                "ansible_connection": "ssh",
-                "ansible_user": "azureuser"
-            }
-        },
-        "profile": "inventory_legacy"
-    },
-    "all": {
-        "children": [
-            "ungrouped",
-            "ot_nodes"
-        ]
-    },
-    "ot_nodes": {
-        "hosts": [
-            "10.68.68.5"
-        ]
-    }
-}
-```
-Update your root ansible.cfg file to set the default inventory path and disable strict host key checking for lab environments:
-
-```bash
-azureuser@ansiblectr01
-
-cd io_ot_lab/
-
-sudo nano ansible.cfg
-```
-
-```ini
-[defaults]
-callbacks_enabled = profile_tasks, timer
-inventory = inventory/hosts.ini
-host_key_checking = False
-retry_files_enabled = False
-interpreter_python = auto_silent
-```
-
-```bash
-
-#  Verification: Run ansible-config view to confirm the active configuration.
-ansible-config
-
-# o view your active ansible.cfg configuration file cleanly, use the view action argument:
-ansible-config view
-
-```
-
-### Enable passwordless, secure SSH authentication and log on ansiblectr01 in /opt/ansible
-
-To enable passwordless, secure SSH authentication from your Ansible controller node (ansiblectr01, 10.68.68.4) to your target host (10.68.68.5), you need to generate an SSH key pair on the controller and copy the public key to the remote host.
-
-
-> [!NOTE]  
-> Highlights information that users should take into account, even when skimming.
-
-
-```bash
-
-azureuser@ansiblectr01
-
-ssh-keygen -t rsa -b 4096 -N "" -f ~/.ssh/id_rsa
-
-ls -la ~/.ssh/id_rsa.pub
-
-# Copy Public Key to Target Node
-ssh-copy-id -i ~/.ssh/id_rsa.pub azureuser@10.68.68.5
-
-# ssh login with key no pass
-ssh azureuser@10.68.68.5
-
-# permission annd access to /opt/ansible
-sudo mkdir -p /opt/ansible
-sudo chown -R azureuser:azureuser /opt/ansible
-```
-
-Lets update the ansible.cfg and add a log path also
-
-```ini
-# Version: 1.1.0
-# Description: Global Ansible configuration with password-prompted privilege escalation for lab automation.
-
-[defaults]
-inventory = ./inventory/hosts.ini
-remote_user = azureuser
-private_key_file = ~/.ssh/id_rsa
-host_key_checking = False
-retry_files_enabled = False
-stdout_callback = default
-log_path = /opt/ansible/automation.log
-
-[privilege_escalation]
-become = True
-become_method = sudo
-become_user = root
-become_ask_pass = False
-```
-
-## Playbook linux ping_hosts.yml
-
-
-```bash
-azureuser@ansiblectr01
-
-cd io_ot_lab/
-
-sudo nano playbooks/ping_hosts.yml
-
-```
-
-ping_hosts.yml
-
-```yml
----
-# Version: 1.0.1
-# Description: Ping validation playbook with privilege escalation explicitly disabled
-
-- name: Verify Connectivity Across Purdue Lab Nodes
-  hosts: ot_nodes
-  gather_facts: false
-  become: false
-  tasks:
-    - name: Ping all inventory hosts
-      ansible.builtin.ping:
-```
-
-
-Run it
-
-```bash
-ansible-playbook -i inventory/hosts.ini playbooks/ping_hosts.yml
-```
-log
-
-```console
-PLAY [Verify Connectivity Across Purdue Lab Nodes] ******************************************
-
-TASK [Ping all inventory hosts] *************************************************************
-[...]
-ok: [10.68.68.5]
-
-PLAY RECAP **********************************************************************************
-10.68.68.5                 : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
-
-
-```
-
-## Set up apt-cacher-ng and Apache on ansiblectr01
-
-
-```bash
-sudo apt update
-sudo apt install -y apt-cacher-ng apache2
-
-
-```
-Allow HTTP tunnels through Apt-Cacher NG? Yes
-
-
-
-### Allowed remote repositories
-
-```bash
-
-# Backup the existing configuration file
-sudo cp /etc/apt-cacher-ng/acng.conf /etc/apt-cacher-ng/acng.conf.bak
-
-# check what we have first
-sudo grep -E "PassThroughPattern|Remap-(ubuntu|ppa|ansible|zabbix)" /etc/apt-cacher-ng/acng.conf
-
-# The grep results show that PassThroughPattern is currently commented out or set to specific defaults, and none of your custom Remap rules are present yet.
-
-# You can safely add your whitelisted repositories and update the PassThroughPattern to allow secure connections.
-
-# Run the following command block to append your repository remapping rules to /etc/apt-cacher-ng/acng.conf:
-sudo bash -c 'cat << '\''EOF'\'' >> /etc/apt-cacher-ng/acng.conf
-
-# Ubuntu official mirrors and security updates
-Remap-ubuntu: ubuntu.com archive.ubuntu.com security.ubuntu.com ; security.ubuntu.com/ubuntu
-
-# Zabbix official repository
-Remap-zabbix: repo.zabbix.com ; repo.zabbix.com/
-EOF'
-
-sudo tail -n 15 /etc/apt-cacher-ng/acng.conf
-
-# Append the PassThroughPattern rule to allow secure APT traffic handling:
-sudo bash -c 'echo "PassThroughPattern: .*" >> /etc/apt-cacher-ng/acng.conf'
-
-sudo systemctl restart apt-cacher-ng
-
-sudo systemctl status apt-cacher-ng
-```
-
-/etc/apt/apt.conf.d/01proxy only configures APT (apt, apt-get, apt-cache). Tools outside APT—such as wget, curl, Python, and ansible.builtin.get_url—do not read /etc/apt/apt.conf.d/.
-
-What your acng.conf changes on ansiblectr01 do for you:
-
-* Remap-zabbix: repo.zabbix.com ; [repo.zabbix.com/](https://repo.zabbix.com/) lets APT cache and serve packages from repo.zabbix.com through apt-cacher-ng once the Zabbix repository is added to APT sources.
-
-* PassThroughPattern: .* allows HTTPS/CONNECT traffic to pass through apt-cacher-ng for APT repositories that use HTTPS.
-
-#### Scenario
-
-Download the .deb on ansiblectr01 (or delegate_to: ansiblectr01) and copy it to /tmp/ on zabbix01 with ansible.builtin.copy
-
-Once zabbix-release_latest_7.0+ubuntu26.04_all.deb is staged onto /tmp/ on zabbix01 and installed with ansible.builtin.apt (deb: ...), APT will read the new Zabbix repository configuration and route future apt update and apt upgrade / package installs for Zabbix through your /etc/apt/apt.conf.d/01proxy setting and apt-cacher-ng on ansiblectr01 (10.68.68.4:3142).
+## Install Ansible on ansiblectr01 got ansiblectr01_setup
 
 
 # Playbooks
@@ -1285,6 +967,34 @@ Once zabbix-release_latest_7.0+ubuntu26.04_all.deb is staged onto /tmp/ on zabbi
 ## Executing playbooks
 
 https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_execution.html
+
+
+```bash
+--check
+
+--diff
+
+--limit
+```
+
+
+## Playbook linux/ping_hosts.yml
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/configure_apt_cacher_ng.yml
+
+
+```
 
 ## Playbook linux/configure_apt_cacher_ng.yml
 
@@ -1294,7 +1004,32 @@ azureuser@ansiblectr01
 
 cd ansible-io-ot-lab
 
+--check
+
+--diff
+
+--limit
+
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/configure_apt_cacher_ng.yml
+
+
+```
+
+## Playbook linux/
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/
 
 
 ```
