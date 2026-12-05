@@ -9,10 +9,11 @@
   - [3. Setup ssh](#3-setup-ssh)
   - [4. Populate folder structure](#4-populate-folder-structure)
   - [5. Run ping pong](#5-run-ping-pong)
-  - [6. Set up apt-cacher-ng](#6-set-up-apt-cacher-ng)
+  - [6. Set up apt-cacher-ng (allow-list must be implemented by firewall team)](#6-set-up-apt-cacher-ng-allow-list-must-be-implemented-by-firewall-team)
     - [6.1 Allowed remote repositories](#61-allowed-remote-repositories)
       - [Scenario](#scenario)
-    - [6.2 Veriy manual update on zabbix01](#62-veriy-manual-update-on-zabbix01)
+    - [6.2 Verify playbook updates on hosts](#62-verify-playbook-updates-on-hosts)
+    - [6.3 Veriy manual update on zabbix01](#63-veriy-manual-update-on-zabbix01)
 
 ## 1. Install ansible on ubuntu 26.04
 
@@ -219,7 +220,7 @@ zabbix01 | SUCCESS => {
 ```
 
 
-## 6. Set up apt-cacher-ng
+## 6. Set up apt-cacher-ng (allow-list must be implemented by firewall team)
 
 ```bash
 
@@ -288,7 +289,21 @@ Download the .deb on ansiblectr01 (or delegate_to: ansiblectr01) and copy it to 
 Once zabbix-release_latest_7.0+ubuntu26.04_all.deb is staged onto /tmp/ on zabbix01 and installed with ansible.builtin.apt (deb: ...), APT will read the new Zabbix repository configuration and route future apt update and apt upgrade / package installs for Zabbix through your /etc/apt/apt.conf.d/01proxy setting and apt-cacher-ng on ansiblectr01 (10.68.68.4:3142).
 
 
-### 6.2 Veriy manual update on zabbix01
+### 6.2 Verify playbook updates on hosts
+
+
+```bash
+# run
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/configure_apt_cacher_ng.yml
+
+
+# run an update
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/update_linux_vms.yml
+```
+
+### 6.3 Veriy manual update on zabbix01
 
 
 ```bash
@@ -310,6 +325,8 @@ azureuser@ansiblectr01
 sudo systemctl stop apt-cacher-ng
 
 ssh ansible@10.68.68.5
+
+sudo apt update
 ```
 
 No updates
