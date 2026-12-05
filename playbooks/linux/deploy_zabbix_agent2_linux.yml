@@ -29,7 +29,7 @@
         name: zabbix-agent2
 
   tasks:
-    # Check if the zabbix-agent2 package is already installed on the target hosts to avoid unnecessary reinstallation.
+    # 1: Check if the zabbix-agent2 package is already installed on the target hosts to avoid unnecessary reinstallation.
     - name: Check if zabbix-agent2 is installed
       ansible.builtin.package_facts:
         # It does not know anything about "zabbix" in particular—package_facts 
@@ -43,3 +43,31 @@
         # package literally named zabbix-agent2 is in that dictionary.
         # you can check on zabbix server, dpkg -l | grep -i zabbix
         msg: "zabbix-agent2 package is installed: {{ 'zabbix-agent2' in ansible_facts.packages }}"
+
+        # 3: Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
+    - name: Get the latest zabbix package and download on ansible control node
+      ansible.builtin.get_url:
+        # Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
+        url: "{{ zabbix_release_url }}"
+        dest: "/tmp/{{ zabbix_release_deb }}"
+      # This task is executed only once (run_once: true) and is delegated to the localhost (the Ansible control node) to avoid downloading the package multiple times on each target host.
+      run_once: true
+      become: false
+      delegate_to: localhost
+      # The task will only run if the zabbix-agent2 package is not already installed on the target hosts, as determined by the previous package_facts check.
+      # In --check mode, ansible.builtin.get_url simulates making the change
+      # and reports changed without actually downloading the .deb file to /tmp/ on localhost.
+      when: "'zabbix-agent2' not in ansible_facts.packages"
+
+    # 4: Copy the downloaded Zabbix package from the Ansible control node to the /tmp/ directory on the target hosts.
+    - name: Copy the zabbix package to the target host on /tmp
+      ansible.builtin.copy:
+        # Copy the downloaded Zabbix package from the Ansible control node to the /tmp/ directory on the target hosts.
+        src: "/tmp/{{ zabbix_release_deb }}"
+        dest: "/tmp/{{ zabbix_release_deb }}"
+        mode: "0644"
+      # This task is executed only once, so we dont waste time copying the package to each target host if it is already present.
+      # Fine for a single host like zabbix01, though if zabbix_servers ever has multiple hosts, omitting run_once:
+      # true ensures every host in the group gets the .deb copied to it.
+      run_once: true
+      when: "'zabbix-agent2' not in ansible_facts.packages and not ansible_check_mode"
