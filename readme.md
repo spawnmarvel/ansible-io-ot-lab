@@ -137,6 +137,7 @@ In Bg we do the following:
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_7_no_roleyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_proxy\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_proxy_7_no_roleyml)
   - [playbooks/linux/deploy\_zabbix\_agent2\_linux.yml](#playbookslinuxdeploy_zabbix_agent2_linuxyml)
+  - [playbooks/linux/configure\_https\_zabbix\_apache.yml](#playbookslinuxconfigure_https_zabbix_apacheyml)
 
 
 # 1. Ansible for Infrastructure as Code Overview
@@ -1261,6 +1262,27 @@ cd ansible-io-ot-lab
 --limit
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_agent2_linux.yml
+
+
+```
+
+
+## playbooks/linux/configure_https_zabbix_apache.yml
+
+Deploy zabbix agent2 to all host with linux (we are just missing mysql01)
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini 
 
 
 ```
