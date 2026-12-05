@@ -1215,7 +1215,9 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/check_mysql_zabbix
 
 ## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_7_no_role.yml
 
-You can run this playbook or Playbooks baseline extended for zabbix server where we use roles
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+> You can run this playbook or Playbooks baseline extended for zabbix server where we use roles
 
 ```bash
 azureuser@ansiblectr01
@@ -1235,8 +1237,9 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 
 ## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_proxy_7_no_role.yml
 
-
-You can run this playbook or Playbooks baseline extended for zabbix server where we use roles
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+> You can run this playbook or Playbooks baseline extended for zabbix server where we use roles
 
 ```bash
 azureuser@ansiblectr01
