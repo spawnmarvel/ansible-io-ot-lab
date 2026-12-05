@@ -969,8 +969,8 @@ https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outb
 ## Virtual machines in Rg-swc-vms-01
 
 * zabbix01, 10.68.68.5, (access via temporary socat from ansiblectr01 vias bash)
-* mysql01, 10.68.68.52, no outbund internet by default
-* zabbix02, 10.68.20.15, no outbund internet by default
+* mysql01, 10.68.68.6, no outbund internet by default
+* zabbix02, 10.68.20.04, no outbund internet by default
 
 
 # Ansible configuration POC
@@ -1312,7 +1312,7 @@ cd ansible-io-ot-lab
 
 --limit
 
-ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_7.yml
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_7_no_role.yml
 
 
 ```
@@ -1426,7 +1426,7 @@ Practical Rules for Keeping Mounts Reliable
 
 # Playbooks baseline extended TODO
 
-Here we start with extended playbooks and more roles.
+Here we start with extended playbooks and more.
 
 So the focus here is to make reusalble modules or roles so any playbook can use vars and it also make the playbook smaller since we are chopping up the parts.
 
@@ -1439,6 +1439,13 @@ playbooks\linux\roles\mysql_8_4
 * tasks
 * templates
 * vars
+
+
+Secrets Management: Moving plaintext passwords out of defaults/main.yml into ansible-vault (which your playbook comments already note as the next step).
+
+TLS & Web Hardening: Finishing configure_https_zabbix_apache.yml so Zabbix Web and Semaphore UI run behind proper HTTPS/TLS.
+
+Cross-Platform Completion: Adding the Windows Server setup and WinRM/PSRP patching/agent playbooks so the OT zone demo covers both Linux and Windows end to end.
 
 
 
@@ -1515,6 +1522,6 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 # ansiblectr01_setup windows
 
-Go to ## ansiblectr01_setup\ansible_setup_windows.md
+Go to ansiblectr01_setup\ansible_setup_windows.md
 
 # Playbooks windows
