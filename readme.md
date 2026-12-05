@@ -136,7 +136,8 @@ In Bg we do the following:
   - [playbooks/linux/check\_mysql\_zabbix\_and\_admin\_auth.yml](#playbookslinuxcheck_mysql_zabbix_and_admin_authyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_7_no_roleyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_proxy\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_proxy_7_no_roleyml)
-  - [playbooks/linux/deploy\_zabbix\_agent2\_linux.yml TODO](#playbookslinuxdeploy_zabbix_agent2_linuxyml-todo)
+  - [playbooks/linux/deploy\_zabbix\_agent2\_linux.yml](#playbookslinuxdeploy_zabbix_agent2_linuxyml)
+  - [Verify in zabbix management](#verify-in-zabbix-management)
 - [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml](#playbookslinuxconfigure_https_zabbix_apacheyml)
   - [playbooks/ zabbix server role TODO](#playbooks-zabbix-server-role-todo)
@@ -1310,9 +1311,9 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 
 ```
 
-## playbooks/linux/deploy_zabbix_agent2_linux.yml TODO
+## playbooks/linux/deploy_zabbix_agent2_linux.yml
 
-Deploy zabbix agent2 to all host with linux (we are just missing mysql01)
+Deploy zabbix agent2 to mysql01, then only one we are missing.
 
 ```bash
 azureuser@ansiblectr01
@@ -1329,6 +1330,10 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_agen
 
 
 ```
+
+## Verify in zabbix management
+
+
 
 # Playbooks baseline extended TODO
 
