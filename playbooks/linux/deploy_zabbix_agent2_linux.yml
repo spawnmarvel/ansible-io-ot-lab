@@ -14,10 +14,10 @@
     ubuntu_release: "ubuntu26.04"
     zabbix_release_deb: "zabbix-release_latest_{{ zabbix_version }}+{{ ubuntu_release }}_all.deb"
     zabbix_release_url: "https://repo.zabbix.com/zabbix/{{ zabbix_version }}/ubuntu/pool/main/z/zabbix-release/{{ zabbix_release_deb }}"
-    zabbix_packages:
-      - zabbix-agent2
-    # zabbix server 
+    zabbix_packages: zabbix-agent2
+  
     zabbix_server_name: "10.68.68.5"
+    zabbix_agent_host_name: "mysql01"
     zabbix_agent_config_file: "/etc/zabbix/zabbix_agent2.conf"
     zabbix_agent_log_file_size: "100"
 
@@ -85,3 +85,31 @@
       ansible.builtin.apt:
         name: "{{ zabbix_packages }}"
         state: present
+
+    # 7: this will go to defaults/main.yml
+      # Configure the Zabbix server agent configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
+    - name: Configure zabbix server agent configuration file with database connection details
+      ansible.builtin.lineinfile:
+        path: "{{ zabbix_agent_config_file }}"
+        # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#), 
+        # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=). 
+        # This allows the task to update existing configuration lines or uncomment them if they are commented out.
+        regexp: "^#?\\s*{{ item.key }}="
+        line: "{{ item.key }}={{ item.value }}"
+      loop:
+        - { key: "Server", value: "{{ zabbix_server_name }}" }
+        - { key: "Hostname", value: "{{ zabbix_agent_host_name }}" }
+        - { key: "LogFileSize", value: "{{ zabbix_agent_log_file_size }}" }
+      # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
+      when: not ansible_check_mode
+      # Add notify: Restart zabbix-proxy to your lineinfile task that updates /etc/zabbix/zabbix_server.conf so it only restarts when the file changes.
+      notify: Restart zabbix-agent2
+
+    # this will go to handler/main.yml
+    # 8: Start the zabbix-agent2 services
+    - name: Start zabbix-agent2 processes
+      ansible.builtin.service:
+        name: zabbix-agent2
+        # does not restart zabbix-agent2 if already running, just ensures they are started and enabled on boot, we add notify above in config steps to restart if config changes
+        state: started
+        enabled: true
