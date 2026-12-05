@@ -139,6 +139,7 @@ In Bg we do the following:
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_agent2\_to\_mysql\_8\_4.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_agent2_to_mysql_8_4yml)
   - [Verify in zabbix management](#verify-in-zabbix-management)
   - [Need to do config changes?](#need-to-do-config-changes)
+  - [Baseline done lessons learned](#baseline-done-lessons-learned)
 - [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [playbooks/ zabbix server role TODO](#playbooks-zabbix-server-role-todo)
@@ -1390,13 +1391,61 @@ Then only the config changes, nothing else, so then we have all the configuratio
 
 Add a new field to change, well yes, go ahead, but run it in --diff or --check first
 
+## Baseline done lessons learned
+
+Now the baseline is done and we have our setup running.
+
+The only thing to have in mind is that:
+
+1. Doing a mount is tricky process with automation
+2. It is easy by hand
+
+
+Mounts are tricky to automate because hypervisors expose disks and block devices differently across platforms, device paths can shift on hot-plug or reboots, and mounting before a disk is formatted or before its parent storage/service unit is ready can fail or block boot. Manual setup avoids automation edge cases because you can inspect the exact block device, filesystem, and service state directly before committing anything permanent.
+
+
+Why Automated Mounts Get Tricky Across Hypervisors
+
+* Inconsistent hypervisor disk naming and bus types: Virtual disks can appear as /dev/vdX, /dev/sdX, /dev/nvmeXnY, or by-id/UUID paths depending on the hypervisor and driver stack, so hardcoded device names break across VMs or reboots.
+
+* Unformatted or partially prepared disks: Automation can fail if a newly attached disk has no partition table or filesystem yet, or if a playbook assumes a filesystem already exists.
+
+* Boot and service ordering dependencies: Adding a mount to /etc/fstab without proper options or ordering can stall boot if a device is delayed, while services that write to a mounted path (such as databases or log stores) can start before the mount is active unless service/mount dependencies are aligned.
+
+* Idempotency and drift risks: Re-running naive mount or /etc/fstab tasks can duplicate entries, remount unexpectedly, or fail when a mount point already contains data.
+
+
+
+Practical Rules for Keeping Mounts Reliable
+
+* Mount by UUID or /dev/disk/by-id: Avoid raw /dev/sdX or /dev/vdX names in automation; resolve the target filesystem by UUID or persistent by-id path.
+
+* Separate provisioning from mounting: Prepare/format new disks deliberately or guard mount tasks with explicit checks so automation never formats an active disk by mistake.
+
+* Keep manual verification in the loop for storage changes: Attach and inspect new virtual disks by hand when building a baseline, then automate only well-tested, idempotent mount checks and service dependencies.
+
 # Playbooks baseline extended TODO
 
 Here we start with extended playbooks and more roles.
 
+So the focus here is to make reusalble modules or roles so any playbook can use vars and it also make the playbook smaller since we are chopping up the parts.
+
+Have a look at what we did for installing mysql 8.4:
+
+playbooks\linux\roles\mysql_8_4
+
+* default
+* handlers
+* tasks
+* templates
+* vars
+
+
 
 ## playbooks/linux/configure_https_zabbix_apache.yml TODO
 
+
+But lets secure apache2 before we start with roles.
 
 ```bash
 azureuser@ansiblectr01
