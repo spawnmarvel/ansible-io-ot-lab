@@ -55,7 +55,7 @@ sudo chown -R azureuser:azureuser /opt/ansible
 ## 3 Setup ssh
 
 
-First we must makea key.
+First we must make a key.
 
 ssh-keygen is a command-line utility used to generate, manage, and convert cryptographic authentication keys for the Secure Shell (SSH) protocol.
 
