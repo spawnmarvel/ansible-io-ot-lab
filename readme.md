@@ -139,8 +139,8 @@ In Bg we do the following:
   - [playbooks/linux/deploy\_zabbix\_agent2\_linux.yml](#playbookslinuxdeploy_zabbix_agent2_linuxyml)
 - [Playbooks baseline extended](#playbooks-baseline-extended)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml](#playbookslinuxconfigure_https_zabbix_apacheyml)
-  - [playbooks/ zabxix server role](#playbooks-zabxix-server-role)
-  - [playbooks/ zabxix server proxy role](#playbooks-zabxix-server-proxy-role)
+  - [playbooks/ zabbix server role](#playbooks-zabbix-server-role)
+  - [playbooks/ zabbix server proxy role](#playbooks-zabbix-server-proxy-role)
 - [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
 - [Playbooks windows](#playbooks-windows)
 
@@ -1353,9 +1353,11 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 ```
 
-## playbooks/ zabxix server role
+## playbooks/ zabbix server role
 
 Here we start with extended playbooks and more roles.
+
+Either you ran the zabbix_7_standalone_guided_setup or you can run this
 
 ```bash
 azureuser@ansiblectr01
@@ -1373,9 +1375,11 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 ```
 
-## playbooks/ zabxix server proxy role
+## playbooks/ zabbix server proxy role
 
 Here we start with extended playbooks and more roles.
+
+Either you ran the zabbix_7_standalone_guided_setup or you can run this
 
 ```bash
 azureuser@ansiblectr01
