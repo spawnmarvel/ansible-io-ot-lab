@@ -12,6 +12,7 @@
   - [6. Set up apt-cacher-ng](#6-set-up-apt-cacher-ng)
     - [6.1 Allowed remote repositories](#61-allowed-remote-repositories)
       - [Scenario](#scenario)
+    - [6.2 Veriy manual update on zabbix01](#62-veriy-manual-update-on-zabbix01)
 
 ## 1. Install ansible on ubuntu 26.04
 
@@ -286,3 +287,35 @@ Download the .deb on ansiblectr01 (or delegate_to: ansiblectr01) and copy it to 
 
 Once zabbix-release_latest_7.0+ubuntu26.04_all.deb is staged onto /tmp/ on zabbix01 and installed with ansible.builtin.apt (deb: ...), APT will read the new Zabbix repository configuration and route future apt update and apt upgrade / package installs for Zabbix through your /etc/apt/apt.conf.d/01proxy setting and apt-cacher-ng on ansiblectr01 (10.68.68.4:3142).
 
+
+### 6.2 Veriy manual update on zabbix01
+
+
+```bash
+ssh azureuser@10.68.68.5
+
+sudo apt update
+
+sudo apt upgrade
+
+```
+
+![zabbix01 update](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix01_update.png)
+
+Stop the apt cacher ng and verify no updates possible on zabbix01
+
+```bash
+azureuser@ansiblectr01
+
+sudo systemctl stop apt-cacher-ng
+
+ssh azureuser@10.68.68.5
+```
+
+No updates
+
+The Connection refused error on port 3142 confirms that zabbix01 is actively trying to route its package updates through your controller's proxy, but the proxy service is currently stopped or unreachable.
+
+Yes, exactly. The connection refusal error when the proxy service was stopped—followed by the successful package fetch once started—proves that zabbix01 relies entirely on your internal proxy (ansiblectr01 at 10.68.68.4:3142) for package updates.
+
+![zabbix01 update fail](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix01_update_fail.png
