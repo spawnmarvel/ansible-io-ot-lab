@@ -983,6 +983,12 @@ This is what we are building.
 
 Go to ansiblectr01_setup\ansible_setup_linux.md
 
+1. Install ansible
+2. Set up ansible user
+3. Set up apt-cacher-ng (apache for windows get *msi)
+4. Run ping
+5. Run playbook configure apt-cacher-ng
+
 
 # Playbooks baseline and setup monitoring stack
 
@@ -991,7 +997,6 @@ Playbooks baseline and setup monitoring stack, init nodes and some extra templat
 
 ## Executing playbooks
 
-https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_execution.html
 
 
 ```bash
@@ -1001,6 +1006,8 @@ https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_execut
 
 --limit
 ```
+
+* https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_execution.html
 
 > [!TIP]
 > Optional information to help a user be more successful.
