@@ -71,3 +71,17 @@
       # true ensures every host in the group gets the .deb copied to it.
       run_once: true
       when: "'zabbix-agent2' not in ansible_facts.packages and not ansible_check_mode"
+
+    # 5: Install the Zabbix package on the target hosts using the apt module, which handles package installation and dependency resolution.
+    - name: Install the zabbix package on the target host with apt deb
+      ansible.builtin.apt:
+        deb: /tmp/{{ zabbix_release_deb }}
+        # sudo apt update
+        update_cache: true
+      when: "'zabbix-agent2' not in ansible_facts.packages and not ansible_check_mode"
+
+    # 6: Install all required packages for Zabbix 7.0 LTS
+    - name: install all packets for zabbix 7.0 LTS
+      ansible.builtin.apt:
+        name: "{{ zabbix_packages }}"
+        state: present
