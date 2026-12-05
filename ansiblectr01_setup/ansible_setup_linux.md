@@ -172,7 +172,7 @@ Now use your new ansibleman as user for the first server
 
 
 ```bash
-
+azureuser@ansiblectr01
 
 sudo nano inventory/hosts.ini
 
@@ -198,6 +198,8 @@ zabbix01 ansible_host=10.68.68.5 ansible_user=ansibleman ansible_ssh_private_key
 
 
 ```bash
+
+azureuser@ansiblectr01
 
 # Single host example:
 ansible -i inventory/hosts_azure.ini all -m ping --limit zabbix01
@@ -227,6 +229,8 @@ View Firewall and practical information in readme.md
 
 ```bash
 
+azureuser@ansiblectr01
+
 # This is part of archive.ubuntu.com
 
 sudo apt update
@@ -243,6 +247,8 @@ sudo apt install apache2
 ### 6.1 Allowed remote repositories
 
 ```bash
+
+azureuser@ansiblectr01
 
 # Backup the existing configuration file
 sudo cp /etc/apt-cacher-ng/acng.conf /etc/apt-cacher-ng/acng.conf.bak
@@ -296,6 +302,9 @@ Once zabbix-release_latest_7.0+ubuntu26.04_all.deb is staged onto /tmp/ on zabbi
 
 
 ```bash
+
+azureuser@ansiblectr01
+
 # run
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/configure_apt_cacher_ng.yml
