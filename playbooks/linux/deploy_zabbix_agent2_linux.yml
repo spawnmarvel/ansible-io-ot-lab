@@ -1,7 +1,7 @@
 ---
 # Version 1.0.0.
 # Author: aspen
-# Description: deploy zabbix agent 2 to linux nodes
+# Description: deploy zabbix agent 2
 
 - name: Deploy zabbix agent 2 db_servers_mysql (usually just one)
   hosts: db_servers_mysql
@@ -45,7 +45,7 @@
         # you can check on zabbix server, dpkg -l | grep -i zabbix
         msg: "zabbix-agent2 package is installed: {{ 'zabbix-agent2' in ansible_facts.packages }}"
 
-        # 3: Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
+    # 3: Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
     - name: Get the latest zabbix package and download on ansible control node
       ansible.builtin.get_url:
         # Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
@@ -123,3 +123,12 @@
         # does not restart zabbix-agent2 if already running, just ensures they are started and enabled on boot, we add notify above in config steps to restart if config changes
         state: started
         enabled: true
+
+    # 9: Print manual Zabbix UI registration instructions at the end of the play
+    - name: Print manual Zabbix agent host registration instructions
+      ansible.builtin.debug:
+        msg:
+          - "Go to the Zabbix server web UI (http://{{ zabbix_server_name }}/zabbix) -> Data collection -> Hosts -> Create host"
+          - "Host name: {{ zabbix_agent_host_name }} | Interface: Agent ({{ ansible_facts['default_ipv4']['address'] | default(ansible_host | default('10.68.68.6')) }}:10050)"
+          - "Server (passive allowlist): {{ zabbix_server_name }} | Config file: {{ zabbix_agent_config_file }}"
+          - "After creating host {{ zabbix_agent_host_name }}, link template 'Linux by Zabbix agent' and verify ZBX availability turns green"
