@@ -120,8 +120,8 @@ In Bg we do the following:
   - [Virtual machines in Rg-swc-vms-01](#virtual-machines-in-rg-swc-vms-01)
 - [Ansible configuration POC](#ansible-configuration-poc)
   - [Create ansiblectr01 Subnet 1 (iDMZ / Management)](#create-ansiblectr01-subnet-1-idmz--management)
-  - [ansiblectr01\_setup](#ansiblectr01_setup)
-- [Playbooks baseline and setup monitoring stack](#playbooks-baseline-and-setup-monitoring-stack)
+  - [ansiblectr01\_setup linux](#ansiblectr01_setup-linux)
+- [Playbooks linux baseline and setup monitoring stack](#playbooks-linux-baseline-and-setup-monitoring-stack)
   - [Executing playbooks](#executing-playbooks)
   - [playbooks/linux/ping\_hosts.yml](#playbookslinuxping_hostsyml)
   - [playbooks/linux/audit\_linux\_version.yml](#playbookslinuxaudit_linux_versionyml)
@@ -141,6 +141,8 @@ In Bg we do the following:
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml](#playbookslinuxconfigure_https_zabbix_apacheyml)
   - [playbooks/ zabxix server role](#playbooks-zabxix-server-role)
   - [playbooks/ zabxix server proxy role](#playbooks-zabxix-server-proxy-role)
+- [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
+- [Playbooks windows](#playbooks-windows)
 
 
 # 1. Ansible for Infrastructure as Code Overview
@@ -979,7 +981,7 @@ This is what we are building.
 
 ![ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansiblectr01.png)
 
-## ansiblectr01_setup
+## ansiblectr01_setup linux
 
 Go to ansiblectr01_setup\ansible_setup_linux.md
 
@@ -990,7 +992,7 @@ Go to ansiblectr01_setup\ansible_setup_linux.md
 5. Run playbook configure apt-cacher-ng
 
 
-# Playbooks baseline and setup monitoring stack
+# Playbooks linux baseline and setup monitoring stack
 
 Playbooks baseline and setup monitoring stack, init nodes and some extra templates that are useful.
 
@@ -1332,8 +1334,6 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_agen
 
 Here we start with extended playbooks and more roles.
 
-
-
 ## playbooks/linux/configure_https_zabbix_apache.yml
 
 
@@ -1355,6 +1355,7 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 ## playbooks/ zabxix server role
 
+Here we start with extended playbooks and more roles.
 
 ```bash
 azureuser@ansiblectr01
@@ -1374,6 +1375,7 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 ## playbooks/ zabxix server proxy role
 
+Here we start with extended playbooks and more roles.
 
 ```bash
 azureuser@ansiblectr01
@@ -1391,3 +1393,8 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 ```
 
+# ansiblectr01_setup windows
+
+Go to ## ansiblectr01_setup\ansible_setup_windows.md
+
+# Playbooks windows
