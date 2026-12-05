@@ -121,7 +121,7 @@ In Bg we do the following:
 - [Ansible configuration POC](#ansible-configuration-poc)
   - [Create ansiblectr01 Subnet 1 (iDMZ / Management)](#create-ansiblectr01-subnet-1-idmz--management)
   - [Install Ansible on ansiblectr01 goto ansiblectr01\_setup](#install-ansible-on-ansiblectr01-goto-ansiblectr01_setup)
-- [Playbooks](#playbooks)
+- [Playbooks baseline and setup monitoring stack](#playbooks-baseline-and-setup-monitoring-stack)
   - [Executing playbooks](#executing-playbooks)
   - [playbooks/linux/ping\_hosts.yml](#playbookslinuxping_hostsyml)
   - [playbooks/linux/audit\_linux\_version.yml](#playbookslinuxaudit_linux_versionyml)
@@ -137,7 +137,10 @@ In Bg we do the following:
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_7_no_roleyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_proxy\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_proxy_7_no_roleyml)
   - [playbooks/linux/deploy\_zabbix\_agent2\_linux.yml](#playbookslinuxdeploy_zabbix_agent2_linuxyml)
+- [Playbooks baseline extended](#playbooks-baseline-extended)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml](#playbookslinuxconfigure_https_zabbix_apacheyml)
+  - [playbooks/ zabxix server role](#playbooks-zabxix-server-role)
+  - [playbooks/ zabxix server proxy role](#playbooks-zabxix-server-proxy-role)
 
 
 # 1. Ansible for Infrastructure as Code Overview
@@ -979,7 +982,9 @@ This is what we are building.
 ## Install Ansible on ansiblectr01 goto ansiblectr01_setup
 
 
-# Playbooks
+# Playbooks baseline and setup monitoring stack
+
+Playbooks baseline and setup monitoring stack, init nodes and some extra templates that are useful
 
 ## Executing playbooks
 
@@ -1210,6 +1215,7 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/check_mysql_zabbix
 
 ## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_7_no_role.yml
 
+You can run this playbook or Playbooks baseline extended for zabbix server where we use roles
 
 ```bash
 azureuser@ansiblectr01
@@ -1229,6 +1235,8 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 
 ## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_proxy_7_no_role.yml
 
+
+You can run this playbook or Playbooks baseline extended for zabbix server where we use roles
 
 ```bash
 azureuser@ansiblectr01
@@ -1266,10 +1274,48 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_agen
 
 ```
 
+# Playbooks baseline extended
 
 ## playbooks/linux/configure_https_zabbix_apache.yml
 
-Deploy zabbix agent2 to all host with linux (we are just missing mysql01)
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini 
+
+
+```
+
+## playbooks/ zabxix server role
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini 
+
+
+```
+
+## playbooks/ zabxix server proxy role
+
 
 ```bash
 azureuser@ansiblectr01
