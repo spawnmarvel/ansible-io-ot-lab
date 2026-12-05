@@ -123,9 +123,16 @@ In Bg we do the following:
   - [Install Ansible on ansiblectr01 goto ansiblectr01\_setup](#install-ansible-on-ansiblectr01-goto-ansiblectr01_setup)
 - [Playbooks](#playbooks)
   - [Executing playbooks](#executing-playbooks)
-  - [Playbook linux/ping\_hosts.yml](#playbook-linuxping_hostsyml)
-  - [Playbook linux/configure\_apt\_cacher\_ng.yml](#playbook-linuxconfigure_apt_cacher_ngyml)
-  - [Playbook linux/](#playbook-linux)
+  - [playbooks/linux/ping\_hosts.yml](#playbookslinuxping_hostsyml)
+  - [playbooks/linux/audit\_linux\_version.yml](#playbookslinuxaudit_linux_versionyml)
+  - [playbooks/linux/audit\_firewall\_isolation.yml](#playbookslinuxaudit_firewall_isolationyml)
+  - [playbooks/linux/audit\_dns\_and\_network.yml](#playbookslinuxaudit_dns_and_networkyml)
+  - [playbooks/linux/configure\_apt\_cacher\_ng.yml](#playbookslinuxconfigure_apt_cacher_ngyml)
+  - [playbooks/linux/update\_linux\_vms.yml](#playbookslinuxupdate_linux_vmsyml)
+  - [playbooks/linux/check\_mount\_disks.yml](#playbookslinuxcheck_mount_disksyml)
+  - [playbooks/disk\_azure/configure\_mysql\_mount\_disk.yml](#playbooksdisk_azureconfigure_mysql_mount_diskyml)
+  - [playbooks/linux/check\_mysql\_8\_4\_available.yml](#playbookslinuxcheck_mysql_8_4_availableyml)
+  - [playbooks/linux/deploy\_mysql\_8\_4\_for\_zabbix\_7.yml](#playbookslinuxdeploy_mysql_8_4_for_zabbix_7yml)
 
 
 # 1. Ansible for Infrastructure as Code Overview
@@ -986,7 +993,7 @@ https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_execut
 > Optional information to help a user be more successful.
 
 
-## Playbook linux/ping_hosts.yml
+##  playbooks/linux/ping_hosts.yml
 
 ```bash
 azureuser@ansiblectr01
@@ -1004,7 +1011,65 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/configure_apt_cach
 
 ```
 
-## Playbook linux/configure_apt_cacher_ng.yml
+## playbooks/linux/audit_linux_version.yml
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/audit_linux_version.yml
+
+
+```
+
+
+## playbooks/linux/audit_firewall_isolation.yml
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/audit_firewall_isolation.yml
+
+
+```
+
+## playbooks/linux/audit_dns_and_network.yml
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/audit_dns_and_network.yml
+
+
+```
+
+##  playbooks/linux/configure_apt_cacher_ng.yml
 
 
 ```bash
@@ -1023,7 +1088,7 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/configure_apt_cach
 
 ```
 
-## Playbook linux/
+## playbooks/linux/update_linux_vms.yml
 
 
 ```bash
@@ -1037,7 +1102,85 @@ cd ansible-io-ot-lab
 
 --limit
 
-ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/update_linux_vms.yml
 
 
 ```
+
+## playbooks/linux/check_mount_disks.yml
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/check_mount_disks.yml
+
+
+```
+
+## playbooks/disk_azure/configure_mysql_mount_disk.yml
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/disk_azure/configure_mysql_mount_disk.yml
+
+
+```
+
+## playbooks/linux/check_mysql_8_4_available.yml
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/check_mysql_8_4_available.yml
+
+
+```
+
+## playbooks/linux/deploy_mysql_8_4_for_zabbix_7.yml
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_mysql_8_4_for_zabbix_7.yml
+
+
+```
+
+
