@@ -8,7 +8,7 @@
   - [2. Create folder structure example](#2-create-folder-structure-example)
   - [3 Setup ssh](#3-setup-ssh)
   - [4 Populate folder structure](#4-populate-folder-structure)
-  - [5 Run first playbook](#5-run-first-playbook)
+  - [5 Run ping pong](#5-run-ping-pong)
 
 ## 1. Install ansible on ubuntu 26.04
 
@@ -132,7 +132,7 @@ exit
 
 ## 4 Populate folder structure 
 
-Here we need to create a dedicated ansible user on our machines
+Now use your new ansibleman as user for the first server
 
 
 ```bash
@@ -145,5 +145,22 @@ sudo nano inventory/hosts.ini
 ansible-inventory -i inventory/hosts.ini --list
 ```
 
+hosts_azure.ini
 
-## 5 Run first playbook
+```ini
+# Version: 2.0.0
+# Description: Multi-zone Ansible static inventory defining topological zones, functional roles, and connection parameters.
+
+[control_node]
+ansiblectr01 ansible_host=10.68.68.4 ansible_user=azureuser ansible_connection=local
+
+[zabbix_servers]
+zabbix01 ansible_host=10.68.68.5 ansible_user=ansibleman ansible_ssh_private_key_file=~/.ssh/id_rsa
+```
+
+## 5 Run ping pong
+
+
+```bash
+
+```
