@@ -139,6 +139,7 @@ In Bg we do the following:
   - [playbooks/linux/deploy\_zabbix\_agent2\_linux.yml](#playbookslinuxdeploy_zabbix_agent2_linuxyml)
   - [Verify in zabbix management](#verify-in-zabbix-management)
 - [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
+  - [Need to do config changes?](#need-to-do-config-changes)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml](#playbookslinuxconfigure_https_zabbix_apacheyml)
   - [playbooks/ zabbix server role TODO](#playbooks-zabbix-server-role-todo)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
@@ -1334,10 +1335,31 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_agen
 ## Verify in zabbix management
 
 
+![baseline up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/baseline_up.png)
+
 
 # Playbooks baseline extended TODO
 
 Here we start with extended playbooks and more roles.
+
+## Need to do config changes?
+
+Just run the playbooks again with new changes, example:
+
+From
+
+```ini
+zabbix_agent_log_file_size: "100"
+```
+
+To
+
+```ini
+zabbix_agent_log_file_size: "200"
+
+```
+
+And run the playbook again, since we are ussing notify and handlers.
 
 ## playbooks/linux/configure_https_zabbix_apache.yml
 
