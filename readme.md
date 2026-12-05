@@ -136,7 +136,7 @@ In Bg we do the following:
   - [playbooks/linux/check\_mysql\_zabbix\_and\_admin\_auth.yml](#playbookslinuxcheck_mysql_zabbix_and_admin_authyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_7_no_roleyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_proxy\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_proxy_7_no_roleyml)
-  - [playbooks/linux/deploy\_zabbix\_agent2\_linux.yml](#playbookslinuxdeploy_zabbix_agent2_linuxyml)
+  - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_agent2\_linux.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_agent2_linuxyml)
   - [Verify in zabbix management](#verify-in-zabbix-management)
 - [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
   - [Need to do config changes?](#need-to-do-config-changes)
@@ -1312,7 +1312,7 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 
 ```
 
-## playbooks/linux/deploy_zabbix_agent2_linux.yml
+## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_agent2_linux.yml
 
 Deploy zabbix agent2 to mysql01, then only one we are missing.
 
@@ -1327,7 +1327,7 @@ cd ansible-io-ot-lab
 
 --limit
 
-ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_agent2_linux.yml
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_agent2_linux.yml
 
 
 ```
