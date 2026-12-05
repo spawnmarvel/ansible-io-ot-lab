@@ -1,0 +1,45 @@
+---
+# Version 1.0.0.
+# Author: aspen
+# Description: deploy zabbix agent 2 to linux nodes
+
+- name: Deploy zabbix agent 2 db_servers_mysql (usually just one)
+  host: db_servers_mysql
+  gather_facts: true
+
+  # vars before moving into more secure vault or role
+  # this will go to defaults/main.yml
+  vars:
+    zabbix_version: "7.0"
+    ubuntu_release: "ubuntu26.04"
+    zabbix_release_deb: "zabbix-release_latest_{{ zabbix_version }}+{{ ubuntu_release }}_all.deb"
+    zabbix_release_url: "https://repo.zabbix.com/zabbix/{{ zabbix_version }}/ubuntu/pool/main/z/zabbix-release/{{ zabbix_release_deb }}"
+    zabbix_packages:
+      - zabbix-agent2
+    # zabbix server 
+    zabbix_server_name: "10.68.68.5"
+    zabbix_agent_config_file: "/etc/zabbix/zabbix_agent2.conf"
+    zabbix_agent_log_file_size: "100"
+
+  # This means we can do in place config changes at playbook level and force to zabbix
+  # When a task uses notify: Restart zabbix-proxy, Ansible looks for a handler named Restart zabbix-proxy under a handlers:
+  handlers:
+    - name: Restart zabbix-agent2
+      ansible.builtin.service:
+        name: zabbix-agent2
+
+  tasks:
+    # Check if the zabbix-agent2 package is already installed on the target hosts to avoid unnecessary reinstallation.
+    - name: Check if zabbix-agent2 is installed
+      ansible.builtin.package_facts:
+        # It does not know anything about "zabbix" in particular—package_facts 
+        # simply pulls the entire list of installed packages into ansible_facts.packages.
+        manager: auto
+
+    # 2: Print the installation status of the zabbix-proxy-sqlite3 package to provide feedback on whether the package is already installed or needs to be installed.
+    - name: Print zabbix-agent2 package installation status
+      ansible.builtin.debug:
+        # and then your expression ('zabbix-proxy-sqlite3' in ansible_facts.packages) checks whether a
+        # package literally named zabbix-proxy-sqlite3 is in that dictionary.
+        # you can check on zabbix server, dpkg -l | grep -i zabbix
+        msg: "zabbix-agent2 package is installed: {{ 'zabbix-agent2' in ansible_facts.packages }}"

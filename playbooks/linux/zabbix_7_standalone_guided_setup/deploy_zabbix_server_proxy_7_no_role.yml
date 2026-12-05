@@ -49,9 +49,8 @@
     # 1: Check if the zabbix-proxy-sqlite3 package is already installed on the target hosts to avoid unnecessary reinstallation.
     - name: Check if zabbix-proxy-sqlite3 is installed
       ansible.builtin.package_facts:
-        # Gather package facts to check if the zabbix-proxy-sqlite3 package is installed on the target hosts.
-        # This module collects information about installed packages, which can be used to determine the installation status of specific packages.
-        # It does not know anything about "zabbix" in particular—package_facts simply pulls the entire list of installed packages into ansible_facts.packages.
+        # It does not know anything about "zabbix" in particular—package_facts 
+        # simply pulls the entire list of installed packages into ansible_facts.packages.
         manager: auto
 
     # 2: Print the installation status of the zabbix-proxy-sqlite3 package to provide feedback on whether the package is already installed or needs to be installed.
