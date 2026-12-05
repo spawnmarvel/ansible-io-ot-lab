@@ -222,6 +222,9 @@ zabbix01 | SUCCESS => {
 
 ## 6. Set up apt-cacher-ng (allow-list must be implemented by firewall team)
 
+
+View Firewall and practical information in readme.md
+
 ```bash
 
 # This is part of archive.ubuntu.com
