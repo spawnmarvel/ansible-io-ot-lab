@@ -134,7 +134,9 @@ In Bg we do the following:
   - [playbooks/linux/check\_mysql\_8\_4\_available.yml](#playbookslinuxcheck_mysql_8_4_availableyml)
   - [playbooks/linux/deploy\_mysql\_8\_4\_for\_zabbix\_7.yml](#playbookslinuxdeploy_mysql_8_4_for_zabbix_7yml)
   - [playbooks/linux/check\_mysql\_zabbix\_and\_admin\_auth.yml](#playbookslinuxcheck_mysql_zabbix_and_admin_authyml)
-  - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_7.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_7yml)
+  - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_7_no_roleyml)
+  - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_proxy\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_proxy_7_no_roleyml)
+  - [playbooks/linux/deploy\_zabbix\_agent\_linux.yml](#playbookslinuxdeploy_zabbix_agent_linuxyml)
 
 
 # 1. Ansible for Infrastructure as Code Overview
@@ -1205,7 +1207,7 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/check_mysql_zabbix
 ```
 
 
-## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_7.yml
+## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_7_no_role.yml
 
 
 ```bash
@@ -1224,4 +1226,42 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 
 ```
 
+## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_proxy_7_no_role.yml
+
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_proxy_7_no_role.yml
+
+
+```
+
+## playbooks/linux/deploy_zabbix_agent_linux.yml
+
+Deploy to all host with linux (we are just missing mysql01)
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_agent_linux.yml
+
+
+```
 
