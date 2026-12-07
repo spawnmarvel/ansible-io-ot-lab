@@ -1,10 +1,14 @@
 ---
 # Version: 1.0.0
 # Author: aspen
-# Description: Master playbook to deploy the zabbix server proxy on a target host without using a role or vault. 
-# Why do we not use roles? Because we want to keep it simple and easy to understand for new users. 
-# Roles can be complex and may require additional configuration, which can be overwhelming for beginners. 
+# Description: Master playbook to deploy the zabbix server proxy on a target host without using a role or vault.
+# Why do we not use roles? Because we want to keep it simple and easy to understand for new users.
+# Roles can be complex and may require additional configuration, which can be overwhelming for beginners.
 # By using a single playbook, we can provide a clear and straightforward example of how to deploy the Zabbix server without the added complexity of roles.
+
+# ==============================================================================
+# Main section
+# ==============================================================================
 
 - name: Deploy zabbix server proxy on a target host without using a role or vault
   hosts: zabbix_proxies
@@ -38,18 +42,20 @@
       ansible.builtin.service:
         name: zabbix-proxy
         state: restarted
-    
+
     - name: Restart zabbix-agent2
       ansible.builtin.service:
         name: zabbix-agent2
         state: restarted
-  
+    # ==============================================================================
+  # Subsection 1: Check packets, copy and verify
+  # ==============================================================================
 
   tasks:
     # 1: Check if the zabbix-proxy-sqlite3 package is already installed on the target hosts to avoid unnecessary reinstallation.
     - name: Check if zabbix-proxy-sqlite3 is installed
       ansible.builtin.package_facts:
-        # It does not know anything about "zabbix" in particular—package_facts 
+        # It does not know anything about "zabbix" in particular—package_facts
         # simply pulls the entire list of installed packages into ansible_facts.packages.
         manager: auto
 
@@ -89,6 +95,10 @@
       run_once: true
       when: "'zabbix-proxy-sqlite3' not in ansible_facts.packages and not ansible_check_mode"
 
+    # ==============================================================================
+    # Subsection 2: Install zabbix proxy, agent2 and configure zabbix
+    # ==============================================================================
+
     # 5: Install the Zabbix package on the target hosts using the apt module, which handles package installation and dependency resolution.
     - name: Install the zabbix package on the target host with apt deb
       ansible.builtin.apt:
@@ -105,11 +115,12 @@
 
       # this will go to defaults/main.yml
       # 7 Configure the Zabbix server proxy configuration file
-    - name: Configure zabbix server proxy configuration file 
+    - name: Configure zabbix server proxy configuration file
       ansible.builtin.lineinfile:
-        path: "{{ zabbix_proxy_config_file }}"
-         # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#), 
-        # followed by any whitespace, and then the key (e.g., Server, DBName, etc.) followed by an equals sign (=). 
+        path:
+          "{{ zabbix_proxy_config_file }}"
+          # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#),
+        # followed by any whitespace, and then the key (e.g., Server, DBName, etc.) followed by an equals sign (=).
         # This allows the task to update existing configuration lines or uncomment them if they are commented out.
         regexp: "^#?\\s*{{ item.key }}="
         line: "{{ item.key }}={{ item.value }}"
@@ -144,14 +155,17 @@
       # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
       when: not ansible_check_mode
 
+    # ==============================================================================
+    # Subsection 3: Configure agent2 and print guide
+    # ==============================================================================
 
-      # this will go to defaults/main.yml
-      # Configure the Zabbix server agent configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
+    # this will go to defaults/main.yml
+    # Configure the Zabbix server agent configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
     - name: Configure zabbix server agent configuration file with database connection details
       ansible.builtin.lineinfile:
         path: "{{ zabbix_agent_config_file }}"
-        # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#), 
-        # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=). 
+        # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#),
+        # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=).
         # This allows the task to update existing configuration lines or uncomment them if they are commented out.
         regexp: "^#?\\s*{{ item.key }}="
         line: "{{ item.key }}={{ item.value }}"

@@ -3,6 +3,10 @@
 # Author: aspen
 # Description: deploy zabbix agent 2
 
+# ==============================================================================
+# Main section
+# ==============================================================================
+
 - name: Deploy zabbix agent 2 db_servers_mysql (usually just one)
   hosts: db_servers_mysql
   gather_facts: true
@@ -15,7 +19,7 @@
     zabbix_release_deb: "zabbix-release_latest_{{ zabbix_version }}+{{ ubuntu_release }}_all.deb"
     zabbix_release_url: "https://repo.zabbix.com/zabbix/{{ zabbix_version }}/ubuntu/pool/main/z/zabbix-release/{{ zabbix_release_deb }}"
     zabbix_packages: zabbix-agent2
-  
+
     zabbix_server_name: "10.68.68.5"
     zabbix_agent_host_name: "mysql01"
     zabbix_agent_config_file: "/etc/zabbix/zabbix_agent2.conf"
@@ -29,11 +33,14 @@
         name: zabbix-agent2
         state: restarted
 
+  # ==============================================================================
+  # Subsection 1: Check packets, copy and verify
+  # ==============================================================================
   tasks:
     # 1: Check if the zabbix-agent2 package is already installed on the target hosts to avoid unnecessary reinstallation.
     - name: Check if zabbix-agent2 is installed
       ansible.builtin.package_facts:
-        # It does not know anything about "zabbix" in particular—package_facts 
+        # It does not know anything about "zabbix" in particular—package_facts
         # simply pulls the entire list of installed packages into ansible_facts.packages.
         manager: auto
 
@@ -73,6 +80,10 @@
       run_once: true
       when: "'zabbix-agent2' not in ansible_facts.packages and not ansible_check_mode"
 
+    # ==============================================================================
+    # Subsection 1: install
+    # ==============================================================================
+
     # 5: Install the Zabbix package on the target hosts using the apt module, which handles package installation and dependency resolution.
     - name: Install the zabbix package on the target host with apt deb
       ansible.builtin.apt:
@@ -87,13 +98,16 @@
         name: "{{ zabbix_packages }}"
         state: present
 
+    # ==============================================================================
+    # Subsection 2: configure and print
+    # ==============================================================================
     # 7: this will go to defaults/main.yml
-      # Configure the Zabbix server agent configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
+    # Configure the Zabbix server agent configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
     - name: Configure zabbix server agent configuration file with database connection details
       ansible.builtin.lineinfile:
         path: "{{ zabbix_agent_config_file }}"
-        # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#), 
-        # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=). 
+        # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#),
+        # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=).
         # This allows the task to update existing configuration lines or uncomment them if they are commented out.
         regexp: "^#?\\s*{{ item.key }}="
         line: "{{ item.key }}={{ item.value }}"
