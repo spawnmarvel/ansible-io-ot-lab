@@ -2,8 +2,8 @@
 # Version: 1.0.0
 # Author: aspen
 # Description: Master playbook to deploy the zabbix server withoput using a role
-# Why do we not use roles? Because we want to keep it simple and easy to understand for new users. 
-# Roles can be complex and may require additional configuration, which can be overwhelming for beginners. 
+# Why do we not use roles? Because we want to keep it simple and easy to understand for new users.
+# Roles can be complex and may require additional configuration, which can be overwhelming for beginners.
 # By using a single playbook, we can provide a clear and straightforward example of how to deploy the Zabbix server without the added complexity of roles.
 
 # This playbook is designed to install and configure the Zabbix server on all hosts in the zabbix_servers group,
@@ -14,6 +14,10 @@
 # - Ensure that the Zabbix database is created ny mysql and the zabbix user has the necessary privileges to manage the database.
 # - Ensure that MySQL has a dedicated data disk or partition for the Zabbix database to optimize performance and prevent data loss.
 # All prerequisites are done with other playbooks.
+
+# ==============================================================================
+# Main section
+# ==============================================================================
 
 - name: Deploy zabbix server on a target host without using a role or vault
   hosts: zabbix_servers
@@ -47,11 +51,16 @@
       ansible.builtin.service:
         name: zabbix-server
         state: restarted
+
+  # ==============================================================================
+  # Subsection 1:
+  # ==============================================================================
+
   tasks:
     # 1: Check if the zabbix-server package is already installed on the target hosts to avoid unnecessary reinstallation.
     - name: Check if zabbix-server package is installed
       ansible.builtin.package_facts:
-        # It does not know anything about "zabbix" in particular—package_facts 
+        # It does not know anything about "zabbix" in particular—package_facts
         # simply pulls the entire list of installed packages into ansible_facts.packages.
         manager: auto
 
@@ -91,6 +100,10 @@
       run_once: true
       when: "'zabbix-server-mysql' not in ansible_facts.packages and not ansible_check_mode"
 
+    # ==============================================================================
+    # Subsection 2: Install, check database and prepare
+    # ==============================================================================
+
     # 5: Install the Zabbix package on the target hosts using the apt module, which handles package installation and dependency resolution.
     - name: Install the zabbix package on the target host with apt deb
       ansible.builtin.apt:
@@ -120,7 +133,6 @@
     - name: Print the output of the MySQL login attempt
       ansible.builtin.debug:
         msg: "rc={{ mysql_databases.rc | default('skipped') }} | stdout={{ mysql_databases.stdout | default('') }} | stderr={{ mysql_databases.stderr | default('') }}"
-
 
     # 9: Check if the server.sql.gz file exists on the target host before attempting to import it into the database.
     - name: Check if /usr/share/zabbix-sql-scripts/mysql/server.sql.gz exists on the target host
@@ -153,11 +165,14 @@
         - zabbix_sql_scripts_stat.stat.exists
         - zabbix_tables_check.rc == 0
         - zabbix_tables_check.stdout_lines | length == 0
-    
 
     - name: Print the output of the MySQL log_bin_trust_function_creators
       ansible.builtin.debug:
         msg: "rc={{ mysql_log_bin_output_on.rc | default('skipped') }} | stdout={{ mysql_log_bin_output_on.stdout | default('') }} | stderr={{ mysql_log_bin_output_on.stderr | default('') }}"
+
+    # ==============================================================================
+    # Subsection 3: Import the initial schema and data from the Zabbix server package into the Zabbix database on the MySQL host
+    # ==============================================================================
 
     # 11: Import the initial schema and data from the Zabbix server package into the Zabbix database on the MySQL host, but only if the server.sql.gz file exists and there are no existing tables in the database.
     # This depends on the previous tasks to ensure that the import is only performed when necessary, maintaining idempotency and avoiding data loss.
@@ -190,18 +205,21 @@
         - zabbix_sql_scripts_stat.stat.exists
         - zabbix_tables_check.rc == 0
         - zabbix_tables_check.stdout_lines | length == 0
-      
+
     - name: Print the output of the MySQL log_bin_trust_function_creators
       ansible.builtin.debug:
         msg: "rc={{ mysql_log_bin_output_off.rc | default('skipped') }} | stdout={{ mysql_log_bin_output_off.stdout | default('') }} | stderr={{ mysql_log_bin_output_off.stderr | default('') }}"
 
-      # this will go to defaults/main.yml
-      # 14: Configure the Zabbix server configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
+    # ==============================================================================
+    # Subsection 4: Configure zabbix, enable and restart services and print guide
+    # ==============================================================================
+    # this will go to defaults/main.yml
+    # 14: Configure the Zabbix server configuration file with the database connection details to ensure that the Zabbix server can connect to the MySQL database.
     - name: Configure zabbix server configuration file with database connection details
       ansible.builtin.lineinfile:
         path: "{{ zabbix_config_file }}"
-        # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#), 
-        # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=). 
+        # The regexp pattern "^#?\s*{{ item.key }}=" matches lines that start with an optional comment character (#),
+        # followed by any whitespace, and then the key (e.g., DBHost, DBName, etc.) followed by an equals sign (=).
         # This allows the task to update existing configuration lines or uncomment them if they are commented out.
         regexp: "^#?\\s*{{ item.key }}="
         line: "{{ item.key }}={{ item.value }}"
@@ -250,7 +268,6 @@
         - zabbix-agent2
         - apache2
         - php8.5-fpm
-
 
     - name: Print manual Zabbix frontend setup instructions
       ansible.builtin.debug:
