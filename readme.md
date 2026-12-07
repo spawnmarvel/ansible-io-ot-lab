@@ -1317,6 +1317,36 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 
 ```
 
+
+Use socat on ansiblectr01 (your jump/control host) and vist zabbix welcome
+
+Socat must be started every time
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+
+Yes—running socat in your terminal like that is temporary. It stops as soon as you press Ctrl+C, close the SSH session, or reboot ansiblectr01, so you have to start it again whenever you want to check Zabbix via that relay.
+
+Use socat on ansiblectr01 (your jump/control host) to forward a local port on ansiblectr01 to port 80 on zabbix01, then either browse http://<ansiblectr01-ip>:8080/zabbix directly or tunnel 8080 to your local machine over SSH.
+
+
+Open NSG 8080 in Azure on ansiblectr01
+
+```bash
+bash socat/run_socat.sh
+
+# stop it.
+
+bash socat/pkill_socat.sh
+
+```
+
+Configure zabbix in the gui and voila!
+
+![zabbix_up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_up.png)
+
+
+
 ## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_proxy_7_no_role.yml
 
 > [!NOTE]  
@@ -1340,6 +1370,17 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 
 
 ```
+
+Go to zabbix gui and configure the proxy.
+
+Add a host with same name and use monitored by proxy and pick self
+
+![proxy up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_proxy_up.png)
+
+And add it to the front page.
+
+
+![front page](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/front_page.png)
 
 ## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_agent2_to_mysql_8_4.yml
 
