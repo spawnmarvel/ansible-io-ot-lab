@@ -1,0 +1,5 @@
+# Version: 1.0.0
+# Description: Non-secret defaults for vault_test role
+---
+vault_test_greeting: "Hello from Option 2 test"
+vault_test_secret: "{{ vault_test_secret_value }}"
