@@ -138,7 +138,7 @@ In Bg we do the following:
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_proxy\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_proxy_7_no_roleyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_agent2\_to\_mysql\_8\_4.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_agent2_to_mysql_8_4yml)
   - [Verify in zabbix management](#verify-in-zabbix-management)
-  - [Need to do config changes?](#need-to-do-config-changes)
+  - [Need to do config changes? Do a demo on it!](#need-to-do-config-changes-do-a-demo-on-it)
   - [Baseline done lessons learned](#baseline-done-lessons-learned)
 - [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
@@ -1414,20 +1414,35 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 
 ![baseline up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/baseline_up.png)
 
-## Need to do config changes?
+## Need to do config changes? Do a demo on it!
 
 Just run the playbooks again with new changes, example:
+
+deploy_zabbix_agent2_to_mysql_8_4.yml
 
 From
 
 ```ini
-zabbix_agent_log_file_size: "100"
+zabbix_agent_log_file_size: "200"
 ```
 
 To
 
 ```ini
-zabbix_agent_log_file_size: "200"
+zabbix_agent_log_file_size: "300"
+
+```
+On localhost
+
+```bash
+git add .
+git commit -m "chg agent2"
+git pull origin main
+
+```
+On ansiblectr01
+
+```bash
 
 ```
 
