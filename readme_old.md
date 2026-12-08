@@ -14,7 +14,7 @@ Using KVM, one can run multiple virtual machines running unmodified Linux or Win
 KVM is open source software. The kernel component of KVM is included in mainline Linux, as of 2.6.20. The userspace component of KVM is included in mainline QEMU, as of 1.3. 
 
 * https://github.com/spawnmarvel/kvm-lab/tree/main
-
+/etc/netplan
 From here on and out, we only focus on:
 
 1. Azure Bicep Infrastructure as Code (IaC) tool
