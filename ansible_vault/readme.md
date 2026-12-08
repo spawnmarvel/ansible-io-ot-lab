@@ -91,6 +91,9 @@ Create roles/vault_test/vars/vault.yml directly on ansiblectr01 using ansible-va
 ```bash
 cd ~/ansible-io-ot-lab
 
+# we do not have this on github, so we must create it for the test on ansiblectr01
+mkdir -p playbooks/test/roles/vault_test/vars
+
 EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
 
 # edit the file if needed
