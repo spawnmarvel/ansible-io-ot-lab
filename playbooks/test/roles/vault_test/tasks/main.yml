@@ -3,4 +3,7 @@
 ---
 - name: Load encrypted vault variables
   ansible.builtin.include_vars:
+    # this file is only created on the controlle node, ansiblectr01 with ansible-vault
+    # Created and encrypted on ansiblectr01 with ansible-vault—and overrides 
+    # the placeholder vault_test_secret_value from vars/main.yml.
     file: vault.yml
