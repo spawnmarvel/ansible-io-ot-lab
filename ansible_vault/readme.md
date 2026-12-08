@@ -87,7 +87,7 @@ cd ~
 
 ls -lah
 cat .vault_pass.txt
-
+# you see the password
 ```
 
 3. Create the encrypted vars/vault.yml file on ansiblectr01:

@@ -1575,7 +1575,10 @@ cd ~
 ls -lah
 cat .vault_pass.txt
 
+# you see the password
 ```
+
+If you did not do that go to ansible_vault, before you continue.
 
 ```bash
 azureuser@ansiblectr01
