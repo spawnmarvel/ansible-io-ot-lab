@@ -271,6 +271,10 @@ git pull origin main
 
 
 EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
+
+# edit it
+
+EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
 ```
 
 Inside nano, enter the secret under the same variable name as vars/main.yml, save (Ctrl+O, Enter), and exit (Ctrl+X):

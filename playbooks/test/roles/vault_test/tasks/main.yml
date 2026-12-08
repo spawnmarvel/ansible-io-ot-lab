@@ -1,0 +1,6 @@
+# Version: 1.0.0
+# Description: Load encrypted vault.yml to override example vars
+---
+- name: Load encrypted vault variables
+  ansible.builtin.include_vars:
+    file: vault.yml

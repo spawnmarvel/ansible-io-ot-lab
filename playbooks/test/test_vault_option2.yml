@@ -5,8 +5,6 @@
   hosts: localhost
   connection: local
   gather_facts: false
-  vars_files:
-    - roles/vault_test/vars/vault.yml
   roles:
     - vault_test
   tasks:
@@ -15,6 +13,6 @@
         msg: "{{ vault_test_greeting }} | Secret length: {{ vault_test_secret | length }}"
 
    # this is just for show
-    - name: Print combined values
+    - name: Print combined values string
       ansible.builtin.debug:
         msg: "{{ vault_test_greeting }} | Secret string: {{ vault_test_secret }}"
