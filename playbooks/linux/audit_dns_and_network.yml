@@ -38,7 +38,7 @@
       register: netplan_output
       changed_when: false
 
-    - name: Display DNS host ips from a cloud-init.yml file /etc/netplan
+    - name: Get filenames from a cloud-init.yml file /etc/netplan
       ansible.builtin.debug:
         msg: "cloud-init.yml file names {{ netplan_output.stdout_lines }}"
 
