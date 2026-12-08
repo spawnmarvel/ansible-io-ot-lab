@@ -132,7 +132,7 @@ In Bg we do the following:
   - [playbooks/linux/check\_mount\_disks.yml](#playbookslinuxcheck_mount_disksyml)
   - [playbooks/disk\_azure/configure\_mysql\_mount\_disk.yml](#playbooksdisk_azureconfigure_mysql_mount_diskyml)
   - [playbooks/linux/check\_mysql\_8\_4\_available.yml](#playbookslinuxcheck_mysql_8_4_availableyml)
-  - [playbooks/linux/deploy\_mysql\_8\_4\_for\_zabbix\_7.yml](#playbookslinuxdeploy_mysql_8_4_for_zabbix_7yml)
+  - [playbooks/linux/deploy\_mysql\_8\_4\_for\_zabbix\_7.yml with roles mysql\_8\_4](#playbookslinuxdeploy_mysql_8_4_for_zabbix_7yml-with-roles-mysql_8_4)
   - [playbooks/linux/check\_mysql\_zabbix\_and\_admin\_auth.yml](#playbookslinuxcheck_mysql_zabbix_and_admin_authyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_7_no_roleyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_proxy\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_proxy_7_no_roleyml)
@@ -144,7 +144,7 @@ In Bg we do the following:
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [Ansible vault and roles](#ansible-vault-and-roles)
     - [Standard 4-Step Rollout Gate for Every New Role](#standard-4-step-rollout-gate-for-every-new-role)
-  - [playbooks/ zabbix server role TODO](#playbooks-zabbix-server-role-todo)
+  - [role playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7](#role-playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
 - [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
 - [Playbooks windows](#playbooks-windows)
@@ -1215,7 +1215,7 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/check_mysql_8_4_av
 
 ```
 
-## playbooks/linux/deploy_mysql_8_4_for_zabbix_7.yml
+## playbooks/linux/deploy_mysql_8_4_for_zabbix_7.yml with roles mysql_8_4
 
 This uses a role
 
@@ -1574,7 +1574,7 @@ roles/<role_name>/
 
 
 
-## playbooks/ zabbix server role TODO
+## role playbooks/deploy_zabbix_server_7.yml with roles zabbix_server_7
 
 Here we start with extended playbooks and more roles.
 
@@ -1593,7 +1593,7 @@ cd ansible-io-ot-lab
 
 --limit
 
-ansible-playbook -i inventory/hosts_azure.ini 
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml
 
 
 ```

@@ -1,0 +1,24 @@
+---
+# Version: 1.0.0
+# Author: aspen
+# Description: Master playbook to deploy the zabbix server using a role
+
+# This playbook is designed to install and configure the Zabbix server on all hosts in the zabbix_servers group,
+# Ensuring that the monitoring system is set up correctly and ready for use.
+# Prerequisites:
+# - Ensure that the target hosts are running a supported version of Ubuntu (e.g., Ubuntu 26.04).
+# - Ensure that MySQL is installed and running on the database server:
+# - Ensure that the Zabbix database is created and mysql and the zabbix user, admin user has the necessary privileges to manage the database.
+# - Ensure that MySQL has a dedicated data disk or partition for the Zabbix database to optimize performance and prevent data loss.
+# All prerequisites are done with other playbooks.
+
+# ==============================================================================
+# Main section
+# ==============================================================================
+
+- name: Deploy zabbix server on a target host using a role and vault
+  hosts: zabbix_servers
+  become: true
+
+  roles:
+    - zabbix_server_7
