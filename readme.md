@@ -1520,7 +1520,29 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 ## Ansible vault
 
-Go to ansiblE_vault
+Go to ansible_vault.
+
+The main setup is:
+
+Enterprise Role Layout With Vault in Git
+
+```txt
+roles/<role_name>/
+├── defaults/
+│   └── main.yml        # Non-secret defaults (edited in Windows VS Code, pushed to Git)
+├── vars/
+│   ├── main.yml        # Non-secret role vars / example placeholders (edited in Windows VS Code, pushed to Git)
+│   └── vault.yml       # Ansible Vault encrypted file ($ANSIBLE_VAULT;1.1;AES256, only on host where ansible runs)
+├── tasks/
+│   └── main.yml        # Role tasks, including ansible.builtin.include_vars for vault.yml
+├── handlers/
+│   └── main.yml        # Handlers (edited in Windows VS Code, pushed to Git)
+└── templates/
+    └── *.j2            # Jinja2 templates (edited in Windows VS Code, pushed to Git)
+
+```
+
+
 
 ## playbooks/ zabbix server role TODO
 
