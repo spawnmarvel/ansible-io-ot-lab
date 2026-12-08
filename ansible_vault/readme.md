@@ -9,6 +9,9 @@
   - [Protecting sensitive data with Ansible vault](#protecting-sensitive-data-with-ansible-vault)
   - [Two Clean Options for Windows VS Code](#two-clean-options-for-windows-vs-code)
   - [Step-by-Step Option 2 Test](#step-by-step-option-2-test)
+  - [What to Expect on Future Pulls From Windows Edits](#what-to-expect-on-future-pulls-from-windows-edits)
+  - [Add vars/main.yml to .gitignore so it stays untracked permanently](#add-varsmainyml-to-gitignore-so-it-stays-untracked-permanently)
+  - [Enterprise Role Layout With Vault in Git](#enterprise-role-layout-with-vault-in-git)
 ## Protecting sensitive data with Ansible vault
 
 https://docs.ansible.com/projects/ansible/latest/vault_guide/index.html
@@ -22,15 +25,16 @@ Option 1 — VS Code Remote - SSH to ansiblectr01 (Recommended):
 * and edit, encrypt (ansible-vault), test (--syntax-check), 
 * and git push from one window without needing WSL or local Linux tools.
 
-Option 2 — Keep Editing Locally on Windows, Encrypt Only vault.yml on ansiblectr01: 
-* Put normal variables in defaults/main.yml (referencing {{ vault_... }} variable names) in Windows VS Code, 
-* push to Git, 
-* and only create/edit the encrypted vars/vault.yml file on ansiblectr01 via SSH. 
-* Because vault.yml lives in its own file, your Windows VS Code edits never collide with it.
+Option 2 — Keep Editing Locally on Windows, Encrypt Only `vars/main.yml` on `ansiblectr01`:
+- Put non-secret variables in `defaults/main.yml` (referencing `{{ vault_... }}` variable names) in Windows VS Code.
+- Push to Git.
+- Create or edit the encrypted `vars/main.yml` file on `ansiblectr01` via SSH.
+- Because `vars/main.yml` is encrypted locally on `ansiblectr01`, your Windows VS Code edits to `defaults/main.yml` and playbooks do not collide with plaintext secrets.
 
 ## Step-by-Step Option 2 Test
 
-1. 1.Create the test role files in Windows VS Code and push to Git:In VS Code on Windows, create roles/vault_test/defaults/main.yml and playbooks/linux/test_vault_option2.yml (referencing {{ vault_test_secret }} without putting any real secret in Git).
+1. Create the test role files in Windows VS Code and push to Git:
+In VS Code on Windows, create `playbooks/test/roles/vault_test/defaults/main.yml` and `playbooks/test/test_vault_option2.yml` (referencing `{{ vault_test_secret_value }}` without putting any real secret in Git).
 
 playbooks/test/roles/vault_test/defaults/main.yml:
 
@@ -168,4 +172,43 @@ Print combined default and vaulted values --------------------------------------
 PLAYBOOK RECAP *************************************************************************************
 Playbook run took 0 days, 0 hours, 0 minutes, 0 seconds
 
+```
+
+
+## What to Expect on Future Pulls From Windows Edits
+
+
+```bash
+git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        playbooks/test/roles/vault_test/vars/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+git ls-files playbooks/test/roles/vault_test/vars/main.yml
+```
+
+## Add vars/main.yml to .gitignore so it stays untracked permanently
+
+Add **/vars/main.yml to .gitignore and push .gitignore so Git ignores local role vars/main.yml files across pulls and status checks
+
+## Enterprise Role Layout With Vault in Git
+
+```txt
+roles/<role_name>/
+├── defaults/
+│   └── main.yml        # Non-secret defaults (edited in Windows VS Code, pushed to Git)
+├── vars/
+│   ├── main.yml        # Non-secret role vars (edited in Windows VS Code, pushed to Git)
+│   └── vault.yml       # Ansible Vault encrypted file ($ANSIBLE_VAULT;1.1;AES256, safe in Git)
+├── tasks/
+│   └── main.yml        # Role tasks (edited in Windows VS Code, pushed to Git)
+├── handlers/
+│   └── main.yml        # Handlers (edited in Windows VS Code, pushed to Git)
+└── templates/
+    └── *.j2            # Jinja2 templates (edited in Windows VS Code, pushed to Git)
 ```
