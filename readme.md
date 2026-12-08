@@ -1429,7 +1429,7 @@ zabbix_agent_log_file_size: "200"
 To
 
 ```ini
-zabbix_agent_log_file_size: "300"
+zabbix_agent_log_file_size: "400"
 
 ```
 On localhost
@@ -1443,7 +1443,9 @@ git pull origin main
 On ansiblectr01
 
 ```bash
+cd ansible-io-ot-lab$
 
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_agent2_to_mysql_8_4.yml
 ```
 
 And run the playbook again, since we are using notify and handlers.
