@@ -38,11 +38,11 @@
       register: netplan_output
       changed_when: false
 
-    - name: Display DNS host ips from a cloud-init.yml file
+    - name: Display DNS host ips from a cloud-init.yml file /etc/netplan
       ansible.builtin.debug:
         msg: "cloud-init.yml file names {{ netplan_output.stdout_lines }}"
 
-    - name: Search netplan file for servers lines
+    - name: Search netplan file for servers lines /etc/netplan
       # VMware / KVM VMs: Often use static netplan YAML (addresses, nameservers, routes)
       # when provisioned without DHCP.
       ansible.builtin.command: grep 'addresses' /etc/netplan/{{ netplan_output.stdout | trim }}
