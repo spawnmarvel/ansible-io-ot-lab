@@ -141,12 +141,12 @@ In Bg we do the following:
   - [Need to do config changes? Do a demo on it!](#need-to-do-config-changes-do-a-demo-on-it)
   - [Baseline done lessons learned](#baseline-done-lessons-learned)
 - [Playbooks baseline extended](#playbooks-baseline-extended)
-  - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [Ansible vault and roles](#ansible-vault-and-roles)
     - [Standard 4-Step Rollout Gate for Every New Role](#standard-4-step-rollout-gate-for-every-new-role)
   - [playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7 encrypt and decrypt](#playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7-encrypt-and-decrypt)
     - [Example encrypt and decrypt](#example-encrypt-and-decrypt)
     - [playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7 TODO](#playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7-todo)
+  - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
 - [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
 - [Playbooks windows](#playbooks-windows)
@@ -1515,29 +1515,6 @@ Cross-Platform Completion: Adding the Windows Server setup and WinRM/PSRP patchi
 
 
 
-## playbooks/linux/configure_https_zabbix_apache.yml TODO
-
-
-But lets secure apache2 before we start with roles.
-
-```bash
-azureuser@ansiblectr01
-
-cd ansible-io-ot-lab
-
---syntax-check 
-
---check
-
---diff
-
---limit
-
-ansible-playbook -i inventory/hosts_azure.ini 
-
-
-```
-
 ## Ansible vault and roles
 
 
@@ -1793,6 +1770,30 @@ Either you ran the zabbix_7_standalone_guided_setup or you can run this.
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt --syntax-check
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt
+
+```
+
+
+## playbooks/linux/configure_https_zabbix_apache.yml TODO
+
+
+But lets secure apache2 before we start with roles.
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
+ansible-playbook -i inventory/hosts_azure.ini 
+
 
 ```
 
