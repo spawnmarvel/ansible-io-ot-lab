@@ -1578,7 +1578,25 @@ roles/<role_name>/
 
 Here we start with extended playbooks and more roles.
 
-Either you ran the zabbix_7_standalone_guided_setup or you can run this
+Either you ran the zabbix_7_standalone_guided_setup or you can run this.
+
+Asumming you have set up:
+
+```bash
+cd ~/ansible-io-ot-lab
+git pull origin main
+printf '%s\n' 'your-vault-passwoord-goes-here' > ~/.vault_pass.txt
+chmod 600 ~/.vault_pass.txt
+
+# your valut pass in now at cd ~  or home directory
+cd ..
+# or
+cd ~
+
+ls -lah
+cat .vault_pass.txt
+
+```
 
 ```bash
 azureuser@ansiblectr01
@@ -1601,10 +1619,18 @@ nano playbooks/linux/roles/zabbix_server_7/vars/vault.yml
 Add:
 
 ```yml
+---
 # Version: 1.0.0
 # Description: Role variable placeholders overridden by encrypted vars/vault.yml on ansiblectr01.
----
-zabbix_db_password: "change-me-example-value"
+# On your ansible controll node you make
+# nano playbooks/linux/roles/zabbix_server_7/vars/vault.yml
+# Test the play and after succes, encypt it:
+# cd ~/ansible-io-ot-lab
+# ansible-vault encrypt --vault-password-file ~/.vault_pass.txt playbooks/linux/roles/zabbix_server_7/vars/vault.yml
+# Edit it:
+# cd ~/ansible-io-ot-lab
+# EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt playbooks/linux/roles/zabbix_server_7/vars/vault.yml
+zabbix_db_password: "change-me-example-value!"
 ```
 
 Check it
@@ -1613,7 +1639,51 @@ Check it
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --syntax-check
 
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml
+```
 
+Result before encrypt
+
+```log
+
+PLAY [Deploy zabbix server on a target host using a role and vault] ****************************************************
+
+TASK [Gathering Facts] *************************************************************************************************
+Tuesday 08 December 2026  21:50:35 +0000 (0:00:00.013)       0:00:00.013 ******
+ok: [zabbix01]
+
+TASK [zabbix_server_7 : Load encrypted vault variables] ****************************************************************
+Tuesday 08 December 2026  21:50:37 +0000 (0:00:01.987)       0:00:02.000 ******
+ok: [zabbix01]
+
+TASK [zabbix_server_7 : Verify vaulted Zabbix database password is loaded] *********************************************
+Tuesday 08 December 2026  21:50:37 +0000 (0:00:00.033)       0:00:02.034 ******
+ok: [zabbix01] => {
+    "changed": false,
+    "msg": "Vault secret zabbix_password loaded successfully (length: 24), change-me-example-value!"
+}
+
+PLAY RECAP *************************************************************************************************************
+zabbix01                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+
+TASKS RECAP ************************************************************************************************************
+Tuesday 08 December 2026  21:50:37 +0000 (0:00:00.096)       0:00:02.131 ******
+===============================================================================
+Gathering Facts ------------------------------------------------------------------------------------------------- 1.99s
+zabbix_server_7 : Verify vaulted Zabbix database password is loaded --------------------------------------------- 0.10s
+zabbix_server_7 : Load encrypted vault variables ---------------------------------------------------------------- 0.03s
+
+PLAYBOOK RECAP *********************************************************************************************************
+Playbook run took 0 days, 0 hours, 0 minutes, 2 seconds
+```
+
+Encrypt it and run it:
+
+
+```bash
+cd ~/ansible-io-ot-lab
+ansible-vault encrypt --vault-password-file ~/.vault_pass.txt playbooks/linux/roles/zabbix_server_7/vars/vault.yml
 
 ```
 
