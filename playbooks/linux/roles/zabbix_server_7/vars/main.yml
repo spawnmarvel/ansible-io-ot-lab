@@ -2,4 +2,7 @@
 ---
 # Version: 1.0.0
 # Description: Role variable placeholders overridden by encrypted vars/vault.yml on ansiblectr01.
-zabbix_db_password: "ZabbixSecurePassword123!"
+# On your ansible controll node you make
+# nano playbooks/linux/roles/zabbix_server_7/vars/vault.yml
+# test the play and then encrypt after
+zabbix_db_password: "change-me-example-value!"
