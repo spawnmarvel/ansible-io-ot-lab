@@ -144,7 +144,7 @@ In Bg we do the following:
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [Ansible vault and roles](#ansible-vault-and-roles)
     - [Standard 4-Step Rollout Gate for Every New Role](#standard-4-step-rollout-gate-for-every-new-role)
-  - [playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7](#playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7)
+  - [playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7 encryption](#playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7-encryption)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
 - [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
 - [Playbooks windows](#playbooks-windows)
@@ -1574,7 +1574,7 @@ roles/<role_name>/
 
 
 
-## playbooks/deploy_zabbix_server_7.yml with roles zabbix_server_7
+## playbooks/deploy_zabbix_server_7.yml with roles zabbix_server_7 encryption
 
 Here we start with extended playbooks and more roles.
 
@@ -1685,6 +1685,7 @@ Encrypt it and run it:
 cd ~/ansible-io-ot-lab
 ansible-vault encrypt --vault-password-file ~/.vault_pass.txt playbooks/linux/roles/zabbix_server_7/vars/vault.yml
 
+cat playbooks/linux/roles/zabbix_server_7/vars/vault.yml
 ```
 
 ![vault](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vault.png)
