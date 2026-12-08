@@ -265,14 +265,15 @@ playbooks/test/test_vault_option2.yml:
   hosts: localhost
   connection: local
   gather_facts: false
-  # this call vault_test/tasks/main.yml
   roles:
+    # this calls vault_test/tasks/main.yml
     - vault_test
   tasks:
     - name: Print combined values
       ansible.builtin.debug:
         msg: "{{ vault_test_greeting }} | Secret length: {{ vault_test_secret | length }}"
 
+   # this is just for show
     - name: Print combined values string
       ansible.builtin.debug:
         msg: "{{ vault_test_greeting }} | Secret string: {{ vault_test_secret }}"
@@ -313,6 +314,8 @@ Run syntax check and execute test_vault_option2.yml:
 ```bash
 cd ~/ansible-io-ot-lab
 ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt --syntax-check
+
+
 ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt
 ```
 

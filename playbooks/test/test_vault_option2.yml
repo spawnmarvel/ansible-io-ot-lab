@@ -6,6 +6,7 @@
   connection: local
   gather_facts: false
   roles:
+    # this calls vault_test/tasks/main.yml
     - vault_test
   tasks:
     - name: Print combined values
