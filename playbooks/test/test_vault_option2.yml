@@ -1,0 +1,13 @@
+# Version: 1.0.0
+# Description: Verify encrypted vars/vault.yml works with defaults/main.yml
+---
+- name: Test Option 2 Ansible Vault workflow
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  roles:
+    - vault_test
+  tasks:
+    - name: Print combined default and vaulted values
+      ansible.builtin.debug:
+        msg: "{{ vault_test_greeting }} | Secret length: {{ vault_test_secret | length }}"

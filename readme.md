@@ -142,6 +142,7 @@ In Bg we do the following:
   - [Baseline done lessons learned](#baseline-done-lessons-learned)
 - [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
+  - [Ansible vault](#ansible-vault)
   - [playbooks/ zabbix server role TODO](#playbooks-zabbix-server-role-todo)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
 - [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
@@ -1516,6 +1517,10 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 
 ```
+
+## Ansible vault
+
+Go to ansiblE_vault
 
 ## playbooks/ zabbix server role TODO
 
