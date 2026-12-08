@@ -267,6 +267,8 @@ playbooks/test/test_vault_option2.yml:
   gather_facts: false
   roles:
     # this calls vault_test/tasks/main.yml
+    # calling vault_test under roles: is the trigger that runs roles/vault_test/tasks/main.yml 
+    # (after Ansible has already auto-loaded defaults/main.yml and vars/main.yml).
     - vault_test
   tasks:
     - name: Print combined values
