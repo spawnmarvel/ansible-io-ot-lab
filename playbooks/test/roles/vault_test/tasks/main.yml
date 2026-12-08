@@ -1,4 +1,4 @@
-# Version: 1.1.0
+# Version: 1.1.1
 # Description: Load encrypted vault.yml to override example vars
 ---
 - name: Load encrypted vault variables
