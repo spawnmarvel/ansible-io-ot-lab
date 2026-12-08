@@ -1,0 +1,5 @@
+# Version: 1.0.0
+# Description: Non-secret role variables and example placeholders
+---
+vault_test_greeting: "Hello from enterprise role vars"
+vault_test_secret_value: "change-me-example-value"

@@ -12,6 +12,7 @@
   - [What to Expect on Future Pulls From Windows Edits](#what-to-expect-on-future-pulls-from-windows-edits)
   - [Add vars/main.yml to .gitignore so it stays untracked permanently](#add-varsmainyml-to-gitignore-so-it-stays-untracked-permanently)
   - [Enterprise Role Layout With Vault in Git](#enterprise-role-layout-with-vault-in-git)
+  - [Set Up and Verify vars/main.yml + Encrypted vars/vault.yml](#set-up-and-verify-varsmainyml--encrypted-varsvaultyml)
 ## Protecting sensitive data with Ansible vault
 
 https://docs.ansible.com/projects/ansible/latest/vault_guide/index.html
@@ -211,4 +212,43 @@ roles/<role_name>/
 │   └── main.yml        # Handlers (edited in Windows VS Code, pushed to Git)
 └── templates/
     └── *.j2            # Jinja2 templates (edited in Windows VS Code, pushed to Git)
+```
+
+## Set Up and Verify vars/main.yml + Encrypted vars/vault.yml
+
+1. 1.Put non-secret or example variables in vars/main.yml:
+
+Create the folder playbooks/roles/vault_test/vars/main.yml local vsc
+
+Edit playbooks/test/roles/vault_test/vars/main.yml in Windows VS Code with non-secret or placeholder values and push to main.
+
+```yml
+# Version: 1.0.0
+# Description: Non-secret role variables and example placeholders
+---
+vault_test_greeting: "Hello from enterprise role vars"
+vault_test_secret_value: "change-me-example-value"
+```
+
+2. Load vars/vault.yml in the playbook or role tasks:
+
+Reference vars/vault.yml in playbooks/test/test_vault_option2.yml via vars_files (or inside tasks/main.yml via ansible.builtin.include_vars) so the encrypted file loads and overrides vault_test_secret_value.
+
+
+```bash
+# Version: 1.0.0
+# Description: Load role defaults, vars/main.yml, and encrypted vars/vault.yml
+---
+- name: Test role vars/main.yml with encrypted vars/vault.yml
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars_files:
+    - roles/vault_test/vars/vault.yml
+  roles:
+    - vault_test
+  tasks:
+    - name: Print combined values
+      ansible.builtin.debug:
+        msg: "{{ vault_test_greeting }} | Secret length: {{ vault_test_secret | length }}"
 ```
