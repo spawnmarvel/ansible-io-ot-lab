@@ -10,10 +10,9 @@
   - [Two Clean Options for Windows VS Code](#two-clean-options-for-windows-vs-code)
   - [Step-by-Step Option 2 Test](#step-by-step-option-2-test)
   - [What to Expect on Future Pulls From Windows Edits](#what-to-expect-on-future-pulls-from-windows-edits)
+- [Enterprise Role Layout With Vault in Git](#enterprise-role-layout-with-vault-in-git)
+  - [Set Up and Verify vars/main.yml + Encrypted vars/vault.yml](#set-up-and-verify-varsmainyml--encrypted-varsvaultyml)
   - [Add vars/main.yml to .gitignore so it stays untracked permanently](#add-varsmainyml-to-gitignore-so-it-stays-untracked-permanently)
-  - [Enterprise Role Layout With Vault in Git](#enterprise-role-layout-with-vault-in-git)
-    - [Set Up and Verify vars/main.yml + Encrypted vars/vault.yml](#set-up-and-verify-varsmainyml--encrypted-varsvaultyml)
-- [Tuesday 08 December 2026  18:58:16 +0000 (0:00:00.021)       0:00:00.123 \*\*\*\*\*\*](#tuesday-08-december-2026--185816-0000-00000021-------00000123-)
   - [Applying This Pattern to Production Roles (MySQL / Zabbix)](#applying-this-pattern-to-production-roles-mysql--zabbix)
 ## Protecting sensitive data with Ansible vault
 
@@ -195,12 +194,8 @@ nothing added to commit but untracked files present (use "git add" to track)
 git ls-files playbooks/test/roles/vault_test/vars/main.yml
 ```
 
-## Add vars/main.yml to .gitignore so it stays untracked permanently
 
-Add **/vars/main.yml to .gitignore and push .gitignore so Git ignores local role vars/main.yml files across pulls and status checks
-
-
-## Enterprise Role Layout With Vault in Git
+# Enterprise Role Layout With Vault in Git
 
 ```txt
 roles/<role_name>/
@@ -208,7 +203,7 @@ roles/<role_name>/
 │   └── main.yml        # Non-secret defaults (edited in Windows VS Code, pushed to Git)
 ├── vars/
 │   ├── main.yml        # Non-secret role vars / example placeholders (edited in Windows VS Code, pushed to Git)
-│   └── vault.yml       # Ansible Vault encrypted file ($ANSIBLE_VAULT;1.1;AES256, safe in Git)
+│   └── vault.yml       # Ansible Vault encrypted file ($ANSIBLE_VAULT;1.1;AES256, only on host where ansible runs)
 ├── tasks/
 │   └── main.yml        # Role tasks, including ansible.builtin.include_vars for vault.yml
 ├── handlers/
@@ -218,7 +213,7 @@ roles/<role_name>/
 
 ```
 
-### Set Up and Verify vars/main.yml + Encrypted vars/vault.yml
+## Set Up and Verify vars/main.yml + Encrypted vars/vault.yml
 
 If you previously had a local-only vars/main.yml on ansiblectr01 before pulling the tracked version from GitHub, remove or back it up first so git pull origin main can merge cleanly:
 
@@ -323,7 +318,7 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.
 
 Result
 
-````console
+```console
 PLAY [Test role vars/main.yml with encrypted vars/vault.yml] ***************************************
 
 TASK [vault_test : Load encrypted vault variables] *************************************************
@@ -355,16 +350,23 @@ Print combined values string ---------------------------------------------------
 
 PLAYBOOK RECAP *************************************************************************************
 Playbook run took 0 days, 0 hours, 0 minutes, 0 seconds
+
 ```
+
+## Add vars/main.yml to .gitignore so it stays untracked permanently
+
+* Add **/vars/vault.yml to .gitignore: Committing **/vars/vault.yml to .gitignore prevents accidental git add / git push from ansiblectr01 and keeps git status clean.
+
+* Back up vars/vault.yml and ~/.vault_pass.txt: Because neither file is stored in GitHub, include both in your control-node backup procedure so rebuilding ansiblectr01 does not require recreating secrets from scratch.
+* 
+
 ## Applying This Pattern to Production Roles (MySQL / Zabbix)
 
-1. Put non-secret settings and placeholder/example keys in 
+1. Put non-secret settings and placeholder/example keys in `roles/<role>/defaults/main.yml` or `roles/<role>/vars/main.yml` in Windows VS Code and push to `main`.
 
+2. Add an `ansible.builtin.include_vars` task (`file: vault.yml`) early in `roles/<role>/tasks/main.yml` (before tasks that use secret variables), and add `no_log: true` to tasks that handle sensitive credentials.
 
-roles/<role>/defaults/main.yml or roles/<role>/vars/main.yml in Windows VS Code and push to main.
+3. Pull on `ansiblectr01`, then create or edit `roles/<role>/vars/vault.yml` locally using `ansible-vault create` or `ansible-vault edit` with `--vault-password-file ~/.vault_pass.txt` (do not commit `vars/vault.yml` to Git).
 
-2. Add an ansible.builtin.include_vars task (file: vault.yml) early in roles/<role>/tasks/main.yml (before tasks that use secret variables).
+4. Run `ansible-playbook` on `ansiblectr01` with `--vault-password-file ~/.vault_pass.txt` for both `--syntax-check` and execution.
 
-3. Pull on ansiblectr01, create or edit roles/<role>/vars/vault.yml with ansible-vault create or ansible-vault edit using --vault-password-file ~/.vault_pass.txt, and commit the encrypted vars/vault.yml file.
-
-4. Run ansible-playbook with --vault-password-file ~/.vault_pass.txt (both on --syntax-check and execution).
