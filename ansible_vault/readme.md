@@ -32,7 +32,7 @@ Option 2 — Keep Editing Locally on Windows, Encrypt Only vault.yml on ansiblec
 
 1. 1.Create the test role files in Windows VS Code and push to Git:In VS Code on Windows, create roles/vault_test/defaults/main.yml and playbooks/linux/test_vault_option2.yml (referencing {{ vault_test_secret }} without putting any real secret in Git).
 
-roles/vault_test/defaults/main.yml:
+playbooks/test/roles/vault_test/defaults/main.yml:
 
 ```yml
 # Version: 1.0.0
@@ -42,7 +42,7 @@ vault_test_greeting: "Hello from Option 2 test"
 vault_test_secret: "{{ vault_test_secret_value }}"
 ```
 
-playbooks/linux/test/test_vault_option2.yml
+playbooks/test/test_vault_option2.yml
 
 ```yml
 # Version: 1.0.0
@@ -91,12 +91,12 @@ Create roles/vault_test/vars/vault.yml directly on ansiblectr01 using ansible-va
 ```bash
 cd ~/ansible-io-ot-lab
 
-EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass.txt roles/vault_test/vars/vault.yml
+EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
 
 # edit the file if needed
 
 cd ~/ansible-io-ot-lab
-EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt roles/vault_test/vars/vault.yml
+EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
 ```
 
 Enter this line inside the editor that opens, save, and exit:
@@ -108,7 +108,7 @@ vault_test_secret_value: "your-app-password-goes-here"
 Verification: head -n 1 roles/vault_test/vars/vault.yml prints $ANSIBLE_VAULT;1.1;AES256.
 
 ```bash
-head -n 1 roles/vault_test/vars/vault.yml
+head -n 1 test/roles/vault_test/vars/vault.yml
 
 $ANSIBLE_VAULT;1.1;AES256
 ```
@@ -116,7 +116,7 @@ $ANSIBLE_VAULT;1.1;AES256
 Cat it
 
 ```bash
-cd /home/azureuser/ansible-io-ot-lab/roles/vault_test/vars
+cd /home/azureuser/ansible-io-ot-lab/test/roles/vault_test/vars
 
 cat vault.yml
 $ANSIBLE_VAULT;1.1;AES256
@@ -136,6 +136,6 @@ Run --syntax-check and then execute the playbook from playbooks/linux/test/test_
 
 ```bash
 cd ~/ansible-io-ot-lab
-ansible-playbook playbooks/test/test_vault_option2.yml --syntax-check
+ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --syntax-check
 ansible-playbook playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt
 ```
