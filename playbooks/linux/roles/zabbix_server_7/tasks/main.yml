@@ -30,5 +30,5 @@
       - zabbix_db_password | length > 0
       - zabbix_db_password != "change-me-example-value"
     fail_msg: "Vault secret zabbix_password was not loaded from vars/vault.yml"
-    success_msg: "Vault secret zabbix_password loaded successfully (length: {{ zabbix_password | length }}), {{ zabbix_password }}"
+    success_msg: "Vault secret zabbix_password loaded successfully (length: {{ zabbix_db_password | length }}), {{ zabbix_db_password }}"
 

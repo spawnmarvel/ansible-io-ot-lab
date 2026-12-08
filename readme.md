@@ -144,7 +144,7 @@ In Bg we do the following:
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [Ansible vault and roles](#ansible-vault-and-roles)
     - [Standard 4-Step Rollout Gate for Every New Role](#standard-4-step-rollout-gate-for-every-new-role)
-  - [role playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7](#role-playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7)
+  - [playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7](#playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
 - [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
 - [Playbooks windows](#playbooks-windows)
@@ -1574,7 +1574,7 @@ roles/<role_name>/
 
 
 
-## role playbooks/deploy_zabbix_server_7.yml with roles zabbix_server_7
+## playbooks/deploy_zabbix_server_7.yml with roles zabbix_server_7
 
 Here we start with extended playbooks and more roles.
 
@@ -1594,7 +1594,7 @@ cd ansible-io-ot-lab
 --limit
 
 
-nano playbooks/roles/zabbix_server_7/vars/vault.yml
+nano playbooks/linux/roles/zabbix_server_7/vars/vault.yml
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml
 
