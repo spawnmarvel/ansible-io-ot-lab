@@ -142,7 +142,8 @@ In Bg we do the following:
   - [Baseline done lessons learned](#baseline-done-lessons-learned)
 - [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
-  - [Ansible vault](#ansible-vault)
+  - [Ansible vault and roles](#ansible-vault-and-roles)
+    - [Standard 4-Step Rollout Gate for Every New Role](#standard-4-step-rollout-gate-for-every-new-role)
   - [playbooks/ zabbix server role TODO](#playbooks-zabbix-server-role-todo)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
 - [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
@@ -1535,7 +1536,9 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 ```
 
-## Ansible vault
+## Ansible vault and roles
+
+
 
 Go to ansible_vault.
 
@@ -1558,6 +1561,16 @@ roles/<role_name>/
     └── *.j2            # Jinja2 templates (edited in Windows VS Code, pushed to Git)
 
 ```
+
+### Standard 4-Step Rollout Gate for Every New Role
+
+1. Scaffold and verify the Vault override first: Create defaults/main.yml, vars/main.yml (with safe placeholders), and tasks/main.yml (include_vars: file: vault.yml), create/encrypt vars/vault.yml on ansiblectr01, and run a quick check (such as ansible.builtin.assert on secret length or a temporary debug check) until it succeeds with failed=0.
+
+2. Remove any plaintext secret output: Delete any temporary debug task that prints secret strings, and ensure no_log: true is set on tasks that consume vaulted passwords or keys.
+
+3. Build out the real role tasks, templates, and handlers: Add your MySQL/Zabbix installation, configuration templates (*.j2), and handlers now that the vaulted variables are confirmed working.
+
+4. Run --syntax-check and full execution: Execute ansible-playbook with --vault-password-file ~/.vault_pass.txt on ansiblectr01 and verify idempotency across a second run.
 
 
 
