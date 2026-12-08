@@ -1687,6 +1687,9 @@ ansible-vault encrypt --vault-password-file ~/.vault_pass.txt playbooks/linux/ro
 
 ```
 
+![vault](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vault.png)
+
+
 ## playbooks/ zabbix server proxy role TODO
 
 Here we start with extended playbooks and more roles.
