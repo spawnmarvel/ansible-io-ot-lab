@@ -140,7 +140,7 @@ In Bg we do the following:
   - [Verify in zabbix management](#verify-in-zabbix-management)
   - [Need to do config changes? Do a demo on it!](#need-to-do-config-changes-do-a-demo-on-it)
   - [Baseline done lessons learned](#baseline-done-lessons-learned)
-- [Playbooks baseline extended TODO](#playbooks-baseline-extended-todo)
+- [Playbooks baseline extended](#playbooks-baseline-extended)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [Ansible vault and roles](#ansible-vault-and-roles)
     - [Standard 4-Step Rollout Gate for Every New Role](#standard-4-step-rollout-gate-for-every-new-role)
@@ -1490,7 +1490,7 @@ Practical Rules for Keeping Mounts Reliable
 
 * Keep manual verification in the loop for storage changes: Attach and inspect new virtual disks by hand when building a baseline, then automate only well-tested, idempotent mount checks and service dependencies.
 
-# Playbooks baseline extended TODO
+# Playbooks baseline extended
 
 Here we start with extended playbooks and more.
 
