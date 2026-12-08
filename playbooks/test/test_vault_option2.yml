@@ -13,3 +13,8 @@
     - name: Print combined values
       ansible.builtin.debug:
         msg: "{{ vault_test_greeting }} | Secret length: {{ vault_test_secret | length }}"
+
+   # this is just for show
+    - name: Print combined values
+      ansible.builtin.debug:
+        msg: "{{ vault_test_greeting }} | Secret string: {{ vault_test_secret }}"
