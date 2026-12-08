@@ -1593,6 +1593,9 @@ cd ansible-io-ot-lab
 
 --limit
 
+
+nano playbooks/roles/zabbix_server_7/vars/vault.yml
+
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml
 
 
