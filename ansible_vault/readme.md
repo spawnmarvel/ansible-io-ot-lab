@@ -216,6 +216,16 @@ roles/<role_name>/
 
 ## Set Up and Verify vars/main.yml + Encrypted vars/vault.yml
 
+If you did the first step above, then remove themain.yml that was only on ansiblectr01.
+
+
+```bash
+ansiblectr01
+cd anisble-io-ot-lab
+
+rm playbooks/test/roles/vault_test/vars/main.yml
+```
+
 1. 1.Put non-secret or example variables in vars/main.yml:
 
 Create the folder playbooks/roles/vault_test/vars/main.yml local vsc
@@ -252,3 +262,71 @@ Reference vars/vault.yml in playbooks/test/test_vault_option2.yml via vars_files
       ansible.builtin.debug:
         msg: "{{ vault_test_greeting }} | Secret length: {{ vault_test_secret | length }}"
 ```
+
+3. Create and encrypt vars/vault.yml on ansiblectr01
+
+```bash
+cd ~/ansible-io-ot-lab
+git pull origin main
+
+
+EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
+```
+
+Inside nano, enter the secret under the same variable name as vars/main.yml, save (Ctrl+O, Enter), and exit (Ctrl+X):
+
+```yml
+---
+vault_test_secret_value: "your-app-password-goes-here"
+```
+
+Verify it
+
+```bash
+head -n 1 playbooks/test/roles/vault_test/vars/vault.yml
+
+$ANSIBLE_VAULT;1.1;AES256
+
+cat playbooks/test/roles/vault_test/vars/vault.yml
+
+$ANSIBLE_VAULT;1.1;AES256
+36396362333465626638356164323934383664353836306638646235633439353861623163336166
+3134663532633263303263373032626439326462636337370a386133653962623335613466363536
+61333065316435326564313231623935663736663031643034626561353439323266376432656363
+3634343035616438660a393564343337336663393239333539343863623363616233303064656564
+65646631303061653235623132636435303638613637616634626131326565393138356532653033
+6634313939653537333662326163633936366262316563386630
+```
+
+
+4. Run syntax check and execute test_vault_option2.yml
+
+```bash
+cd ~/ansible-io-ot-lab
+ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt --syntax-check
+ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt
+```
+
+Result
+```console
+PLAY [Test role vars/main.yml with encrypted vars/vault.yml] ***************************************
+
+TASK [Print combined values] ***********************************************************************
+Tuesday 08 December 2026  18:49:44 +0000 (0:00:00.015)       0:00:00.015 ******
+ok: [localhost] => {
+    "msg": "Hello from enterprise role vars | Secret length: 23"
+}
+
+PLAY RECAP *****************************************************************************************
+localhost                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+
+TASKS RECAP ****************************************************************************************
+Tuesday 08 December 2026  18:49:45 +0000 (0:00:00.041)       0:00:00.056 ******
+===============================================================================
+Print combined values ----------------------------------------------------------------------- 0.04s
+
+PLAYBOOK RECAP *************************************************************************************
+Playbook run took 0 days, 0 hours, 0 minutes, 0 seconds
+```
+
