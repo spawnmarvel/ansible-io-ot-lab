@@ -148,8 +148,8 @@ In Bg we do the following:
     - [playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7 TODO](#playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7-todo)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
-- [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
-- [Playbooks windows](#playbooks-windows)
+- [ansiblectr01\_setup windows TODO](#ansiblectr01_setup-windows-todo)
+- [Playbooks windows TODO](#playbooks-windows-todo)
 
 
 # 1. Ansible for Infrastructure as Code Overview
@@ -1824,8 +1824,8 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 ```
 
-# ansiblectr01_setup windows
+# ansiblectr01_setup windows TODO
 
 Go to ansiblectr01_setup\ansible_setup_windows.md
 
-# Playbooks windows
+# Playbooks windows TODO
