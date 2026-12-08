@@ -1596,6 +1596,21 @@ cd ansible-io-ot-lab
 
 nano playbooks/linux/roles/zabbix_server_7/vars/vault.yml
 
+
+```
+Add:
+
+```yml
+# Version: 1.0.0
+# Description: Role variable placeholders overridden by encrypted vars/vault.yml on ansiblectr01.
+---
+zabbix_db_password: "ZabbixSecurePassword123!"
+```
+
+Check it
+
+```
+
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml
 
 

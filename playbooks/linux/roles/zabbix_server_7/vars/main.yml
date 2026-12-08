@@ -1,2 +1,5 @@
+
 ---
+# Version: 1.0.0
+# Description: Role variable placeholders overridden by encrypted vars/vault.yml on ansiblectr01.
 zabbix_db_password: "ZabbixSecurePassword123!"
