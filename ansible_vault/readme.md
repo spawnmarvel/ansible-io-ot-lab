@@ -357,6 +357,13 @@ Playbook run took 0 days, 0 hours, 0 minutes, 0 seconds
 
 * Add **/vars/vault.yml to .gitignore: Committing **/vars/vault.yml to .gitignore prevents accidental git add / git push from ansiblectr01 and keeps git status clean.
 
+
+```git
+# Vault password file ans
+.vault_pass.txt
+**/vars/vault.yml
+```
+
 * Back up vars/vault.yml and ~/.vault_pass.txt: Because neither file is stored in GitHub, include both in your control-node backup procedure so rebuilding ansiblectr01 does not require recreating secrets from scratch.
 * 
 
