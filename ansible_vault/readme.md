@@ -12,7 +12,9 @@
   - [What to Expect on Future Pulls From Windows Edits](#what-to-expect-on-future-pulls-from-windows-edits)
   - [Add vars/main.yml to .gitignore so it stays untracked permanently](#add-varsmainyml-to-gitignore-so-it-stays-untracked-permanently)
   - [Enterprise Role Layout With Vault in Git](#enterprise-role-layout-with-vault-in-git)
-  - [Set Up and Verify vars/main.yml + Encrypted vars/vault.yml](#set-up-and-verify-varsmainyml--encrypted-varsvaultyml)
+    - [Set Up and Verify vars/main.yml + Encrypted vars/vault.yml](#set-up-and-verify-varsmainyml--encrypted-varsvaultyml)
+- [Tuesday 08 December 2026  18:58:16 +0000 (0:00:00.021)       0:00:00.123 \*\*\*\*\*\*](#tuesday-08-december-2026--185816-0000-00000021-------00000123-)
+  - [Applying This Pattern to Production Roles (MySQL / Zabbix)](#applying-this-pattern-to-production-roles-mysql--zabbix)
 ## Protecting sensitive data with Ansible vault
 
 https://docs.ansible.com/projects/ansible/latest/vault_guide/index.html
@@ -197,6 +199,7 @@ git ls-files playbooks/test/roles/vault_test/vars/main.yml
 
 Add **/vars/main.yml to .gitignore and push .gitignore so Git ignores local role vars/main.yml files across pulls and status checks
 
+
 ## Enterprise Role Layout With Vault in Git
 
 ```txt
@@ -204,48 +207,57 @@ roles/<role_name>/
 ├── defaults/
 │   └── main.yml        # Non-secret defaults (edited in Windows VS Code, pushed to Git)
 ├── vars/
-│   ├── main.yml        # Non-secret role vars (edited in Windows VS Code, pushed to Git)
+│   ├── main.yml        # Non-secret role vars / example placeholders (edited in Windows VS Code, pushed to Git)
 │   └── vault.yml       # Ansible Vault encrypted file ($ANSIBLE_VAULT;1.1;AES256, safe in Git)
 ├── tasks/
-│   └── main.yml        # Role tasks (edited in Windows VS Code, pushed to Git)
+│   └── main.yml        # Role tasks, including ansible.builtin.include_vars for vault.yml
 ├── handlers/
 │   └── main.yml        # Handlers (edited in Windows VS Code, pushed to Git)
 └── templates/
     └── *.j2            # Jinja2 templates (edited in Windows VS Code, pushed to Git)
+
 ```
 
-## Set Up and Verify vars/main.yml + Encrypted vars/vault.yml
+### Set Up and Verify vars/main.yml + Encrypted vars/vault.yml
 
-If you did the first step above, then remove themain.yml that was only on ansiblectr01.
-
+If you previously had a local-only vars/main.yml on ansiblectr01 before pulling the tracked version from GitHub, remove or back it up first so git pull origin main can merge cleanly:
 
 ```bash
-ansiblectr01
-cd anisble-io-ot-lab
-
+ssh ansiblectr01
+cd ~/ansible-io-ot-lab
 rm playbooks/test/roles/vault_test/vars/main.yml
 ```
 
-1. 1.Put non-secret or example variables in vars/main.yml:
+1. Put non-secret or example variables in vars/main.yml:
 
-Create the folder playbooks/roles/vault_test/vars/main.yml local vsc
-
-Edit playbooks/test/roles/vault_test/vars/main.yml in Windows VS Code with non-secret or placeholder values and push to main.
+In Windows VS Code, create playbooks/test/roles/vault_test/vars/main.yml with non-secret or placeholder values and push to main:
 
 ```yml
 # Version: 1.0.0
 # Description: Non-secret role variables and example placeholders
----
+
 vault_test_greeting: "Hello from enterprise role vars"
 vault_test_secret_value: "change-me-example-value"
 ```
 
-2. Load vars/vault.yml in the playbook or role tasks:
+2. Load vars/vault.yml inside role tasks so it overrides vars/main.yml:
 
-Reference vars/vault.yml in playbooks/test/test_vault_option2.yml via vars_files (or inside tasks/main.yml via ansible.builtin.include_vars) so the encrypted file loads and overrides vault_test_secret_value.
+Playbook-level vars_files: loads before role variables, so vars/main.yml would override it. Load vault.yml inside playbooks/test/roles/vault_test/tasks/main.yml using ansible.builtin.include_vars so the encrypted secret overrides change-me-example-value during role execution.
 
+playbooks/test/roles/vault_test/tasks/main.yml:
 
-```bash
+```yml
+# Version: 1.0.0
+# Description: Load encrypted vault.yml to override example variables
+---
+- name: Load encrypted vault variables
+  ansible.builtin.include_vars:
+    file: vault.yml
+```
+
+playbooks/test/test_vault_option2.yml:
+
+```yml
 # Version: 1.0.0
 # Description: Load role defaults, vars/main.yml, and encrypted vars/vault.yml
 ---
@@ -253,57 +265,50 @@ Reference vars/vault.yml in playbooks/test/test_vault_option2.yml via vars_files
   hosts: localhost
   connection: local
   gather_facts: false
-  vars_files:
-    - roles/vault_test/vars/vault.yml
+  # this call vault_test/tasks/main.yml
   roles:
     - vault_test
   tasks:
     - name: Print combined values
       ansible.builtin.debug:
         msg: "{{ vault_test_greeting }} | Secret length: {{ vault_test_secret | length }}"
+
+    - name: Print combined values string
+      ansible.builtin.debug:
+        msg: "{{ vault_test_greeting }} | Secret string: {{ vault_test_secret }}"
 ```
 
-3. Create and encrypt vars/vault.yml on ansiblectr01
+3. Commit and push these changes to GitHub from Windows VS Code.
+
+Create and encrypt vars/vault.yml on ansiblectr01:
 
 ```bash
 cd ~/ansible-io-ot-lab
 git pull origin main
 
-
+# Create encrypted vault.yml directly with ~/.vault_pass.txt
 EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
 
-# edit it
-
+# Or edit an existing encrypted vault.yml
 EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
 ```
 
-Inside nano, enter the secret under the same variable name as vars/main.yml, save (Ctrl+O, Enter), and exit (Ctrl+X):
+Inside nano, enter the secret under the same variable name as vars/main.yml, save (Ctrl+O, Enter), and exit (Ctrl+X)
 
 ```yml
 ---
-vault_test_secret_value: "your-app-password-goes-here"
+vault_test_secret_value: "your-app-password-goes-here-08.12.2026"
 ```
 
-Verify it
+Verify the encrypted file header and ciphertext:
 
 ```bash
 head -n 1 playbooks/test/roles/vault_test/vars/vault.yml
-
-$ANSIBLE_VAULT;1.1;AES256
-
 cat playbooks/test/roles/vault_test/vars/vault.yml
-
-$ANSIBLE_VAULT;1.1;AES256
-36396362333465626638356164323934383664353836306638646235633439353861623163336166
-3134663532633263303263373032626439326462636337370a386133653962623335613466363536
-61333065316435326564313231623935663736663031643034626561353439323266376432656363
-3634343035616438660a393564343337336663393239333539343863623363616233303064656564
-65646631303061653235623132636435303638613637616634626131326565393138356532653033
-6634313939653537333662326163633936366262316563386630
 ```
 
 
-4. Run syntax check and execute test_vault_option2.yml
+Run syntax check and execute test_vault_option2.yml:
 
 ```bash
 cd ~/ansible-io-ot-lab
@@ -312,25 +317,49 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.
 ```
 
 Result
-```console
+
+````console
 PLAY [Test role vars/main.yml with encrypted vars/vault.yml] ***************************************
 
+TASK [vault_test : Load encrypted vault variables] *************************************************
+Tuesday 08 December 2026  18:58:16 +0000 (0:00:00.023)       0:00:00.023 ******
+ok: [localhost]
+
 TASK [Print combined values] ***********************************************************************
-Tuesday 08 December 2026  18:49:44 +0000 (0:00:00.015)       0:00:00.015 ******
+Tuesday 08 December 2026  18:58:16 +0000 (0:00:00.038)       0:00:00.061 ******
 ok: [localhost] => {
-    "msg": "Hello from enterprise role vars | Secret length: 23"
+    "msg": "Hello from enterprise role vars | Secret length: 12"
+}
+
+TASK [Print combined values string] ****************************************************************
+Tuesday 08 December 2026  18:58:16 +0000 (0:00:00.040)       0:00:00.102 ******
+ok: [localhost] => {
+    "msg": "Hello from enterprise role vars | Secret string: your-app-password-goes-here-08.12.2026"
 }
 
 PLAY RECAP *****************************************************************************************
-localhost                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+localhost                  : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 
 
 TASKS RECAP ****************************************************************************************
-Tuesday 08 December 2026  18:49:45 +0000 (0:00:00.041)       0:00:00.056 ******
+Tuesday 08 December 2026  18:58:16 +0000 (0:00:00.021)       0:00:00.123 ******
 ===============================================================================
 Print combined values ----------------------------------------------------------------------- 0.04s
+vault_test : Load encrypted vault variables ------------------------------------------------- 0.04s
+Print combined values string ---------------------------------------------------------------- 0.02s
 
 PLAYBOOK RECAP *************************************************************************************
 Playbook run took 0 days, 0 hours, 0 minutes, 0 seconds
 ```
+## Applying This Pattern to Production Roles (MySQL / Zabbix)
 
+1. Put non-secret settings and placeholder/example keys in 
+
+
+roles/<role>/defaults/main.yml or roles/<role>/vars/main.yml in Windows VS Code and push to main.
+
+2. Add an ansible.builtin.include_vars task (file: vault.yml) early in roles/<role>/tasks/main.yml (before tasks that use secret variables).
+
+3. Pull on ansiblectr01, create or edit roles/<role>/vars/vault.yml with ansible-vault create or ansible-vault edit using --vault-password-file ~/.vault_pass.txt, and commit the encrypted vars/vault.yml file.
+
+4. Run ansible-playbook with --vault-password-file ~/.vault_pass.txt (both on --syntax-check and execution).
