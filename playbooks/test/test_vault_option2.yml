@@ -6,7 +6,7 @@
   connection: local
   gather_facts: false
   roles:
-    - roles\vault_test
+    - vault_test
   tasks:
     - name: Print combined default and vaulted values
       ansible.builtin.debug:
