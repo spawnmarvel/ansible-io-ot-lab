@@ -90,16 +90,13 @@ Create roles/vault_test/vars/vault.yml directly on ansiblectr01 using ansible-va
 
 ```bash
 cd ~/ansible-io-ot-lab
+git pull origin main
 
 # we do not have this on github, so we must create it for the test on ansiblectr01
 mkdir -p playbooks/test/roles/vault_test/vars
 
-EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
-
-# edit the file if needed
-
-cd ~/ansible-io-ot-lab
-EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
+# make file
+nano playbooks/test/roles/vault_test/vars/main.yml
 ```
 
 Enter this line inside the editor that opens, save, and exit:
@@ -108,37 +105,67 @@ Enter this line inside the editor that opens, save, and exit:
 vault_test_secret_value: "your-app-password-goes-here"
 ```
 
-Verification: head -n 1 roles/vault_test/vars/vault.yml prints $ANSIBLE_VAULT;1.1;AES256.
+Verify it
 
 ```bash
-head -n 1 test/roles/vault_test/vars/vault.yml
 
-$ANSIBLE_VAULT;1.1;AES256
-```
+cat playbooks/test/roles/vault_test/vars/main.yml
 
-Cat it
-
-```bash
-cd /home/azureuser/ansible-io-ot-lab/test/roles/vault_test/vars
-
-cat vault.yml
-$ANSIBLE_VAULT;1.1;AES256
-37303539376363663838656562346330303466343037356138626166653661626234653437343736
-6133643038363363373632366231623433386638613063630a306433616166623835393439633038
-35363034653565633864303261643763383533326635323761333131306165666138316438623166
-6133626231613162350a323534396235336235303862333535386163323834363465353634643238
-34643032616665303663623037353837663564373830306137616430636335373636343034613965
-6437386435316439346631313431613138376431656436326433
 ```
 
 
-4. Run syntax check and execute test_vault_option2.yml
-
-
-Run --syntax-check and then execute the playbook from playbooks/linux/test/test_vault_option2.yml using ~/.vault_pass.txt.
+1. Encrypt vars/vault.yml in place using ~/.vault_pass.txt
 
 ```bash
 cd ~/ansible-io-ot-lab
-ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --syntax-check
-ansible-playbook playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt
+ansible-vault encrypt --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/main.yml
+
+Encryption successful
+
+# verify
+head -n 1 playbooks/test/roles/vault_test/vars/main.yml
+
+$ANSIBLE_VAULT;1.1;AES256
+```
+
+4. Run syntax check and execute test_vault_option2.yml
+
+```bash
+cd ~/ansible-io-ot-lab
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt --syntax-check
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt
+```
+
+Result
+
+```console
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt --syntax-check
+
+playbook: playbooks/test/test_vault_option2.yml
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt
+
+PLAY [Test Option 2 Ansible Vault workflow] ********************************************************
+
+TASK [Print combined default and vaulted values] ***************************************************
+Tuesday 08 December 2026  18:21:17 +0000 (0:00:00.014)       0:00:00.014 ******
+ok: [localhost] => {
+    "msg": "Hello from Option 2 test | Secret length: 12"
+}
+
+PLAY RECAP *****************************************************************************************
+localhost                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+
+TASKS RECAP ****************************************************************************************
+Tuesday 08 December 2026  18:21:17 +0000 (0:00:00.041)       0:00:00.056 ******
+===============================================================================
+Print combined default and vaulted values --------------------------------------------------- 0.04s
+
+PLAYBOOK RECAP *************************************************************************************
+Playbook run took 0 days, 0 hours, 0 minutes, 0 seconds
+
 ```
