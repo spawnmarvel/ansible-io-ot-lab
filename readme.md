@@ -1674,7 +1674,7 @@ cat playbooks/linux/roles/zabbix_server_7/vars/vault.yml
 ![vault](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vault.png)
 
 
-Example vault toplogy:
+Example vault toplogy for roles zabbix_server_7:
 
 ![vault top](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vault_top.png)
 
