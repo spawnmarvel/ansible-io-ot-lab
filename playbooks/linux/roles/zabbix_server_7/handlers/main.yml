@@ -1,3 +1,15 @@
 ---
 # Version: 1.0.0
 # Description: Handlers for restarting and enabling the zabbix service.
+# This means we can do in place conig changes at playbook level and force to zabbix
+# When a task uses notify: Restart zabbix-server, Ansible looks for a handler named Restart zabbix-server under a handlers:
+
+  - name: Restart zabbix-server
+    ansible.builtin.service:
+      name: zabbix-server
+      state: restarted
+
+  - name: Restart zabbix-agen2
+    ansible.builtin.service:
+      name: zabbix-agent2
+      state: restarted
