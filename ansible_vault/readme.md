@@ -315,6 +315,9 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.
 
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --ask-vault-pass
+
 ```
 
 Result
