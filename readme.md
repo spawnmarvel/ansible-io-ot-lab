@@ -1743,11 +1743,19 @@ Run it again
 
 cd ~/ansible-io-ot-lab
 
-# Now you must use vault file created earlier
+# Now you must use vault file created earlier or ask for pass
 
+# 1. Non-interactive run using your password file (standard automated/CLI run)
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt
+
+# 2. Interactive password prompt instead of ~/.vault_pass.txt
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --ask-vault-pass
+
+# 3. Syntax check before running
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt --syntax-check
 
-ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt
+# 4. Dry run with diffs on a single host
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt --check --diff --limit zabbix01
 
 ```
 

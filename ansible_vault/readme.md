@@ -12,6 +12,7 @@
   - [What to Expect on Future Pulls From Windows Edits](#what-to-expect-on-future-pulls-from-windows-edits)
 - [Enterprise Role Layout With Vault in Git](#enterprise-role-layout-with-vault-in-git)
   - [Set Up and Verify vars/main.yml + Encrypted vars/vault.yml](#set-up-and-verify-varsmainyml--encrypted-varsvaultyml)
+  - [Example with vault](#example-with-vault)
   - [Add vars/main.yml to .gitignore so it stays untracked permanently](#add-varsmainyml-to-gitignore-so-it-stays-untracked-permanently)
   - [Applying This Pattern to Production Roles (MySQL / Zabbix)](#applying-this-pattern-to-production-roles-mysql--zabbix)
 ## Protecting sensitive data with Ansible vault
@@ -351,6 +352,22 @@ Print combined values string ---------------------------------------------------
 PLAYBOOK RECAP *************************************************************************************
 Playbook run took 0 days, 0 hours, 0 minutes, 0 seconds
 
+```
+
+## Example with vault
+
+```bash
+# 1. Non-interactive run using your password file (standard automated/CLI run)
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt
+
+# 2. Interactive password prompt instead of ~/.vault_pass.txt
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --ask-vault-pass
+
+# 3. Syntax check before running
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt --syntax-check
+
+# 4. Dry run with diffs on a single host
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt --check --diff --limit zabbix01
 ```
 
 ## Add vars/main.yml to .gitignore so it stays untracked permanently
