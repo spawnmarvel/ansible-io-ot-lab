@@ -27,7 +27,7 @@
   - [Ping with -vvv](#ping-with--vvv)
 - [Windows playbooks](#windows-playbooks)
   - [ping\_windows.yml](#ping_windowsyml)
-  - [configure\_log\_tracking\_windows.yml](#configure_log_tracking_windowsyml)
+  - [How to handle --ask-pass and use a safe solution](#how-to-handle---ask-pass-and-use-a-safe-solution)
 
 
 
@@ -555,5 +555,29 @@ aveva01 | SUCCESS => {
 ## ping_windows.yml
 
 
-## configure_log_tracking_windows.yml
+```bash
+
+ansible-io-ot-lab/ansible_windows
+
+ansible-playbook -i inventory/hosts_windows.ini playbooks/ping_hosts --ask-pass
+SSH password:
+
+```
+
+Result
+
+```bash
+PLAY [Verify Connectivity Across Purdue Lab Nodes] ******************************************
+
+TASK [Ping all inventory hosts] *************************************************************
+ok: [aveva01]
+
+PLAY RECAP **********************************************************************************
+aveva01                    : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+```
+
+## How to handle --ask-pass and use a safe solution
+
+
 
