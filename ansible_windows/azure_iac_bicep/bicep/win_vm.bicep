@@ -1,5 +1,5 @@
-// Version: 1.2.0
-// Description: Deploys a plain Windows Server VM, NIC with static private IP, and NSG (optional TCP 3389 rule) with no data disk.
+// Version: 1.3.0
+// Description: Deploys a plain Windows Server VM, static Public IP, NIC, NSG, and 01:00 auto-shutdown schedule with no data disk.
 
 @description('Name of the Windows virtual machine.')
 param vmName string
@@ -23,8 +23,11 @@ param subnetId string
 @description('Static private IPv4 address assigned to the VM NIC.')
 param privateIpAddress string
 
-@description('Optional source IP or CIDR allowed to connect via RDP (TCP 3389). Leave empty to add no RDP rule.')
-param rdpSourceAddressPrefix string = ''
+@description('Daily auto-shutdown time in HHmm format (24-hour).')
+param autoShutdownTime string = '0100'
+
+@description('Windows time zone ID for the auto-shutdown schedule.')
+param autoShutdownTimeZone string = 'W. Europe Standard Time'
 
 @description('Windows Server image SKU.')
 param windowsImageSku string = '2025-datacenter-azure-edition'
@@ -34,30 +37,26 @@ param diskStorageType string = 'StandardSSD_LRS'
 
 var nsgName = '${vmName}-nsg'
 var nicName = '${vmName}-nic'
+var pipName = '${vmName}-pip'
 var osDiskName = '${vmName}_OsDisk_1'
-var rdpRule = !empty(rdpSourceAddressPrefix)
-  ? [
-      {
-        name: 'Allow-RDP'
-        properties: {
-          priority: 1000
-          protocol: 'Tcp'
-          access: 'Allow'
-          direction: 'Inbound'
-          sourceAddressPrefix: rdpSourceAddressPrefix
-          sourcePortRange: '*'
-          destinationAddressPrefix: privateIpAddress
-          destinationPortRange: '3389'
-        }
-      }
-    ]
-  : []
+var shutdownScheduleName = 'shutdown-computevm-${vmName}'
+
+resource pip 'Microsoft.Network/publicIPAddresses@2024-05-01' = {
+  name: pipName
+  location: location
+  sku: {
+    name: 'Standard'
+  }
+  properties: {
+    publicIPAllocationMethod: 'Static'
+  }
+}
 
 resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
   name: nsgName
   location: location
   properties: {
-    securityRules: rdpRule
+    securityRules: []
   }
 }
 
@@ -77,6 +76,9 @@ resource nic 'Microsoft.Network/networkInterfaces@2024-05-01' = {
           privateIPAddress: privateIpAddress
           subnet: {
             id: subnetId
+          }
+          publicIPAddress: {
+            id: pip.id
           }
         }
       }
@@ -138,5 +140,26 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-07-01' = {
   }
 }
 
+resource autoShutdown 'Microsoft.DevTestLab/schedules@2018-09-15' = {
+  name: shutdownScheduleName
+  location: location
+  dependsOn: [
+    vm
+  ]
+  properties: {
+    status: 'Enabled'
+    taskType: 'ComputeVmShutdownTask'
+    dailyRecurrence: {
+      time: autoShutdownTime
+    }
+    timeZoneId: autoShutdownTimeZone
+    targetResourceId: vm.id
+    notificationSettings: {
+      status: 'Disabled'
+    }
+  }
+}
+
 output vmId string = vm.id
 output privateIp string = nic.properties.ipConfigurations[0].properties.privateIPAddress
+output publicIp string = pip.properties.ipAddress
