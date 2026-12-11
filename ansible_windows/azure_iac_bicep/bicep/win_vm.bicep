@@ -1,5 +1,5 @@
-// Version: 1.1.0
-// Description: Deploys a plain Windows Server VM, NIC with static private IP, and NSG with no data disk.
+// Version: 1.2.0
+// Description: Deploys a plain Windows Server VM, NIC with static private IP, and NSG (optional TCP 3389 rule) with no data disk.
 
 @description('Name of the Windows virtual machine.')
 param vmName string
@@ -8,7 +8,7 @@ param vmName string
 param location string = 'swedencentral'
 
 @description('Azure VM SKU size.')
-param vmSize string = 'Standard_D2s_v5'
+param vmSize string = 'Standard_D2as_v6'
 
 @description('Local Windows administrator username (do not use azureuser or admin).')
 param adminUsername string = 'winadmin'
@@ -23,6 +23,9 @@ param subnetId string
 @description('Static private IPv4 address assigned to the VM NIC.')
 param privateIpAddress string
 
+@description('Optional source IP or CIDR allowed to connect via RDP (TCP 3389). Leave empty to add no RDP rule.')
+param rdpSourceAddressPrefix string = ''
+
 @description('Windows Server image SKU.')
 param windowsImageSku string = '2025-datacenter-azure-edition'
 
@@ -32,12 +35,29 @@ param diskStorageType string = 'StandardSSD_LRS'
 var nsgName = '${vmName}-nsg'
 var nicName = '${vmName}-nic'
 var osDiskName = '${vmName}_OsDisk_1'
+var rdpRule = !empty(rdpSourceAddressPrefix)
+  ? [
+      {
+        name: 'Allow-RDP'
+        properties: {
+          priority: 1000
+          protocol: 'Tcp'
+          access: 'Allow'
+          direction: 'Inbound'
+          sourceAddressPrefix: rdpSourceAddressPrefix
+          sourcePortRange: '*'
+          destinationAddressPrefix: privateIpAddress
+          destinationPortRange: '3389'
+        }
+      }
+    ]
+  : []
 
 resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
   name: nsgName
   location: location
   properties: {
-    securityRules: []
+    securityRules: rdpRule
   }
 }
 

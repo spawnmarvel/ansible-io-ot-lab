@@ -16,7 +16,7 @@
   - [Install ansible-core and basic collections](#install-ansible-core-and-basic-collections)
 - [Set up connections to windows](#set-up-connections-to-windows)
   - [Deploy windows vm with bicep](#deploy-windows-vm-with-bicep)
-  - [Remove windows vm with bicep](#remove-windows-vm-with-bicep)
+  - [Teardown windows vm with bicep](#teardown-windows-vm-with-bicep)
 - [Windows playbooks](#windows-playbooks)
   - [ping\_windows.yml](#ping_windowsyml)
   - [configure\_log\_tracking\_windows.yml](#configure_log_tracking_windowsyml)
@@ -250,7 +250,7 @@ All Windows VM deployments completed.
 ```
 
 
-## Remove windows vm with bicep
+## Teardown windows vm with bicep
 
 ```bash
 
