@@ -14,9 +14,10 @@
     - [What is WinRM?](#what-is-winrm)
     - [WinRM Setup 5985/86 or 22 OpenSSH](#winrm-setup-598586-or-22-openssh)
   - [Install ansible-core and basic collections](#install-ansible-core-and-basic-collections)
-- [Set up connections to windows](#set-up-connections-to-windows)
+- [Deploy and teardown windows vm](#deploy-and-teardown-windows-vm)
   - [Deploy windows vm and public ip with bicep](#deploy-windows-vm-and-public-ip-with-bicep)
   - [Teardown windows vm with bicep](#teardown-windows-vm-with-bicep)
+  - [Set up winrm](#set-up-winrm)
 - [Windows playbooks](#windows-playbooks)
   - [ping\_windows.yml](#ping_windowsyml)
   - [configure\_log\_tracking\_windows.yml](#configure_log_tracking_windowsyml)
@@ -189,7 +190,7 @@ ansible.windows                          3.8.0
 So we deault have ansible.windows.
 
 
-# Set up connections to windows
+# Deploy and teardown windows vm
 
 ## Deploy windows vm and public ip with bicep
 
@@ -249,6 +250,9 @@ All Windows VM deployments completed.
 ```bash
 
 ```
+
+## Set up winrm
+
 
 
 # Windows playbooks
