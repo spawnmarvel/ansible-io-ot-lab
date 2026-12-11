@@ -215,9 +215,8 @@ Compile Bicep and make scripts executable:
 ```bash
 
 azureuser@ansiblectr01:
-cd ansible-io-ot-lab
 
-cd ~/ansible_windows/azure_iac_bicep
+cd ansible-io-ot-lab/ansible_windows/azure_iac_bicep/scripts
 
 chmod +x scripts/win_check_what_if.sh scripts/win_deploy.sh
 az bicep build --file bicep/win_vm.bicep
@@ -230,7 +229,12 @@ Run what-if preview:
 ```bash
 
 export WIN_ADMIN_PASSWORD='YourStrongWindowsPassword123!'
-./scripts/win_check_what_if.sh "Rg-swc-aveva-01" params/win01.bicepparam
+
+# Check it
+bash win_check_what_if.sh
+
+# Deploy
+bash win_deploy.sh
 ```
 
 
