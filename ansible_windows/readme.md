@@ -452,6 +452,15 @@ if ($null -ne $HttpRule) {
 Write-Output "WinRM listeners configured using thumbprint: $($Cert.Thumbprint)"
 ```
 
+Result
+
+```console
+WinRM listeners configured using thumbprint: B624AE0ABDFBD854764770ADCABF29D0C4C72056
+```
+
+
+![win port](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/win_port.png)
+
 # Windows playbooks
 
 
