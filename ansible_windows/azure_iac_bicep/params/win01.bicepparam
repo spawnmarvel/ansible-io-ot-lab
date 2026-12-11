@@ -1,6 +1,6 @@
 using '../bicep/win_vm.bicep'
 
-param vmName = 'win01'
+param vmName = 'aveva01'
 param location = 'swedencentral'
 param vmSize = 'Standard_D2as_v6'
 param adminUsername = 'winadmin'
