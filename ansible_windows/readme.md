@@ -532,16 +532,21 @@ ansiblectr01
 
 cd ~/ansible-io-ot-lab/ansible_windows
 
-ansible aveva01 -i inventory/hosts_windows.ini -m ansible.windows.win_ping -k 
-
 # Troubleshoot if needed
 ansible aveva01 -i inventory/hosts_windows.ini -m ansible.windows.win_ping -k -vvv
+
+ansible aveva01 -i inventory/hosts_windows.ini -m ansible.windows.win_ping -k 
+# password for ansible_user_win the useer we made
+SSH password:
 ```
 
 Result
 
 ```console
-
+aveva01 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
 ```
 
 # Windows playbooks
