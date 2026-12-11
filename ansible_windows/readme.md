@@ -494,7 +494,7 @@ sudo nano host_windows.ini
 
 ```
 
-windows.ini
+hosts_windows.ini
 
 ```ini
 [windows]
