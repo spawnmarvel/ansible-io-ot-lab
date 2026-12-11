@@ -13,4 +13,4 @@
   tasks:
   # The following task uses the ansible.builtin.ping module to check connectivity to all hosts in the inventory.
     - name: Ping all inventory hosts
-      ansible.builtin.ping:
+      ansible.windows.win_ping:
