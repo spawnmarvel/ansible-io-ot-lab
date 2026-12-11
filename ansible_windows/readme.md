@@ -18,6 +18,8 @@
   - [Deploy windows vm and public ip with bicep](#deploy-windows-vm-and-public-ip-with-bicep)
   - [Teardown windows vm with bicep](#teardown-windows-vm-with-bicep)
   - [Set up winrm](#set-up-winrm)
+    - [1. 01\_create\_ansible\_user\_win.ps1](#1-01_create_ansible_user_winps1)
+    - [2. 02\_create\_winrm\_self\_signed\_cert.ps1](#2-02_create_winrm_self_signed_certps1)
 - [Windows playbooks](#windows-playbooks)
   - [ping\_windows.yml](#ping_windowsyml)
   - [configure\_log\_tracking\_windows.yml](#configure_log_tracking_windowsyml)
@@ -253,7 +255,184 @@ All Windows VM deployments completed.
 
 ## Set up winrm
 
+### 1. 01_create_ansible_user_win.ps1
+  
+```ps1
+# Version: 1.1.0
+# Description: Creates or updates local administrator user ansible_user_win on win01 using ADSI.
 
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$ComputerName = $env:COMPUTERNAME
+$AdminUser = 'ansible_user_win'
+
+$SecurePassword = Read-Host -AsSecureString "Enter password for $AdminUser"
+$Bstr = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($SecurePassword)
+try {
+    $PlainPassword = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($Bstr)
+}
+finally {
+    if ($Bstr -ne [IntPtr]::Zero) {
+        [System.Runtime.InteropServices.Marshal]::ZeroFreeBSTR($Bstr)
+    }
+}
+
+$Computer = [ADSI]"WinNT://$ComputerName,computer"
+
+$UserExists = $false
+foreach ($Child in $Computer.Children) {
+    if ($Child.SchemaClassName -eq 'User' -and $Child.Name -eq $AdminUser) {
+        $UserExists = $true
+        break
+    }
+}
+
+if (-not $UserExists) {
+    $User = $Computer.Create('User', $AdminUser)
+    $User.SetPassword($PlainPassword)
+    $User.Put('FullName', 'Ansible Automation User')
+    $User.Put('Description', 'Local administrator account for Ansible WinRM management')
+    $User.SetInfo()
+    Write-Output "Created local user: $AdminUser"
+}
+else {
+    $User = [ADSI]"WinNT://$ComputerName/$AdminUser,user"
+    $User.SetPassword($PlainPassword)
+    $User.SetInfo()
+    Write-Output "Updated password for existing local user: $AdminUser"
+}
+
+$PlainPassword = $null
+
+# Set password never expires (ADS_UF_DONT_EXPIRE_PASSWD = 0x10000 = 65536)
+$User = [ADSI]"WinNT://$ComputerName/$AdminUser,user"
+$Flags = [int]$User.UserFlags.Value
+if (($Flags -band 65536) -eq 0) {
+    $User.UserFlags = $Flags -bor 65536
+    $User.SetInfo()
+}
+
+# Find local Administrators group (well-known RID 544 / alias name)
+$AdminsGroup = $null
+foreach ($Child in $Computer.Children) {
+    if ($Child.SchemaClassName -eq 'Group' -and $Child.Name -eq 'Administrators') {
+        $AdminsGroup = $Child
+        break
+    }
+}
+if ($null -eq $AdminsGroup) {
+    $AdminsGroup = [ADSI]"WinNT://$ComputerName/Administrators,group"
+}
+
+$UserAdsPath = "WinNT://$ComputerName/$AdminUser"
+$IsMember = $false
+foreach ($Member in @($AdminsGroup.Invoke('Members'))) {
+    $MemberPath = $Member.GetType().InvokeMember('AdsPath', 'GetProperty', $null, $Member, $null)
+    if ($MemberPath -eq $UserAdsPath) {
+        $IsMember = $true
+        break
+    }
+}
+
+if (-not $IsMember) {
+    $AdminsGroup.Add($UserAdsPath)
+    Write-Output "Added $AdminUser to Administrators group"
+}
+else {
+    Write-Output "$AdminUser is already in Administrators group"
+}
+```
+
+### 2. 02_create_winrm_self_signed_cert.ps1
+
+```ps1
+# Version: 1.0.0
+# Description: Creates a self-signed certificate for WinRM on win01 (10.68.20.5).
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$HostName = $env:COMPUTERNAME
+$IpAddress = '10.68.20.5'
+$DnsNames = @($HostName, $IpAddress)
+if ($HostName -ne 'win01') {
+    $DnsNames += 'win01'
+}
+
+$Cert = New-SelfSignedCertificate `
+    -DnsName $DnsNames `
+    -CertStoreLocation "Cert:\LocalMachine\My" `
+    -NotAfter (Get-Date).AddYears(3)
+
+Write-Output "Created self-signed certificate"
+Write-Output "Subject    : $($Cert.Subject)"
+Write-Output "Thumbprint : $($Cert.Thumbprint)"
+Write-Output "NotAfter   : $($Cert.NotAfter)"
+```
+
+3. 03_configure_winrm_listener.ps1
+
+```ps1
+# Version: 1.0.0
+# Description: Enables WinRM and configures HTTPS (5986) and HTTP (5985) listeners and firewall rules.
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$HostName = $env:COMPUTERNAME
+$IpAddress = '10.68.20.5'
+
+$Cert = Get-ChildItem -Path "Cert:\LocalMachine\My" |
+    Where-Object { $_.Subject -like "*$HostName*" -or $_.Subject -like "*$IpAddress*" -or $_.Subject -like "*win01*" } |
+    Sort-Object NotAfter -Descending |
+    Select-Object -First 1
+
+if ($null -eq $Cert) {
+    throw "No matching certificate found in Cert:\LocalMachine\My. Run 02_create_winrm_self_signed_cert.ps1 first."
+}
+
+Enable-PSRemoting -Force -SkipNetworkProfileCheck | Out-Null
+Set-Service -Name WinRM -StartupType Automatic
+Start-Service -Name WinRM
+
+Get-ChildItem -Path WSMan:\localhost\Listener | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+
+New-Item -Path WSMan:\localhost\Listener `
+    -Transport HTTPS `
+    -Address * `
+    -CertificateThumbprint $Cert.Thumbprint `
+    -Force | Out-Null
+
+New-Item -Path WSMan:\localhost\Listener `
+    -Transport HTTP `
+    -Address * `
+    -Force | Out-Null
+
+Set-Item -Path WSMan:\localhost\Service\Auth\Basic -Value $true
+Set-Item -Path WSMan:\localhost\Service\Auth\CredSSP -Value $false
+
+$HttpsRule = Get-NetFirewallRule -Name "WinRM-HTTPS-In-TCP" -ErrorAction SilentlyContinue
+if ($null -eq $HttpsRule) {
+    New-NetFirewallRule -Name "WinRM-HTTPS-In-TCP" `
+        -DisplayName "Windows Remote Management (HTTPS-In)" `
+        -Enabled True `
+        -Direction Inbound `
+        -Protocol TCP `
+        -LocalPort 5986 `
+        -Action Allow | Out-Null
+}
+else {
+    Enable-NetFirewallRule -Name "WinRM-HTTPS-In-TCP" | Out-Null
+}
+
+$HttpRule = Get-NetFirewallRule -Name "WINRM-HTTP-In-TCP" -ErrorAction SilentlyContinue
+if ($null -ne $HttpRule) {
+    Enable-NetFirewallRule -Name "WINRM-HTTP-In-TCP" | Out-Null
+}
+
+Write-Output "WinRM listeners configured using thumbprint: $($Cert.Thumbprint)"
+```
 
 # Windows playbooks
 
