@@ -20,6 +20,11 @@
   - [Set up winrm](#set-up-winrm)
     - [1. 01\_create\_ansible\_user\_win.ps1](#1-01_create_ansible_user_winps1)
     - [2. 02\_create\_winrm\_self\_signed\_cert.ps1](#2-02_create_winrm_self_signed_certps1)
+    - [4. Verify](#4-verify)
+- [Set up ansible](#set-up-ansible)
+- [ad hoc commands](#ad-hoc-commands)
+  - [Check port 5986](#check-port-5986)
+  - [Ping with -vvv](#ping-with--vvv)
 - [Windows playbooks](#windows-playbooks)
   - [ping\_windows.yml](#ping_windowsyml)
   - [configure\_log\_tracking\_windows.yml](#configure_log_tracking_windowsyml)
@@ -460,6 +465,83 @@ WinRM listeners configured using thumbprint: B624AE0ABDFBD854764770ADCABF29D0C4C
 
 
 ![win port](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/win_port.png)
+
+### 4. Verify
+
+```ps1
+net user ansible_user_win
+net localgroup Administrators
+```
+
+# Set up ansible
+
+We need to set up some files and not mix it with ansible for linux
+
+
+```bash
+
+ansiblectr01
+
+cd ansible-io-ot-lab/ansible_windows
+
+mkdir inventory
+
+cd inventory/
+
+touch host_windows.ini
+
+sudo nano host_windows.ini
+
+```
+
+windows.ini
+
+```ini
+[windows]
+aveva01 ansible_host=10.68.20.5
+
+[windows:vars]
+ansible_user=ansible_user_win
+ansible_connection=winrm
+ansible_port=5986
+ansible_winrm_transport=basic
+# ansible_winrm_transport=ntlm
+ansible_winrm_server_cert_validation=ignore
+```
+
+
+# ad hoc commands
+
+
+## Check port 5986
+
+```bash
+ansiblectr01
+
+nc -zv -w 3 10.68.20.5 5986
+Connection to 10.68.20.5 5986 port [tcp/*] succeeded!
+
+```
+
+## Ping with -vvv
+
+```bash
+
+ansiblectr01
+
+cd ~/ansible-io-ot-lab/ansible_windows
+
+ansible aveva01 -i inventory/hosts_windows.ini -m ansible.windows.win_ping -k 
+
+# Troubleshoot if needed
+ansible aveva01 -i inventory/hosts_windows.ini -m ansible.windows.win_ping -k -vvv
+```
+
+Result
+
+```console
+
+```
 
 # Windows playbooks
 
