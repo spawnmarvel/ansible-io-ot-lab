@@ -14,8 +14,8 @@
     - [What is WinRM?](#what-is-winrm)
     - [WinRM Setup 5985/86 or 22 OpenSSH](#winrm-setup-598586-or-22-openssh)
   - [Install ansible-core and basic collections](#install-ansible-core-and-basic-collections)
-  - [Ansible windows modules](#ansible-windows-modules)
-  - [Set up connections to windows](#set-up-connections-to-windows)
+- [Set up connections to windows](#set-up-connections-to-windows)
+  - [Deploy a windows vm with bicep](#deploy-a-windows-vm-with-bicep)
 - [Windows playbooks](#windows-playbooks)
   - [ping\_windows.yml](#ping_windowsyml)
   - [configure\_log\_tracking\_windows.yml](#configure_log_tracking_windowsyml)
@@ -187,13 +187,52 @@ ansible.windows                          3.8.0
 
 So we deault have ansible.windows.
 
-## Ansible windows modules
 
-1.  
-2.  
-3. 
+# Set up connections to windows
 
-## Set up connections to windows
+## Deploy a windows vm with bicep
+
+
+Verify OT subnet ID and existing IPs:
+
+```bash
+
+az network vnet subnet list --resource-group "NetworkWatcherRG" --vnet-name "vnet_swc_01" --query "[].{name:name,prefix:addressPrefix,id:id}" --output table
+
+Name
+------
+iDMZ
+OT
+
+az network nic list --resource-group "NetworkWatcherRG" --query "[].{nic:name,ip:ipConfigurations[0].privateIPAddress}" --output table
+
+
+```
+
+Compile Bicep and make scripts executable:
+
+
+```bash
+
+cd ~/ansible_windows/azure_iac_bicep
+
+chmod +x scripts/win_check_what_if.sh scripts/win_deploy.sh
+az bicep build --file bicep/win_vm.bicep
+
+```
+
+Run what-if preview:
+
+
+```bash
+
+export WIN_ADMIN_PASSWORD='YourStrongWindowsPassword123!'
+./scripts/win_check_what_if.sh "<rg-name>" params/win01.bicepparam
+```
+
+
+
+
 
 # Windows playbooks
 
