@@ -344,6 +344,13 @@ else {
 }
 ```
 
+Result
+
+```console
+Created local user: ansible_user_win
+Added ansible_user_win to Administrators group
+```
+
 ![win user](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/win_user.png)
 
 ### 2. 02_create_winrm_self_signed_cert.ps1
