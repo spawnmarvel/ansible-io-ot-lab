@@ -15,7 +15,8 @@
     - [WinRM Setup 5985/86 or 22 OpenSSH](#winrm-setup-598586-or-22-openssh)
   - [Install ansible-core and basic collections](#install-ansible-core-and-basic-collections)
 - [Set up connections to windows](#set-up-connections-to-windows)
-  - [Deploy a windows vm with bicep](#deploy-a-windows-vm-with-bicep)
+  - [Deploy windows vm with bicep](#deploy-windows-vm-with-bicep)
+  - [Remove windows vm with bicep](#remove-windows-vm-with-bicep)
 - [Windows playbooks](#windows-playbooks)
   - [ping\_windows.yml](#ping_windowsyml)
   - [configure\_log\_tracking\_windows.yml](#configure_log_tracking_windowsyml)
@@ -190,7 +191,7 @@ So we deault have ansible.windows.
 
 # Set up connections to windows
 
-## Deploy a windows vm with bicep
+## Deploy windows vm with bicep
 
 
 Verify OT subnet ID and existing IPs:
@@ -237,8 +238,23 @@ bash win_check_what_if.sh
 bash win_deploy.sh
 ```
 
+Result
+
+```console
+Creating Resource Group: Rg-swc-aveva-01
+Deploying win01.bicepparam into Rg-swc-aveva-01...
+Name    State      Timestamp                         Mode         ResourceGroup
+------  ---------  --------------------------------  -----------  ---------------
+win_vm  Succeeded  2026-12-11T21:11:44.557609+00:00  Incremental  Rg-swc-aveva-01
+All Windows VM deployments completed.
+```
 
 
+## Remove windows vm with bicep
+
+```bash
+
+```
 
 
 # Windows playbooks
