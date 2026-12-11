@@ -380,6 +380,15 @@ Write-Output "Thumbprint : $($Cert.Thumbprint)"
 Write-Output "NotAfter   : $($Cert.NotAfter)"
 ```
 
+Result
+
+```console
+Created self-signed certificate
+Subject    : CN=aveva01
+Thumbprint : B624AE0ABDFBD854764770ADCABF29D0C4C72056
+NotAfter   : 12/11/2029 21:42:15
+```
+
 3. 03_configure_winrm_listener.ps1
 
 ```ps1
