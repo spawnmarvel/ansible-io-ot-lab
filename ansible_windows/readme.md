@@ -9,13 +9,13 @@
   - [Windows Guides](#windows-guides)
   - [15 Ansible Playbooks Example for Windows Administration](#15-ansible-playbooks-example-for-windows-administration)
   - [Ansible handles Windows updates natively example](#ansible-handles-windows-updates-natively-example)
-- [Using Ansible and Windows](#using-ansible-and-windows)
+  - [Using Ansible and Windows](#using-ansible-and-windows)
   - [Managing Windows hosts with Ansible](#managing-windows-hosts-with-ansible)
     - [What is WinRM?](#what-is-winrm)
     - [WinRM Setup 5985/86 or 22 OpenSSH](#winrm-setup-598586-or-22-openssh)
   - [Install ansible-core and basic collections](#install-ansible-core-and-basic-collections)
 - [Set up connections to windows](#set-up-connections-to-windows)
-  - [Deploy windows vm with bicep](#deploy-windows-vm-with-bicep)
+  - [Deploy windows vm and public ip with bicep](#deploy-windows-vm-and-public-ip-with-bicep)
   - [Teardown windows vm with bicep](#teardown-windows-vm-with-bicep)
 - [Windows playbooks](#windows-playbooks)
   - [ping\_windows.yml](#ping_windowsyml)
@@ -80,7 +80,7 @@ The module provides built-in parameters like include_kb to enforce precise patch
           Updated count: {{ kb_install_result.installed_update_count }}
 ```
 
-# Using Ansible and Windows
+## Using Ansible and Windows
 
 When using Ansible to manage Windows, many of the syntax and rules that apply for Unix/Linux hosts also apply to Windows, but there are still some differences when it comes to components like path separators and OS-specific tasks. This document covers details specific to using Ansible for Windows
 
@@ -191,7 +191,7 @@ So we deault have ansible.windows.
 
 # Set up connections to windows
 
-## Deploy windows vm with bicep
+## Deploy windows vm and public ip with bicep
 
 
 Verify OT subnet ID and existing IPs:
@@ -205,12 +205,9 @@ Name
 iDMZ
 OT
 
-az network nic list --resource-group "NetworkWatcherRG" --query "[].{nic:name,ip:ipConfigurations[0].privateIPAddress}" --output table
-
-
 ```
 
-Compile Bicep and make scripts executable:
+Run what-if preview:
 
 
 ```bash
@@ -219,23 +216,20 @@ azureuser@ansiblectr01:
 
 cd ansible-io-ot-lab/ansible_windows/azure_iac_bicep/scripts
 
-chmod +x scripts/win_check_what_if.sh scripts/win_deploy.sh
-az bicep build --file bicep/win_vm.bicep
-
-```
-
-Run what-if preview:
-
-
-```bash
-
 export WIN_ADMIN_PASSWORD='YourStrongWindowsPassword123!'
 
 # Check it
 bash win_check_what_if.sh
 
+# It should be success
+```
+
+Deploy it
+
+```bash
 # Deploy
 bash win_deploy.sh
+
 ```
 
 Result
