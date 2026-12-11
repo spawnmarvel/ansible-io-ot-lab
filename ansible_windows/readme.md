@@ -344,6 +344,8 @@ else {
 }
 ```
 
+![win user](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/win_user.png)
+
 ### 2. 02_create_winrm_self_signed_cert.ps1
 
 ```ps1
