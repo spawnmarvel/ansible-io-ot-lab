@@ -221,4 +221,5 @@ __marimo__/
 
 # Vault password file ans
 .vault_pass.txt
+.user_pass.txt
 **vault.yml
