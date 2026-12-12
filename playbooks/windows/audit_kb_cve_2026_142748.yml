@@ -51,6 +51,9 @@
 
         $results | ConvertTo-Json -Compress
       register: kb_check_raw
+      # Add changed_when: false under Check installed KBs using Get-HotFix and Get-WindowsPackage 
+      # so audit-only runs report changed=0.
+      changed_when: false
 
     - name: Parse KB check results
       ansible.builtin.set_fact:

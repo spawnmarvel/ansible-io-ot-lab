@@ -148,8 +148,9 @@ In Bg we do the following:
     - [playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7 TODO](#playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7-todo)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
-- [ansiblectr01\_setup windows TODO](#ansiblectr01_setup-windows-todo)
+- [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
 - [Playbooks windows](#playbooks-windows)
+- [tree -I 'images'](#tree--i-images)
 
 
 # 1. Ansible for Infrastructure as Code Overview
@@ -1837,10 +1838,154 @@ ansible-playbook -i inventory/hosts_azure.ini
 
 ```
 
-# ansiblectr01_setup windows TODO
+# ansiblectr01_setup windows
 
 Go to ansible_windows
 
 # Playbooks windows
 
 Go to ansible_windows
+
+# tree -I 'images'
+
+```bash
+azureuser@ansiblectr01:~/ansible-io-ot-lab$ tree -I 'images'
+.
+├── ansible.cfg
+├── ansible_vault
+│   └── readme.md
+├── ansible_windows
+│   ├── azure_iac_bicep
+│   │   ├── bicep
+│   │   │   ├── win_vm.bicep
+│   │   │   └── win_vm.json
+│   │   ├── params
+│   │   │   └── win01.bicepparam
+│   │   └── scripts
+│   │       ├── teardown.sh
+│   │       ├── win_check_what_if.sh
+│   │       └── win_deploy.sh
+│   └── readme.md
+├── ansiblectr01_setup
+│   ├── ansible_setup_linux.md
+│   └── create_ansibleman.sh
+├── azure_iac_bicep
+│   ├── bicep
+│   │   └── vm.bicep
+│   ├── params
+│   │   ├── mysql01.bicepparam
+│   │   ├── zabbix01.bicepparam
+│   │   └── zabbix02.bicepparam
+│   ├── readme.md
+│   └── scripts
+│       ├── check_what_if.sh
+│       ├── deploy.sh
+│       ├── get_info_vms.sh
+│       ├── get_info_vms_disk_and_nsg.sh
+│       └── teardown.sh
+├── bg
+│   └── readme.md
+├── crash_course_ansible
+│   ├── Ansible Notes - Easy Explanation.pdf
+│   ├── ansible_cheat_sheet.pdf
+│   └── ansible_quickguide.md
+├── docs
+├── inventory
+│   ├── hosts_azure.ini
+│   └── hosts_windows.ini
+├── playbooks
+│   ├── disk_azure
+│   │   └── configure_mysql_mount_disk.yml
+│   ├── disk_vmware
+│   │   └── configure_mysql_mount_disk.yml
+│   ├── docs
+│   │   └── a_playbook_quickguide.yml
+│   ├── linux
+│   │   ├── audit_dns_and_network.yml
+│   │   ├── audit_firewall_isolation.yml
+│   │   ├── audit_linux_version.yml
+│   │   ├── check_mount_disks.yml
+│   │   ├── check_mysql_8_4_available.yml
+│   │   ├── check_mysql_zabbix_and_admin_auth.yml
+│   │   ├── configure_apt_cacher_ng.yml
+│   │   ├── deploy_mysql_8_4_for_zabbix_7.yml
+│   │   ├── deploy_zabbix_server_7.yml
+│   │   ├── fix_mysql_permission.yml
+│   │   ├── ping_hosts.yml
+│   │   ├── roles
+│   │   │   ├── mysql_8_4
+│   │   │   │   ├── defaults
+│   │   │   │   │   └── main.yml
+│   │   │   │   ├── handlers
+│   │   │   │   │   └── main.yml
+│   │   │   │   ├── tasks
+│   │   │   │   │   └── main.yml
+│   │   │   │   └── templates
+│   │   │   │       └── override.cnf.j2
+│   │   │   ├── zabbix_server_7
+│   │   │   │   ├── defaults
+│   │   │   │   │   └── main.yml
+│   │   │   │   ├── handlers
+│   │   │   │   │   └── main.yml
+│   │   │   │   ├── tasks
+│   │   │   │   │   └── main.yml
+│   │   │   │   ├── templates
+│   │   │   │   │   └── override.cnf.j2
+│   │   │   │   └── vars
+│   │   │   │       ├── main.yml
+│   │   │   │       └── vault.yml
+│   │   │   ├── zabbix_server_7_proxy
+│   │   │   │   └── defaults
+│   │   │   │       └── main.yml
+│   │   │   ├── zabbix_server_8
+│   │   │   │   └── defaults
+│   │   │   │       └── main.yml
+│   │   │   └── zabbix_server_8_proxy
+│   │   │       └── defaults
+│   │   │           └── main.yml
+│   │   ├── update_linux_vms.yml
+│   │   └── zabbix_7_standalone_guided_setup
+│   │       ├── deploy_zabbix_agent2_to_mysql_8_4.yml
+│   │       ├── deploy_zabbix_server_7_no_role.yml
+│   │       └── deploy_zabbix_server_proxy_7_no_role.yml
+│   ├── test
+│   │   ├── audit_linux_version.yml
+│   │   ├── configure_https_zabbix_apache.yml
+│   │   ├── deploy_zabbix_agent_windows.yml
+│   │   ├── roles
+│   │   │   └── vault_test
+│   │   │       ├── defaults
+│   │   │       │   └── main.yml
+│   │   │       ├── tasks
+│   │   │       │   └── main.yml
+│   │   │       └── vars
+│   │   │           ├── main.yml
+│   │   │           └── vault.yml
+│   │   ├── test_and_check_mysql_permission.yml
+│   │   └── test_vault_option2.yml
+│   └── windows
+│       ├── audit_kb_cve_2026_142748.yml
+│       ├── ping_hosts.yml
+│       └── roles
+│           └── zabbix_agents_win
+│               ├── defaults
+│               │   └── main.yml
+│               ├── handlers
+│               │   └── main.yml
+│               └── tasks
+│                   └── main.yml
+├── readme.md
+├── readme_old.md
+├── roles
+├── socat
+│   ├── pkill_socat.sh
+│   └── run_socat.sh
+├── test
+│   └── roles
+│       └── vault_test
+│           └── vars
+│               └── vault.yml
+└── todo.txt
+
+58 directories, 78 files
+```
