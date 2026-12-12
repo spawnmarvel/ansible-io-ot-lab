@@ -1,0 +1,62 @@
+---
+# Version: 1.0.1
+# Author: aspen
+# Description: Ping validation playbook with privilege escalation explicitly disabled
+
+- name: Verify Connectivity Across Purdue Lab Nodes
+
+  hosts: windows
+  gather_facts: false
+  # Become is set to false, to ensure that the playbook does not attempt to escalate privileges
+  # on the remote hosts, as pinging does not require elevated permissions.
+  become: false
+  vars:
+    windows_kb:
+      - KB5134786
+      - KB5137282
+      - KB5137284
+      - KB5137285
+      - KB5137287
+      - KB5137288
+      - KB5137289
+      - KB5137290
+      - KB5137295
+      - KB5137297
+      - KB5137299
+      - KB5138063
+      - KB5139776
+      - KB5139772
+  tasks:
+  # The following task uses the ansible.builtin.ping module to check connectivity to all hosts in the inventory.
+    - name: Ping all inventory hosts
+      ansible.windows.win_ping:
+    
+    - name: Check installed KBs using Get-HotFix and Get-WindowsPackage
+      ansible.windows.win_shell: |
+        $kbs = @({{ windows_kb | map('regex_replace', '^(.*)$', '''\1''') | join(', ') }})
+        $hotfixIds = @(Get-HotFix -ErrorAction SilentlyContinue | Select-Object -ExpandProperty HotFixID)
+        $pkgText = @(Get-WindowsPackage -Online -ErrorAction SilentlyContinue | Out-String) -join "`n"
+
+        $results = foreach ($kb in $kbs) {
+          $inHotfix = $hotfixIds -contains $kb
+          $inDism = $pkgText -match [regex]::Escape($kb)
+          [PSCustomObject]@{
+            KB        = $kb
+            Installed = ($inHotfix -or $inDism)
+            Source    = if ($inHotfix) { 'Get-HotFix' } elseif ($inDism) { 'DISM' } else { 'Not found' }
+          }
+        }
+
+        $results | ConvertTo-Json -Compress
+      register: kb_check_raw
+
+    - name: Parse KB check results
+      ansible.builtin.set_fact:
+        kb_check_results: "{{ kb_check_raw.stdout | from_json }}"
+
+    - name: Display KB installation summary
+      ansible.builtin.debug:
+        msg: "{{ item.KB }} -> Installed: {{ item.Installed }} ({{ item.Source }})"
+      loop: "{{ kb_check_results }}"
+      loop_control:
+        label: "{{ item.KB }}"

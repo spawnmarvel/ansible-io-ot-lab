@@ -483,9 +483,7 @@ We need to set up some files and not mix it with ansible for linux
 
 ansiblectr01
 
-cd ansible-io-ot-lab/ansible_windows
-
-mkdir inventory
+cd ansible-io-ot-lab
 
 cd inventory/
 
@@ -531,7 +529,7 @@ Connection to 10.68.20.5 5986 port [tcp/*] succeeded!
 
 ansiblectr01
 
-cd ~/ansible-io-ot-lab/ansible_windows
+cd ~/ansible-io-ot-lab
 
 # Troubleshoot if needed
 ansible aveva01 -i inventory/hosts_windows.ini -m ansible.windows.win_ping -k -vvv
