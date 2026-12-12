@@ -558,9 +558,8 @@ aveva01 | SUCCESS => {
 
 ansible-io-ot-lab/ansible_windows
 
-ansible-playbook -i inventory/hosts_windows.ini playbooks/ping_hosts --ask-pass
+ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/ping_hosts.yml --ask-pass
 SSH password:
-
 ```
 
 Result
@@ -578,6 +577,23 @@ aveva01                    : ok=1    changed=0    unreachable=0    failed=0    s
 
 
 ## Check KB's CVE-2026-142748
+
+````bash
+
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
+cd ~/ansible-io-ot-lab
+ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/audit_kb_cve_2026_142748.yml --syntax-check --ask-pass
+
+ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/audit_kb_cve_2026_142748.yml  --ask-pass
+
+```
 
 
 ## How to handle --ask-pass and use a safe solution

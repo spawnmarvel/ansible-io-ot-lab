@@ -1,15 +1,14 @@
 ---
-# Version: 1.0.1
+# Version: 1.0.2
 # Author: aspen
-# Description: Ping validation playbook with privilege escalation explicitly disabled
+# Description: Check WinRM connectivity and report whether each KB in windows_kb is installed
 
 - name: Verify Connectivity Across Purdue Lab Nodes
-
   hosts: windows
   gather_facts: false
-  # Become is set to false, to ensure that the playbook does not attempt to escalate privileges
-  # on the remote hosts, as pinging does not require elevated permissions.
+  # Become is set to false to avoid privilege escalation when querying host status.
   become: false
+
   vars:
     windows_kb:
       - KB5134786
@@ -26,14 +25,17 @@
       - KB5138063
       - KB5139776
       - KB5139772
+
   tasks:
-  # The following task uses the ansible.builtin.ping module to check connectivity to all hosts in the inventory.
+    # Verify WinRM reachability before running PowerShell KB checks.
     - name: Ping all inventory hosts
       ansible.windows.win_ping:
-    
+
     - name: Check installed KBs using Get-HotFix and Get-WindowsPackage
       ansible.windows.win_shell: |
-        $kbs = @({{ windows_kb | map('regex_replace', '^(.*)$', '''\1''') | join(', ') }})
+        $kbs = ConvertFrom-Json @'
+        {{ windows_kb | to_json }}
+        '@
         $hotfixIds = @(Get-HotFix -ErrorAction SilentlyContinue | Select-Object -ExpandProperty HotFixID)
         $pkgText = @(Get-WindowsPackage -Online -ErrorAction SilentlyContinue | Out-String) -join "`n"
 
