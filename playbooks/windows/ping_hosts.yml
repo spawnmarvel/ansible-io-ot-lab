@@ -1,0 +1,16 @@
+---
+# Version: 1.0.1
+# Author: aspen
+# Description: Ping validation playbook with privilege escalation explicitly disabled
+
+- name: Verify Connectivity Across Purdue Lab Nodes
+
+  hosts: windows
+  gather_facts: false
+  # Become is set to false, to ensure that the playbook does not attempt to escalate privileges
+  # on the remote hosts, as pinging does not require elevated permissions.
+  become: false
+  tasks:
+  # The following task uses the ansible.builtin.ping module to check connectivity to all hosts in the inventory.
+    - name: Ping all inventory hosts
+      ansible.windows.win_ping:

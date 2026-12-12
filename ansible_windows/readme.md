@@ -27,7 +27,7 @@
   - [Ping with -vvv](#ping-with--vvv)
 - [Windows playbooks](#windows-playbooks)
   - [ping\_windows.yml](#ping_windowsyml)
-  - [Check CVE-2026-142748](#check-cve-2026-142748)
+  - [Check KB's CVE-2026-142748](#check-kbs-cve-2026-142748)
   - [How to handle --ask-pass and use a safe solution](#how-to-handle---ask-pass-and-use-a-safe-solution)
 
 
@@ -579,7 +579,7 @@ aveva01                    : ok=1    changed=0    unreachable=0    failed=0    s
 ```
 
 
-## Check CVE-2026-142748
+## Check KB's CVE-2026-142748
 
 
 ## How to handle --ask-pass and use a safe solution
