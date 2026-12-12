@@ -26,8 +26,8 @@
   - [Check port 5986](#check-port-5986)
   - [Ping with -vvv](#ping-with--vvv)
 - [Windows playbooks](#windows-playbooks)
-  - [ping\_windows.yml](#ping_windowsyml)
-  - [Check KB's CVE-2026-142748](#check-kbs-cve-2026-142748)
+  - [playbooks/windows/ping\_hosts.yml](#playbookswindowsping_hostsyml)
+  - [playbooks/windows/audit\_kb\_cve\_2026\_142748.yml](#playbookswindowsaudit_kb_cve_2026_142748yml)
   - [How to handle --ask-pass and use a safe solution](#how-to-handle---ask-pass-and-use-a-safe-solution)
 
 
@@ -551,7 +551,7 @@ aveva01 | SUCCESS => {
 # Windows playbooks
 
 
-## ping_windows.yml
+## playbooks/windows/ping_hosts.yml
 
 
 ```bash
@@ -576,7 +576,7 @@ aveva01                    : ok=1    changed=0    unreachable=0    failed=0    s
 ```
 
 
-## Check KB's CVE-2026-142748
+## playbooks/windows/audit_kb_cve_2026_142748.yml
 
 ```bash
 
