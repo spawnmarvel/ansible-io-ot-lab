@@ -247,7 +247,7 @@ Configuration Management & Image Building
 Building a data center—whether on-premises bare-metal, a private cloud, or a virtual cloud data center—with Infrastructure as Code (IaC) requires layering different tools for provisioning, configuration, and state management.
 
 
-![iac](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/iac.png)
+![iac](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/iac.png)
 
 ### What Can Be Automated in a Data Center?
 
@@ -329,7 +329,7 @@ Easily and quickly scale the systems you automate through a modular design that 
 When the system is in the state your playbook describes, Ansible does not change anything, even if the playbook runs multiple times.
 
 
-![how](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/how.png)
+![how](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/how.png)
 
 * https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html
 
@@ -448,7 +448,7 @@ For those day-2 tasks across 10 VMs (patching, software installs, vulnerability 
 
 🟢 Biggest payoff: Tasks done often (patching, adding users, rotating certs, checking/fixing vulnerabilities) pay back the playbook writing time within just a few runs.
 
-![before2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/before2.png)
+![before2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/before2.png)
 
 
 ## Introduction to scenario for a support department
@@ -484,7 +484,7 @@ Team 2:
 
 * Support department: Begins immediately after SAT / FAT for team 1.
 
-![days](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/days.png)
+![days](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/days.png)
 
 
 ### 1. Topology for the future for a support department
@@ -500,7 +500,7 @@ We add a controlnode vm (2 Cpu's, 6~8 GB Ram and 50GB OS disk) and that is where
 
 The rest stays the same.
 
-![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/topology2.png)
+![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology2.png)
 
 ---
 
@@ -567,7 +567,7 @@ Having a dedicated Ansible control node in Purdue Zone 3.5 for the network team 
 
 By having every department manage their infrastructure through code within a shared repository, we are adopting a GitOps workflow. This means we achieve Unified Infrastructure Automation, where changes from the Network, Security, and Support teams are safely coordinated, documented, and deployed in a single, reliable steps.
 
-![now](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/now.png)
+![now](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/now.png)
 
 
 🚀 Domain Expertise: 
@@ -586,7 +586,7 @@ Ansible acts as the central hub that bridges these distinct technical silos, all
 
 By combining their specialized knowledge and working in close harmony, the teams ensure that the entire technology stack functions reliably, securely, and efficiently as a cohesive end product.
 
-![ansible_circle2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansible_circle2.png)
+![ansible_circle2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ansible_circle2.png)
 
 
 ### Ansible and Red Hat models 🎩
@@ -632,7 +632,7 @@ Red Hat Ansible integrates with Microsoft technologies to automate cloud infrast
 https://learn.microsoft.com/en-us/azure/developer/ansible/
 
 
-![ms](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ms.png)
+![ms](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ms.png)
 
 
 
@@ -663,7 +663,7 @@ You need to learn Ansible right now - 20 min
 
 ---
 
-![ansible3](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansible3.png)
+![ansible3](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ansible3.png)
 
 
 As shown in the preceding figure, most Ansible environments have three main components:
@@ -752,7 +752,7 @@ Docs Getting started with Ansible
 
 * https://semaphoreui.com/
 
-![ui](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ui.png)
+![ui](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ui.png)
 
 
 
@@ -944,7 +944,7 @@ Docs Getting started with Ansible
 
 * https://semaphoreui.com/
 
-![ui](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ui.png)
+![ui](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ui.png)
 
 
 ## Firewall and practical information
@@ -1003,7 +1003,7 @@ Address range: 10.68.20.0/24
 Covers: ip tbd (zabbix02)
 
 
-![vnet](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vnet.png)
+![vnet](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/vnet.png)
 
 ## VM's Azure Retirement of default outbound access: scope and impact
 
@@ -1038,7 +1038,7 @@ https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outb
 
 ## Create ansiblectr01 Subnet 1 (iDMZ / Management)
 
-![ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansiblectr01.png)
+![ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ansiblectr01.png)
 
 ## Install Ansible on ansiblectr01
 
@@ -1047,7 +1047,7 @@ ansiblectr01 | Network settings Outbund port rule added
 
 Allow_internet
 
-![nsg inet](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/nsg_inet.png)
+![nsg inet](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/nsg_inet.png)
 
 10.68.68.4
 
@@ -1112,7 +1112,7 @@ Last login: Wed Nov 11 18:25:27 2026 from 10.68.68.4
 azureuser@zabbix01
 ```
 
-![zabbix01](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix01.png)
+![zabbix01](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/zabbix01.png)
 
 ## Populate folder structure and verify ssh
 
@@ -1461,7 +1461,7 @@ sudo apt upgrade
 
 ```
 
-![zabbix01 update](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix01_update.png)
+![zabbix01 update](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/zabbix01_update.png)
 
 Stop the apt cacher ng and verify no updates possible on zabbix01
 
@@ -1479,7 +1479,7 @@ The Connection refused error on port 3142 confirms that zabbix01 is actively try
 
 Yes, exactly. The connection refusal error when the proxy service was stopped—followed by the successful package fetch once started—proves that zabbix01 relies entirely on your internal proxy (ansiblectr01 at 10.68.68.4:3142) for package updates.
 
-![zabbix01 update fail](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix01_update_fail.png)
+![zabbix01 update fail](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/zabbix01_update_fail.png)
 
 
 ## Playbook linux update_apt.yml with callbacks_enabled = profile_tasks, timer
@@ -1559,12 +1559,12 @@ Playbook run took 0 days, 0 hours, 0 minutes, 4 seconds
 Now we have more output for time and date and more.
 
 
-![playbook progress](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/playbook_progress.png)
+![playbook progress](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/playbook_progress.png)
 
 
 ## Current vms
 
-![vms0](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vms0.png)
+![vms0](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/vms0.png)
 
 
 # Semaphore UI POC
@@ -1699,7 +1699,7 @@ https://semaphoreui.com/
 URL: [http://10.68.68.4:3000](http://10.68.68.4:3000) (or via your controller's accessible IP/port)
 
 
-![sema](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/sema.png)
+![sema](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/sema.png)
 
 ### SSL/TLS Certificates
 
@@ -1832,17 +1832,17 @@ Not After
 Sat, 08 Nov 2036 20:33:20 GMT 
 
 
-![ssl](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ssl.png)
+![ssl](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ssl.png)
 
 now that Apache is handling SSL termination on port 443 and securely proxying traffic to Semaphore locally, you should clean up and close port 3000 in your Azure Network Security Group (NSG) so external traffic is forced through the secure HTTPS proxy.
 
-![nsg remove](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/nsg_remove.png)
+![nsg remove](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/nsg_remove.png)
 
 https://www.sslshopper.com/ssl-checker.html
 
 Yes we use a self signed cert.
 
-![cert2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/cert2.png)
+![cert2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/cert2.png)
 
 
 
@@ -1865,7 +1865,7 @@ Verification: You are redirected to the new project dashboard view.
 
 🔵 Create Templates: Link your playbooks (configure_apt_proxy.yml, update_apt.yml) to templates for easy execution directly from the dashboard
 
-![setup sema2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/setup_sema2.png)
+![setup sema2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/setup_sema2.png)
 
 
 ## Playbooks linux Semaphore run
@@ -1881,24 +1881,24 @@ To start running your automation tasks, you can proceed with creating your execu
 
 ### linux ping_hosts.yml
 
-![play ping](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/play_ping.png)
+![play ping](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/play_ping.png)
 
 Run the playbook
 
-![run sema ping](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/run_sema_ping.png)
+![run sema ping](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/run_sema_ping.png)
 
 Verify in Semaphore
 
-![run sema ping verify](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/run_sema_ping_verify.png)
+![run sema ping verify](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/run_sema_ping_verify.png)
 
 ### linux update_apt.yml
 
-![run sema apt](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/run_sema_apt.png)
+![run sema apt](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/run_sema_apt.png)
 
 Success, we updated zabbix01
 
 
-![run sema apt_Ok](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/run_sema_apt_ok.png)
+![run sema apt_Ok](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/run_sema_apt_ok.png)
 
 
 Success
@@ -1906,7 +1906,7 @@ Success
 
 Status for playbooks
 
-![status sema](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/status_sema.png)
+![status sema](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/status_sema.png)
 
 
 # 2. Topology at this stage
@@ -1953,7 +1953,7 @@ graph TD
 
 This is the final set up (ip may change but the concept is the same)
 
-![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/topology.png)
+![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology.png)
 
 # Set up the rest of the stack
 
@@ -1961,29 +1961,29 @@ This is the final set up (ip may change but the concept is the same)
 
 * Create mysql01 and add a extra datadisk with 32 GB
 
-![disk](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/disk.png)
+![disk](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/disk.png)
 
 Vm mysql01 created 10.68.68.6
 
-![vms1](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vms1.png)
+![vms1](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/vms1.png)
 
 * Create zabbix02
 
-![vms all](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vms_all.png)
+![vms all](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/vms_all.png)
 
 Azure vms
 
-![azure_vms](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/azure_vms.png)
+![azure_vms](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/azure_vms.png)
 
 ## No outbound to internet
 
 Vms
 
-![vms_nsg](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vms_nsg.png)
+![vms_nsg](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/vms_nsg.png)
 
 Ansible
 
-![vms_nsg_ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vms_nsg_ansible.png)
+![vms_nsg_ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/vms_nsg_ansible.png)
 
 ## Structure inventory/hosts.ini and align all configurations
 
@@ -2081,32 +2081,32 @@ Playbook run took 0 days, 0 hours, 0 minutes, 1 seconds
 
 It automatically picks up all our new hosts.
 
-![sema ping](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/sema_ping.png)
+![sema ping](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/sema_ping.png)
 
 ### Playbook Linux verify_firewall_isolation.yml
 
 verify isolation no internet for linux
 
-![verify_iso](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/verify_iso.png)
+![verify_iso](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/verify_iso.png)
 
 
 ### Playbook Linux configure_apt_proxy.yml
 
 Now run cofigure proxy to apply to new nodes
 
-![conf_proxy_new](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/conf_proxy_new.png)
+![conf_proxy_new](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/conf_proxy_new.png)
 
 
 ### Playbook Linux update_apt.yml patch all hosts with one click
 
 Now update all servers with the apt playbook.
 
-![one_click_update](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/one_click_update.png)
+![one_click_update](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/one_click_update.png)
 
 
 All Playbooks are success and ready
 
-![first_4_play](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/first_4_play.png)
+![first_4_play](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/first_4_play.png)
 
 
 
@@ -2141,9 +2141,9 @@ Verification: Launching this template automatically applies the limit without re
 ## Semaphore statistic
 
 
-![stats](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/stats.png)
+![stats](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/stats.png)
 
-![stats2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/stats2.png)
+![stats2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/stats2.png)
 
 
 Semaphore does not include a real-time monitoring dashboard or continuous health-status tracking for hosts. Because Semaphore is an automation and orchestration platform rather than a monitoring system, it evaluates host status based on playbook execution results.
@@ -2525,7 +2525,7 @@ ok: [mysql01] => {
 }
 ```
 
-![mount_ok_2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/mount_ok2.png)
+![mount_ok_2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/mount_ok2.png)
 
 
 ## 4. Run the mount_datadrive_for_mysql_azure.yml with boot step
@@ -2893,7 +2893,7 @@ cat id_rsa.pub
 
 ```
 
-![rsa](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/rsa.png)
+![rsa](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/rsa.png)
 
 
 Clone it and get all files
@@ -2941,7 +2941,7 @@ Settings in Ui
 * Keep
 
 
-![sema_ok](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/sema_ok.png)
+![sema_ok](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/sema_ok.png)
 
 
 # Pause and inspect all playbooks with comments
@@ -3523,7 +3523,7 @@ Here we learned to:
    
 Result:
 
-![logi mysql](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/login_mysql.png)
+![logi mysql](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/login_mysql.png)
 
 
 ## playbooks/deploy_mysql_for_zabbix.yml --limit mysql01 Ansible Vault
@@ -3557,7 +3557,7 @@ Encryption successful
 > Highlights information that users should take into account, even when skimming.
 > Ensure .vault_pass.txt is added to your .gitignore so it never gets committed to source control.
 
-![ignore](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ignore.png)
+![ignore](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ignore.png)
 
 
 #### Option A: Interactive Prompt (Best for Manual Runs) --ask-vault-pass
@@ -3969,12 +3969,12 @@ socat TCP-LISTEN:8080,bind=0.0.0.0,fork,reuseaddr TCP:10.68.68.5:80
 2026/12/01 19:31:54 socat[4366] E read(6, 0x5d00698ff000, 8192): Connection reset by peer
 ```
 
-![zabbix_ok](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_ok.png)
+![zabbix_ok](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/zabbix_ok.png)
 
 
 Configure zabbix in the gui and voila!
 
-![zabbix_up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_up.png)
+![zabbix_up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/zabbix_up.png)
 
 
 ## test/deploy_zabbix_server_proxy_no_role_no_vault_7.yml --check or limit --syntax-check using vars
@@ -4023,12 +4023,12 @@ Go to zabbix gui and configure the proxy.
 
 Add a host with same name and use monitored by proxy and pick self
 
-![proxy up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_proxy_up.png)
+![proxy up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/zabbix_proxy_up.png)
 
 And add it to the front page.
 
 
-![front page](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/front_page.png)
+![front page](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/front_page.png)
 
 
 

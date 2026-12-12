@@ -190,7 +190,7 @@ Configuration Management & Image Building
 Building a data center—whether on-premises bare-metal, a private cloud, or a virtual cloud data center—with Infrastructure as Code (IaC) requires layering different tools for provisioning, configuration, and state management.
 
 
-![iac](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/iac.png)
+![iac](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/iac.png)
 
 ### What Can Be Automated in a Data Center?
 
@@ -272,7 +272,7 @@ Easily and quickly scale the systems you automate through a modular design that 
 When the system is in the state your playbook describes, Ansible does not change anything, even if the playbook runs multiple times.
 
 
-![how](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/how.png)
+![how](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/how.png)
 
 * https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html
 
@@ -391,7 +391,7 @@ For those day-2 tasks across 10 VMs (patching, software installs, vulnerability 
 
 🟢 Biggest payoff: Tasks done often (patching, adding users, rotating certs, checking/fixing vulnerabilities) pay back the playbook writing time within just a few runs.
 
-![before2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/before2.png)
+![before2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/before2.png)
 
 
 ## Introduction to scenario for a support department
@@ -427,7 +427,7 @@ Team 2:
 
 * Support department: Begins immediately after SAT / FAT for team 1.
 
-![days](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/days.png)
+![days](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/days.png)
 
 
 ### 1. Topology for the future for a support department
@@ -443,7 +443,7 @@ We add a controlnode vm (2 Cpu's, 6~8 GB Ram and 50GB OS disk) and that is where
 
 The rest stays the same.
 
-![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/topology2.png)
+![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology2.png)
 
 ---
 
@@ -510,7 +510,7 @@ Having a dedicated Ansible control node in Purdue Zone 3.5 for the network team 
 
 By having every department manage their infrastructure through code within a shared repository, we are adopting a GitOps workflow. This means we achieve Unified Infrastructure Automation, where changes from the Network, Security, and Support teams are safely coordinated, documented, and deployed in a single, reliable steps.
 
-![now](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/now.png)
+![now](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/now.png)
 
 
 🚀 Domain Expertise: 
@@ -529,7 +529,7 @@ Ansible acts as the central hub that bridges these distinct technical silos, all
 
 By combining their specialized knowledge and working in close harmony, the teams ensure that the entire technology stack functions reliably, securely, and efficiently as a cohesive end product.
 
-![ansible_circle2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansible_circle2.png)
+![ansible_circle2](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ansible_circle2.png)
 
 
 ### Ansible and Red Hat models 🎩
@@ -575,7 +575,7 @@ Red Hat Ansible integrates with Microsoft technologies to automate cloud infrast
 https://learn.microsoft.com/en-us/azure/developer/ansible/
 
 
-![ms](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ms.png)
+![ms](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ms.png)
 
 
 
@@ -606,7 +606,7 @@ You need to learn Ansible right now - 20 min
 
 ---
 
-![ansible3](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansible3.png)
+![ansible3](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ansible3.png)
 
 
 As shown in the preceding figure, most Ansible environments have three main components:
@@ -695,7 +695,7 @@ Docs Getting started with Ansible
 
 * https://semaphoreui.com/
 
-![ui](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ui.png)
+![ui](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ui.png)
 
 
 
@@ -887,7 +887,7 @@ Docs Getting started with Ansible
 
 * https://semaphoreui.com/
 
-![ui](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ui.png)
+![ui](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ui.png)
 
 
 ## Firewall and practical information
@@ -950,7 +950,7 @@ Address range: 10.68.20.0/24
 Covers: ip tbd (zabbix02)
 
 
-![vnet](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vnet.png)
+![vnet](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/vnet.png)
 
 ## VM's Azure Retirement of default outbound access: scope and impact
 
@@ -986,11 +986,11 @@ https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outb
 
 This is what we are building.
 
-![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/topology2.png)
+![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology2.png)
 
 ## Create ansiblectr01 Subnet 1 (iDMZ / Management)
 
-![ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/ansiblectr01.png)
+![ansible](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/ansiblectr01.png)
 
 ## ansiblectr01_setup linux
 
@@ -1351,7 +1351,7 @@ bash socat/pkill_socat.sh
 
 Configure zabbix in the gui and voila!
 
-![zabbix_up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_up.png)
+![zabbix_up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/zabbix_up.png)
 
 
 
@@ -1383,12 +1383,12 @@ Go to zabbix gui and configure the proxy.
 
 Add a host with same name and use monitored by proxy and pick self
 
-![proxy up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/zabbix_proxy_up.png)
+![proxy up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/zabbix_proxy_up.png)
 
 And add it to the front page.
 
 
-![front page](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/front_page.png)
+![front page](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/front_page.png)
 
 ## playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_agent2_to_mysql_8_4.yml
 
@@ -1415,7 +1415,7 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 ## Verify in zabbix management
 
 
-![baseline up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/baseline_up.png)
+![baseline up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/baseline_up.png)
 
 ## Need to do config changes? Do a demo on it!
 
@@ -1671,12 +1671,12 @@ ansible-vault encrypt --vault-password-file ~/.vault_pass.txt playbooks/linux/ro
 cat playbooks/linux/roles/zabbix_server_7/vars/vault.yml
 ```
 
-![vault](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vault.png)
+![vault](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/vault.png)
 
 
 Example vault toplogy for roles zabbix_server_7:
 
-![vault top](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/images/vault_top.png)
+![vault top](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/vault_top.png)
 
 Run it
 
