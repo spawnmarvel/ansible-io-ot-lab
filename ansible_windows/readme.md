@@ -578,7 +578,7 @@ aveva01                    : ok=1    changed=0    unreachable=0    failed=0    s
 
 ## Check KB's CVE-2026-142748
 
-````bash
+```bash
 
 --syntax-check 
 
@@ -592,8 +592,61 @@ cd ~/ansible-io-ot-lab
 ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/audit_kb_cve_2026_142748.yml --syntax-check --ask-pass
 
 ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/audit_kb_cve_2026_142748.yml  --ask-pass
-
+SSH password:
 ```
+
+Result
+
+```console
+TASK [Display KB installation summary] *********************************************************************************
+Saturday 12 December 2026  09:37:47 +0000 (0:00:00.057)       0:00:06.949 *****
+ok: [aveva01] => (item=KB5134786) => {
+    "msg": "KB5134786 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5137282) => {
+    "msg": "KB5137282 -> Installed: True (Get-HotFix)"
+}
+ok: [aveva01] => (item=KB5137284) => {
+    "msg": "KB5137284 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5137285) => {
+    "msg": "KB5137285 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5137287) => {
+    "msg": "KB5137287 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5137288) => {
+    "msg": "KB5137288 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5137289) => {
+    "msg": "KB5137289 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5137290) => {
+    "msg": "KB5137290 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5137295) => {
+    "msg": "KB5137295 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5137297) => {
+    "msg": "KB5137297 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5137299) => {
+    "msg": "KB5137299 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5138063) => {
+    "msg": "KB5138063 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5139776) => {
+    "msg": "KB5139776 -> Installed: False (Not found)"
+}
+ok: [aveva01] => (item=KB5139772) => {
+    "msg": "KB5139772 -> Installed: False (Not found)"
+}
+
+PLAY RECAP *************************************************************************************************************
+aveva01                    : ok=4    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+````
 
 
 ## How to handle --ask-pass and use a safe solution
