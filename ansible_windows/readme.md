@@ -28,6 +28,7 @@
 - [Windows playbooks](#windows-playbooks)
   - [playbooks/windows/ping\_hosts.yml](#playbookswindowsping_hostsyml)
   - [playbooks/windows/audit\_kb\_cve\_2026\_142748.yml](#playbookswindowsaudit_kb_cve_2026_142748yml)
+  - [deploy kb manual](#deploy-kb-manual)
   - [playbooks/windows/deploy\_kb.yml](#playbookswindowsdeploy_kbyml)
   - [How to handle --ask-pass and use a safe solution](#how-to-handle---ask-pass-and-use-a-safe-solution)
 
@@ -649,7 +650,11 @@ aveva01                    : ok=4    changed=1    unreachable=0    failed=0    s
 
 ```
 
+## deploy kb manual
+
 ## playbooks/windows/deploy_kb.yml
+
+
 
 
 ## How to handle --ask-pass and use a safe solution
