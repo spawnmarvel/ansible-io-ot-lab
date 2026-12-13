@@ -683,6 +683,20 @@ playbooks/
 Create the local vault.yml on ansiblectr01 with the real credentials for that host and encrypt it with .vault/pass_wind.txt:
 
 ```bash
+# Our linux vault file pass
+ansiblectr01
+pwd
+
+/home/azureuser
+
+cat .vault_pass.txt
+
+nano .vault_pass_wind.txt
+# enter a password
+
+
+# view it
+cat .vault_pass_wind.txt
 
 cd ~/ansible-io-ot-lab
 EDITOR=nano ansible-vault create --vault-password-file .vault_pass_wind.txt playbooks/windows/host_vars/win01/vault.yml
