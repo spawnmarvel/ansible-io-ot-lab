@@ -698,8 +698,14 @@ nano .vault_pass_wind.txt
 # view it
 cat .vault_pass_wind.txt
 
+# create the file
+mkdir -p playbooks/windows/host_vars/aveva01/
+
+# or pull it from git
+
+# now we can encrypt our windows user password with our vault password
 cd ~/ansible-io-ot-lab
-EDITOR=nano ansible-vault create --vault-password-file .vault_pass_wind.txt playbooks/windows/host_vars/win01/vault.yml
+EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass_wind.txt playbooks/windows/host_vars/aveva01/vault.yml
 
 
 
