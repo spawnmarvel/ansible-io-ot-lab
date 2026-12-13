@@ -664,6 +664,7 @@ How This Pattern Works for Windows host_vars
 
 * Precedence note: Because Ansible loads files inside host_vars/<host>/ in alphabetical order (main.yml before vault.yml), any variable defined in vault.yml overrides the placeholder in main.yml at runtime.
 
+Folder Layout:
 
 ```txt
 playbooks/
@@ -679,8 +680,19 @@ playbooks/
         └── win03/
             └── vault.yml
 ```
+Create the local vault.yml on ansiblectr01 with the real credentials for that host and encrypt it with .vault/pass_wind.txt:
 
-Folder Layout
+```bash
+
+cd ~/ansible-io-ot-lab
+EDITOR=nano ansible-vault create --vault-password-file .vault_pass_wind.txt playbooks/windows/host_vars/win01/vault.yml
+
+
+
+```
+
+
+
 
 
 
