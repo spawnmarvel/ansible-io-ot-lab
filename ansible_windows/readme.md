@@ -711,6 +711,26 @@ EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass_wind.txt pl
 
 ```
 
+Use correct passsword, example is the main.yml
+
+
+```yml
+
+---
+# Version: 1.0.0
+# Description: Encrypted WinRM credentials for aveva01.
+ansible_user: ansible_user_win
+ansible_password: "change-to-password"
+```
+
+Check it with edit
+
+
+```bash
+
+
+```
+
 
 
 
