@@ -1,0 +1,8 @@
+---
+# Version: 1.0.0
+# Author: aspen
+# Description: Example host_vars template for win01. Store real encrypted credentials in vault.yml (git-ignored).
+
+# Replace these placeholders in host_vars/win01/vault.yml and encrypt with ansible-vault
+ansible_user: "ansible_user_win"
+ansible_password: "CHANGE_ME_WIN_PASSWORD"

@@ -28,9 +28,9 @@
 - [Windows playbooks](#windows-playbooks)
   - [playbooks/windows/ping\_hosts.yml](#playbookswindowsping_hostsyml)
   - [playbooks/windows/audit\_kb\_cve\_2026\_142748.yml](#playbookswindowsaudit_kb_cve_2026_142748yml)
+  - [How to handle --ask-pass and use a safe solution](#how-to-handle---ask-pass-and-use-a-safe-solution)
   - [deploy kb manual](#deploy-kb-manual)
   - [playbooks/windows/deploy\_kb.yml](#playbookswindowsdeploy_kbyml)
-  - [How to handle --ask-pass and use a safe solution](#how-to-handle---ask-pass-and-use-a-safe-solution)
 
 
 
@@ -650,6 +650,41 @@ aveva01                    : ok=4    changed=1    unreachable=0    failed=0    s
 
 ```
 
+## How to handle --ask-pass and use a safe solution
+
+Lets follow what did did for linux.
+
+Matches the exact pattern from your Linux zabbix_server_7 role (vars/main.yml tracked in Git as a safe template/example, and vars/vault.yml created locally on the control node and excluded via .gitignore).
+
+How This Pattern Works for Windows host_vars
+
+* host_vars/<host>/main.yml (committed to Git): Safe template/example file showing the variable structure with dummy/placeholder values or documentation comments—never real passwords.
+
+* host_vars/<host>/vault.yml (created locally on ansiblectr01 & git-ignored): Contains the real encrypted ansible_user and ansible_password for that host, encrypted with .vault/pass_wind.txt.
+
+* Precedence note: Because Ansible loads files inside host_vars/<host>/ in alphabetical order (main.yml before vault.yml), any variable defined in vault.yml overrides the placeholder in main.yml at runtime.
+
+
+```txt
+playbooks/
+└── windows/
+    ├── audit_kb_cve_2026_142748.yml
+    ├── ping_hosts.yml
+    └── host_vars/
+        ├── win01/
+             └── main.yml
+        │   └── vault.yml
+        ├── win02/
+        │   └── vault.yml
+        └── win03/
+            └── vault.yml
+```
+
+Folder Layout
+
+
+
+
 ## deploy kb manual
 
 ## playbooks/windows/deploy_kb.yml
@@ -657,7 +692,7 @@ aveva01                    : ok=4    changed=1    unreachable=0    failed=0    s
 
 
 
-## How to handle --ask-pass and use a safe solution
+
 
 
 
