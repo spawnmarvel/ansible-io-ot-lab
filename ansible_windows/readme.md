@@ -29,6 +29,7 @@
   - [playbooks/windows/ping\_hosts.yml](#playbookswindowsping_hostsyml)
   - [playbooks/windows/audit\_kb\_cve\_2026\_142748.yml](#playbookswindowsaudit_kb_cve_2026_142748yml)
   - [How to handle --ask-pass and use a safe solution](#how-to-handle---ask-pass-and-use-a-safe-solution)
+    - [host\_vars](#host_vars)
   - [deploy kb manual](#deploy-kb-manual)
   - [playbooks/windows/deploy\_kb.yml](#playbookswindowsdeploy_kbyml)
 
@@ -708,6 +709,10 @@ cd ~/ansible-io-ot-lab
 EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass_wind.txt playbooks/windows/host_vars/aveva01/vault.yml
 
 
+# edit
+EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass_wind.txt playbooks/windows/host_vars/aveva01/vault.yml
+
+
 
 ```
 
@@ -723,17 +728,69 @@ ansible_user: ansible_user_win
 ansible_password: "change-to-password"
 ```
 
-Check it with edit
+Check crypt
 
 
 ```bash
+head -n 1 playbooks/windows/host_vars/aveva01/vault.yml
 
-
+$ANSIBLE_VAULT;1.1;AES256
 ```
 
 
+Run ping_hosts.yml against inventory/hosts_windows.ini using --vault-password-file ~/.vault_pass_wind.txt
+
+```bash
+cd ~/ansible-io-ot-lab
+ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/ping_hosts.yml --vault-password-file ~/.vault_pass_wind.txt
+```
+
+Result
 
 
+```console
+PLAY [Verify Connectivity Across Purdue Lab Nodes] *********************************************************************
+
+TASK [Ping all inventory hosts] ****************************************************************************************
+Sunday 13 December 2026  12:14:44 +0000 (0:00:00.030)       0:00:00.030 *******
+ok: [aveva01]
+
+PLAY RECAP *************************************************************************************************************
+aveva01                    : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+
+TASKS RECAP ************************************************************************************************************
+Sunday 13 December 2026  12:14:48 +0000 (0:00:03.682)       0:00:03.712 *******
+===============================================================================
+Ping all inventory hosts ---------------------------------------------------------------------------------------- 3.68s
+
+PLAYBOOK RECAP *********************************************************************************************************
+Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
+```
+
+Run audit_kb_cve_2026_142748.yml against inventory/hosts_windows.ini using --vault-password-file ~/.vault_pass_wind.txt
+
+```bash
+ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/audit_kb_cve_2026_142748.yml --vault-password-file ~/.vault_pass_wind.txt
+```
+
+### host_vars
+
+So we used host_vars, how does ansible know what is what?
+
+
+You do not explicitly reference host_vars inside your playbook. Ansible automatically matches each host_vars/<hostname>/ folder to the exact host name defined in your inventory file:
+
+* for example, aveva01, win01, win02, or win03
+
+
+How Ansible Matches host_vars Across Multiple Hosts:
+
+* Inventory hostname key: When Ansible runs a play against a host such as aveva01 in inventory/hosts_windows.ini, it automatically looks for a directory named host_vars/aveva01/ (and/or a file named host_vars/aveva01.yml) relative to your playbook directory (playbooks/windows/) or inventory/project root.
+  
+* No playbook changes required: Your playbook stays generic using standard variables like ansible_user, ansible_password, or custom host variables—Ansible injects only aveva01's variables when running tasks on aveva01, win02's variables on win02, and so on.
+
+* Multiple files in one host folder: Inside host_vars/aveva01/, Ansible loads files alphabetically (main.yml, then vault.yml), and later files override earlier ones if both define the same variable name.
 
 
 
