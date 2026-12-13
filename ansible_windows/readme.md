@@ -30,8 +30,10 @@
   - [playbooks/windows/audit\_kb\_cve\_2026\_142748.yml](#playbookswindowsaudit_kb_cve_2026_142748yml)
   - [How to handle --ask-pass and use a safe solution](#how-to-handle---ask-pass-and-use-a-safe-solution)
     - [host\_vars](#host_vars)
-  - [deploy kb manual](#deploy-kb-manual)
-  - [playbooks/windows/deploy\_kb.yml](#playbookswindowsdeploy_kbyml)
+  - [playbooks/windows/ping\_hosts.yml](#playbookswindowsping_hostsyml-1)
+  - [playbooks/windows/audit\_kb\_cve\_2026\_142748.yml](#playbookswindowsaudit_kb_cve_2026_142748yml-1)
+  - [deploy kb manual TODO](#deploy-kb-manual-todo)
+  - [playbooks/windows/deploy\_kb.yml TODO](#playbookswindowsdeploy_kbyml-todo)
 
 
 
@@ -794,9 +796,73 @@ How Ansible Matches host_vars Across Multiple Hosts:
 
 
 
-## deploy kb manual
+## playbooks/windows/ping_hosts.yml
 
-## playbooks/windows/deploy_kb.yml
+```bash
+
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
+--vault-password-file ~/.vault_pass_wind.txt
+
+
+cd ~/ansible-io-ot-lab
+
+ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/ping_hosts.yml --vault-password-file ~/.vault_pass_wind.txt
+
+```
+
+
+
+## playbooks/windows/audit_kb_cve_2026_142748.yml
+
+```bash
+
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
+--vault-password-file ~/.vault_pass_wind.txt
+
+
+cd ~/ansible-io-ot-lab
+
+ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/audit_kb_cve_2026_142748.yml --vault-password-file ~/.vault_pass_wind.txt
+
+```
+
+
+## deploy kb manual TODO
+
+## playbooks/windows/deploy_kb.yml TODO
+
+```bash
+
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
+--vault-password-file ~/.vault_pass_wind.txt
+
+
+cd ~/ansible-io-ot-lab
+
+ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/ --vault-password-file ~/.vault_pass_wind.txt
+
+```
 
 
 
