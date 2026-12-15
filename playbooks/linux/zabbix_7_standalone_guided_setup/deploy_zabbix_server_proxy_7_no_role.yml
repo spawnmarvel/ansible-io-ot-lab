@@ -33,7 +33,7 @@
     zabbix_proxy_mode: "0"
     zabbix_proxy_config_file: "/etc/zabbix/zabbix_proxy.conf"
     zabbix_agent_config_file: "/etc/zabbix/zabbix_agent2.conf"
-    zabbix_agent_log_file_size: "300"
+    zabbix_agent_log_file_size: "500"
 
   # This means we can do in place conig changes at playbook level and force to zabbix
   # When a task uses notify: Restart zabbix-proxy, Ansible looks for a handler named Restart zabbix-proxy under a handlers:
