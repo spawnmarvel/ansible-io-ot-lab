@@ -83,6 +83,13 @@ ansible-core:
 
 Installing Ansible on Ubuntu
 
+Ubuntu provides Ansible packages through a Personal Package Archive (PPA) that contains more recent versions than the standard repositories.
+
+Ubuntu builds are available in a PPA here.
+
+https://launchpad.net/~ansible/+archive/ubuntu/ansible
+
+
 * https://docs.ansible.com/projects/ansible/latest/installation_guide/installation_distros.html
 
 
@@ -115,8 +122,7 @@ sudo apt install ansible
 
 ```
 
-ansible-core (installed automatically as a dependency): The base execution engine, CLI tools (ansible, ansible-playbook, ansible-vault, ansible-galaxy, ansible-config), and core built-in modules/plugins (ansible.builtin).
-
+Here you must allow outbound TCP 443 (HTTPS) and TCP 80 (HTTP) to ppa.launchpadcontent.net to get the latest or more recent version.
 
 
 ## 2. Create folder structure example
