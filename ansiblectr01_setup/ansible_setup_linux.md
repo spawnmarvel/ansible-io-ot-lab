@@ -5,8 +5,8 @@
 - [Ansible setup Linux](#ansible-setup-linux)
   - [Table of content](#table-of-content)
   - [Whitelisted repo for ansiblectr01](#whitelisted-repo-for-ansiblectr01)
-  - [1. Install ansible on ubuntu 26.04](#1-install-ansible-on-ubuntu-2604)
-  - [1.1 Alternative, but check candidate (it could be EOL)](#11-alternative-but-check-candidate-it-could-be-eol)
+  - [1. Install ansible on ubuntu 26.04 via ppa](#1-install-ansible-on-ubuntu-2604-via-ppa)
+  - [1.1 Alternative Ansible via Ubuntu archive](#11-alternative-ansible-via-ubuntu-archive)
   - [2. Create folder structure example](#2-create-folder-structure-example)
   - [3. Setup ssh](#3-setup-ssh)
   - [4. Populate folder structure](#4-populate-folder-structure)
@@ -23,7 +23,7 @@
 | Rule ID    | Source Host    | Source Zone     | Destination FQDN / Host                          | Destination Zone    | Protocol / Port | Purpose                                                            |
 | :--------- | :------------- | :-------------- | :----------------------------------------------- | :------------------ | :-------------- | :----------------------------------------------------------------- |
 | **FW-01a** | `ansiblectr01` | Zone 2.5 (iDMZ) | `archive.ubuntu.com`, `security.ubuntu.com`      | External / Internet | TCP 80, 443     | Ubuntu base OS packages, security patches, and system dependencies |
-| **FW-01b** | `ansiblectr01` | Zone 2.5 (iDMZ) | `ppa.launchpadcontent.net`, `galaxy.ansible.com` | External / Internet | TCP 80, 443     | Ansible PPA repository and Ansible Galaxy collection access        |
+| **FW-01b. NOTE** | `ansiblectr01` | Zone 2.5 (iDMZ) | `ppa.launchpadcontent.net`, `galaxy.ansible.com` | External / Internet | TCP 80, 443     | Ansible PPA repository and Ansible Galaxy collection access        |
 | **FW-01c** | `ansiblectr01` | Zone 2.5 (iDMZ) | `repo.zabbix.com`                                | External / Internet | TCP 80, 443     | Zabbix official repository and package updates                     |
 
 
@@ -32,13 +32,19 @@ FW-01b:
 * The https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/,  ppa.launchpadcontent.net should be enough.
 * [https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/](https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/) provides the community ansible package, which bundles ansible-core (including ansible.builtin) together with a large curated set of community collections (such as community.general, ansible.posix, community.docker, community.mysql, ansible.netcommon, etc.).
 
+NOTE:
+
+If you do not need the latest Ansible version.
+
+Removed ppa.launchpadcontent.net: FW-01b is gone, and ansible / ansible-core installation uses the Ubuntu archive (FW-01a) instead.
+
 
 FW-01a:
 
 * May differ depending on what is used: Azure, Google, AWS, proxmox, vmvare etc.
 
 
-## 1. Install ansible on ubuntu 26.04
+## 1. Install ansible on ubuntu 26.04 via ppa
 
 ```bash
 
@@ -103,7 +109,7 @@ https://launchpad.net/~ansible/+archive/ubuntu/ansible
 * https://docs.ansible.com/projects/ansible/latest/installation_guide/installation_distros.html
 
 
-## 1.1 Alternative, but check candidate (it could be EOL)
+## 1.1 Alternative Ansible via Ubuntu archive
 
 
 ```bash
