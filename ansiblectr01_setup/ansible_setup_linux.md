@@ -41,6 +41,11 @@ FW-01a:
 ## 1. Install ansible on ubuntu 26.04
 
 ```bash
+
+# Check with curl
+curl -IL https://ppa.launchpadcontent.net
+# HTTP/1.1 200 
+
 sudo apt update
 sudo apt install software-properties-common
 sudo add-apt-repository --yes --update ppa:ansible/ansible
