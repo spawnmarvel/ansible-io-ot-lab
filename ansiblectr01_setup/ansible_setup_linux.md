@@ -42,6 +42,10 @@ FW-01a:
 
 ```bash
 
+cat /etc/os-release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+
+
 # Check with curl
 curl -IL https://ppa.launchpadcontent.net
 # HTTP/1.1 200 
@@ -51,7 +55,8 @@ sudo apt install software-properties-common
 sudo add-apt-repository --yes --update ppa:ansible/ansible
 sudo apt install ansible
 
-install
+# install
+# Full collection bundle: Unlike ansible-core alone, the ansible meta-package pulls in ansible-core plus a large set of community and vendor collections and Python dependencies.
 sudo apt install ansible
 
 # Check core version and paths:
@@ -102,6 +107,10 @@ https://launchpad.net/~ansible/+archive/ubuntu/ansible
 
 
 ```bash
+
+cat /etc/os-release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+
 sudo apt update
 
 # Run apt-cache policy after updating your package index to inspect the exact version and repository source (Candidate) before installing anything
@@ -109,18 +118,21 @@ apt-cache policy ansible ansible-core
 
 ansible:
   Installed: (none)
-  Candidate: 9.2.0+dfsg-0ubuntu5
+  Candidate: 13.1.0+dfsg-1ubuntu1
   Version table:
-     9.2.0+dfsg-0ubuntu5 500
-        500 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+     13.1.0+dfsg-1ubuntu1 500
+        500 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 Packages
 ansible-core:
   Installed: (none)
-  Candidate: 2.16.3-0ubuntu2
+  Candidate: 2.20.1-1ubuntu0.1
   Version table:
-     2.16.3-0ubuntu2 500
-        500 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+     2.20.1-1ubuntu0.1 500
+        500 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages
+     2.20.1-1 500
+        500 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 Packages
 
 
+# Full collection bundle: Unlike ansible-core alone, the ansible meta-package pulls in ansible-core plus a large set of community and vendor collections and Python dependencies.
 sudo apt install ansible
 
 
