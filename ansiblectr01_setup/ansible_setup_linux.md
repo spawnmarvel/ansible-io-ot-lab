@@ -32,11 +32,10 @@ FW-01b:
 * The https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/,  ppa.launchpadcontent.net should be enough.
 * [https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/](https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/) provides the community ansible package, which bundles ansible-core (including ansible.builtin) together with a large curated set of community collections (such as community.general, ansible.posix, community.docker, community.mysql, ansible.netcommon, etc.).
 
-NOTE:
-
-If you do not need the latest Ansible version.
-
-Removed ppa.launchpadcontent.net: FW-01b is gone, and ansible / ansible-core installation uses the Ubuntu archive (FW-01a) instead.
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+> If you do not need the latest Ansible version.
+> Removed ppa.launchpadcontent.net: FW-01b is gone, and ansible / ansible-core installation uses the Ubuntu archive (FW-01a) instead.
 
 
 FW-01a:
