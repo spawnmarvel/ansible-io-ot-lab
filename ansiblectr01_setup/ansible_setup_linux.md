@@ -341,6 +341,12 @@ zabbix01 | SUCCESS => {
 
 ## 6. Set up apt-cacher-ng (allow-list must be implemented by firewall team)
 
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+> You do not need this for Ansible, this is for proxy in order to give air gapped limnux vms the possibilities to be updated offline.
+> If you just want to play with Ansible, you can do that now.
+
+
 
 View Firewall and practical information in readme.md
 
