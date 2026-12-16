@@ -109,6 +109,10 @@ https://launchpad.net/~ansible/+archive/ubuntu/ansible
 * https://docs.ansible.com/projects/ansible/latest/installation_guide/installation_distros.html
 
 
+Newer releases: The official Ansible PPA tracks newer upstream ansible and ansible-core versions sooner than a static Ubuntu release snapshot.
+
+Here you must allow outbound TCP 443 (HTTPS) and TCP 80 (HTTP) to ppa.launchpadcontent.net to get the latest or more recent version.
+
 ## 1.1 Alternative Ansible via Ubuntu archive
 
 
@@ -145,7 +149,7 @@ sudo apt install ansible
 
 ```
 
-Here you must allow outbound TCP 443 (HTTPS) and TCP 80 (HTTP) to ppa.launchpadcontent.net to get the latest or more recent version.
+Archive stability & caching: Ubuntu's resolute archive already provides ansible 13.1.0 and ansible-core 2.20.1 (supported until May 31, 2027) and works directly with your existing archive.ubuntu.com / APT Cacher NG setup without extra external repository rules.
 
 
 ## 2. Create folder structure example
