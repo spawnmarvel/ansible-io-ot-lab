@@ -116,6 +116,9 @@ Here you must allow outbound TCP 443 (HTTPS) and TCP 80 (HTTP) to ppa.launchpadc
 ## 1.1 Alternative Ansible via Ubuntu archive
 
 
+> [!NOTE]  
+> This is equally as good as ppa, just a version lower or two.
+
 ```bash
 
 cat /etc/os-release
