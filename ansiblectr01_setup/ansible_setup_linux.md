@@ -6,6 +6,7 @@
   - [Table of content](#table-of-content)
   - [Whitelisted repo for ansiblectr01](#whitelisted-repo-for-ansiblectr01)
   - [1. Install ansible on ubuntu 26.04](#1-install-ansible-on-ubuntu-2604)
+  - [1.1 Alternative, but check candidate (it could be EOL)](#11-alternative-but-check-candidate-it-could-be-eol)
   - [2. Create folder structure example](#2-create-folder-structure-example)
   - [3. Setup ssh](#3-setup-ssh)
   - [4. Populate folder structure](#4-populate-folder-structure)
@@ -48,13 +49,74 @@ sudo apt install ansible
 install
 sudo apt install ansible
 
-check v
+# Check core version and paths:
 ansible --version
 
 # check collections
 ansible-galaxy collection list
 
+# Check community package version
+ansible-community --version
+
+apt-cache policy ansible ansible-core
+ansible:
+  Installed: 14.5.0-1ppa~resolute
+  Candidate: 14.5.0-1ppa~resolute
+  Version table:
+ *** 14.5.0-1ppa~resolute 500
+        500 https://ppa.launchpadcontent.net/ansible/ansible/ubuntu resolute/main amd64v3 Packages
+        100 /var/lib/dpkg/status
+     13.1.0+dfsg-1ubuntu1 500
+        500 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 Packages
+ansible-core:
+  Installed: 2.21.5-1ppa~resolute
+  Candidate: 2.21.5-1ppa~resolute
+  Version table:
+ *** 2.21.5-1ppa~resolute 500
+        500 https://ppa.launchpadcontent.net/ansible/ansible/ubuntu resolute/main amd64v3 Packages
+        100 /var/lib/dpkg/status
+     2.20.1-1ubuntu0.1 500
+        500 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages
+     2.20.1-1 500
+        500 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 Package
 ```
+
+Installing Ansible on Ubuntu
+
+* https://docs.ansible.com/projects/ansible/latest/installation_guide/installation_distros.html
+
+
+## 1.1 Alternative, but check candidate (it could be EOL)
+
+
+```bash
+sudo apt update
+
+# Run apt-cache policy after updating your package index to inspect the exact version and repository source (Candidate) before installing anything
+apt-cache policy ansible ansible-core
+
+ansible:
+  Installed: (none)
+  Candidate: 9.2.0+dfsg-0ubuntu5
+  Version table:
+     9.2.0+dfsg-0ubuntu5 500
+        500 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+ansible-core:
+  Installed: (none)
+  Candidate: 2.16.3-0ubuntu2
+  Version table:
+     2.16.3-0ubuntu2 500
+        500 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+
+
+sudo apt install ansible
+
+
+
+```
+
+ansible-core (installed automatically as a dependency): The base execution engine, CLI tools (ansible, ansible-playbook, ansible-vault, ansible-galaxy, ansible-config), and core built-in modules/plugins (ansible.builtin).
+
 
 
 ## 2. Create folder structure example
