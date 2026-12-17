@@ -1321,6 +1321,8 @@ cd ansible-io-ot-lab
 
 --limit
 
+--check --diff
+
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_7_no_role.yml
 
 
@@ -1375,6 +1377,8 @@ cd ansible-io-ot-lab
 
 --limit
 
+--check --diff
+
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_server_proxy_7_no_role.yml
 
 
@@ -1407,6 +1411,8 @@ cd ansible-io-ot-lab
 --diff
 
 --limit
+
+--check --diff
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalone_guided_setup/deploy_zabbix_agent2_to_mysql_8_4.yml
 
@@ -1770,6 +1776,7 @@ cd ~/ansible-io-ot-lab
 
 --limit
 
+--check --diff
 
 # Now you must use vault file created earlier or ask for pass
 
@@ -1822,6 +1829,8 @@ Either you ran the zabbix_7_standalone_guided_setup or you can run this.
 
 --vault-password-file ~/.vault_pass.txt
 
+--check --diff
+
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt --syntax-check
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --check --diff --vault-password-file ~/.vault_pass.txt
@@ -1851,6 +1860,8 @@ cd ansible-io-ot-lab
 
 --vault-password-file ~/.vault_pass.txt
 
+--check --diff
+
 ansible-playbook -i inventory/hosts_azure.ini 
 
 
@@ -1876,6 +1887,8 @@ cd ansible-io-ot-lab
 --limit
 
 --vault-password-file ~/.vault_pass.txt
+
+--check --diff
 
 ansible-playbook -i inventory/hosts_azure.ini 
 
