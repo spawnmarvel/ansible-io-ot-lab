@@ -444,7 +444,7 @@ We add a controlnode vm (2 Cpu's, 6~8 GB Ram and 50GB OS disk) and that is where
 
 The rest stays the same.
 
-![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology2.png)
+![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology3.png)
 
 ---
 
@@ -998,7 +998,7 @@ https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outb
 
 This is what we are building.
 
-![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology2.png)
+![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology3.png)
 
 ## Create ansiblectr01 Subnet 1 (iDMZ / Management)
 
