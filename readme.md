@@ -1824,6 +1824,8 @@ Either you ran the zabbix_7_standalone_guided_setup or you can run this.
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt --syntax-check
 
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --check --diff --vault-password-file ~/.vault_pass.txt
+
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt
 
 ```

@@ -115,8 +115,6 @@
         - { key: "Server", value: "{{ zabbix_server_name }}" }
         - { key: "Hostname", value: "{{ zabbix_agent_host_name }}" }
         - { key: "LogFileSize", value: "{{ zabbix_agent_log_file_size }}" }
-      # Using the when condition to ensure that the task is executed only when Ansible is not running in check mode. This allows for a dry run of the playbook without making any changes to the target hosts.
-      when: not ansible_check_mode
       # Add notify: Restart zabbix-proxy to your lineinfile task that updates /etc/zabbix/zabbix_server.conf so it only restarts when the file changes.
       notify: Restart zabbix-agent2
 
