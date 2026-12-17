@@ -1,5 +1,5 @@
 // Version: 1.0.2
-// Description: Bicep parameters for zabbix02 with static IP 10.68.20.4 on OT.
+// Description: Bicep parameters for zabbix02 with static IP 10.68.20.4 on OT...
 
 using '../bicep/vm.bicep'
 
