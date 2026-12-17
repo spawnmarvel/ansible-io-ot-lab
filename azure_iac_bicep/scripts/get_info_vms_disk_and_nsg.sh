@@ -9,13 +9,13 @@ SUB_ID=$(az account show --query "id" --output tsv)
 echo "=== MYSQL01 DATA DISK SIZE (GiB) ==="
 az disk show \
   --subscription "$SUB_ID" \
-  --resource-group "Rg-swc-dbs-02" \
+  --resource-group "Rg-swc-mysql-01" \
   --name "mysql01_DataDisk_0" \
   --query "{Name:name, DiskSizeGB:diskSizeGb, Sku:sku.name}" \
   --output json
 
 echo "=== CUSTOM NSG RULES ==="
-for ENTRY in "Rg-swc-dbs-02:mysql01-nsg" "Rg-swc-vms-01:zabbix01-nsg" "Rg-swc-vms-01:zabbix02-nsg"; do
+for ENTRY in "Rg-swc-mysql-01:mysql01-nsg" "Rg-swc-zabbix-01:zabbix01-nsg" "Rg-swc-zabbix-02:zabbix02-nsg"; do
   RG="${ENTRY%%:*}"
   NSG="${ENTRY##*:}"
   echo "--- $NSG ($RG) ---"
