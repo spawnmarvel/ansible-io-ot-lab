@@ -898,12 +898,23 @@ Docs Getting started with Ansible
 | Rule ID    | Source Host    | Source Zone     | Destination FQDN / Host                          | Destination Zone    | Protocol / Port | Purpose                                                            |
 | :--------- | :------------- | :-------------- | :----------------------------------------------- | :------------------ | :-------------- | :----------------------------------------------------------------- |
 | **FW-01a** | `ansiblectr01` | Zone 2.5 (iDMZ) | `archive.ubuntu.com`, `security.ubuntu.com`      | External / Internet | TCP 80, 443     | Ubuntu base OS packages, security patches, and system dependencies |
-| **FW-01b** | `ansiblectr01` | Zone 2.5 (iDMZ) | `ppa.launchpadcontent.net`, `galaxy.ansible.com` | External / Internet | TCP 80, 443     | Ansible PPA repository and Ansible Galaxy collection access        |
+| **FW-01bn NOTE** | `ansiblectr01` | Zone 2.5 (iDMZ) | `ppa.launchpadcontent.net`, `galaxy.ansible.com` | External / Internet | TCP 80, 443     | Ansible PPA repository and Ansible Galaxy collection access        |
 | **FW-01c** | `ansiblectr01` | Zone 2.5 (iDMZ) | `repo.zabbix.com`                                | External / Internet | TCP 80, 443     | Zabbix official repository and package updates                     |
 
 The https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/,  ppa.launchpadcontent.net should be enough.
 
 [https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/](https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/) provides the community ansible package, which bundles ansible-core (including ansible.builtin) together with a large curated set of community collections (such as community.general, ansible.posix, community.docker, community.mysql, ansible.netcommon, etc.).
+
+FW-01b:
+
+* The https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/,  ppa.launchpadcontent.net should be enough.
+* [https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/](https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/) provides the community ansible package, which bundles ansible-core (including ansible.builtin) together with a large curated set of community collections (such as community.general, ansible.posix, community.docker, community.mysql, ansible.netcommon, etc.).
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+> If you do not need the latest Ansible version.
+> Removed ppa.launchpadcontent.net: FW-01b is gone, and ansible / ansible-core installation uses the Ubuntu archive (FW-01a) instead.
+
 
 ## Firewall Rule Matrix (Purdue / ISA-95 Architecture)
 
