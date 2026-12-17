@@ -7,7 +7,7 @@ var subId = readEnvironmentVariable('SUB_ID', '00000000-0000-0000-0000-000000000
 
 param vmName = 'zabbix02'
 param location = 'swedencentral'
-param vmSize = 'Standard_B2s'
+param vmSize = 'Standard_D2als_v6'
 param adminUsername = 'azureuser'
 param adminPassword = readEnvironmentVariable('VM_ADMIN_PASSWORD', '')
 param subnetId = '/subscriptions/${subId}/resourceGroups/NetworkWatcherRG/providers/Microsoft.Network/virtualNetworks/vnet_swc_01/subnets/OT'

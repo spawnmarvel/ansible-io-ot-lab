@@ -1,5 +1,5 @@
-// Version: 1.0.0
-// Description: Deploys an Ubuntu 26.04 VM, NIC with static private IP, NSG, and optional data disk into a dedicated Resource Group.
+// Version: 1.0.1
+// Description: Deploys an Ubuntu 26.04 VM with configurable disk controller (default NVMe for v6 SKUs), NIC with static private IP, NSG, and optional data disk into a dedicated Resource Group.
 
 @description('Name of the virtual machine.')
 param vmName string
@@ -8,7 +8,14 @@ param vmName string
 param location string = 'swedencentral'
 
 @description('Azure VM SKU size.')
-param vmSize string = 'Standard_B2s'
+param vmSize string = 'Standard_D2als_v6'
+
+@allowed([
+  'NVMe'
+  'SCSI'
+])
+@description('Disk controller type for the VM. v6 SKUs require NVMe.')
+param diskControllerType string = 'NVMe'
 
 @description('Local administrator username.')
 param adminUsername string = 'azureuser'
@@ -109,6 +116,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-07-01' = {
       }
     }
     storageProfile: {
+      diskControllerType: diskControllerType
       imageReference: {
         publisher: 'canonical'
         offer: 'ubuntu-26_04-lts'
