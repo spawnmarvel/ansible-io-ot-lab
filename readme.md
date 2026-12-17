@@ -907,7 +907,7 @@ The https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/,  ppa.launchpadcont
 
 FW-01b Optional:
 
-* The https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/,  ppa.launchpadcontent.net should be enough.
+* The https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/,  ppa.launchpadcontent.net should be enough.!
 * [https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/](https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/) provides the community ansible package, which bundles ansible-core (including ansible.builtin) together with a large curated set of community collections (such as community.general, ansible.posix, community.docker, community.mysql, ansible.netcommon, etc.).
 
 > [!NOTE]  
