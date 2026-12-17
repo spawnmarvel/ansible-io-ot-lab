@@ -1579,7 +1579,7 @@ cat .vault_pass.txt
 # you see the password
 ```
 
-If you did not do that go to ansible_vault, before you continue.
+If you did not do that go to ansible_vault and have not set up vault, do that before you continue.
 
 ```bash
 azureuser@ansiblectr01
@@ -1620,6 +1620,15 @@ zabbix_db_password: "change-me-example-value!"
 Check it
 
 ```bash
+
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --syntax-check
 
@@ -1687,6 +1696,15 @@ cd ~/ansible-io-ot-lab
 
 # Now you muust use vault file created earlier
 
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
+
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt --syntax-check
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt
@@ -1744,6 +1762,15 @@ Run it again
 
 cd ~/ansible-io-ot-lab
 
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
+
 # Now you must use vault file created earlier or ask for pass
 
 # 1. Non-interactive run using your password file (standard automated/CLI run)
@@ -1784,6 +1811,17 @@ Here is the finishied playbook for deploying zabbix server 7, zabbix agent2 usin
 Either you ran the zabbix_7_standalone_guided_setup or you can run this.
 
 ```bash
+
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
+--vault-password-file ~/.vault_pass.txt
+
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt --syntax-check
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt
@@ -1809,6 +1847,8 @@ cd ansible-io-ot-lab
 
 --limit
 
+--vault-password-file ~/.vault_pass.txt
+
 ansible-playbook -i inventory/hosts_azure.ini 
 
 
@@ -1832,6 +1872,8 @@ cd ansible-io-ot-lab
 --diff
 
 --limit
+
+--vault-password-file ~/.vault_pass.txt
 
 ansible-playbook -i inventory/hosts_azure.ini 
 
