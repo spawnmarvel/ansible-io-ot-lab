@@ -1,5 +1,6 @@
 // Version: 1.0.1
-// Description: Deploys an Ubuntu 26.04 VM with configurable disk controller (default NVMe for v6 SKUs), NIC with static private IP, NSG, and optional data disk into a dedicated Resource Group.
+// Description: Deploys an Ubuntu 26.04 VM with configurable disk controller (default NVMe for v6 SKUs), 
+// NIC with static private IP, NSG, and optional data disk into a dedicated Resource Group.
 
 @description('Name of the virtual machine.')
 param vmName string
