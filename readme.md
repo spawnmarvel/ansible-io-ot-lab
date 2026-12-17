@@ -444,7 +444,7 @@ We add a controlnode vm (2 Cpu's, 6~8 GB Ram and 50GB OS disk) and that is where
 
 The rest stays the same.
 
-![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology3.png)
+![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology4.png)
 
 ---
 
@@ -898,7 +898,7 @@ Docs Getting started with Ansible
 | Rule ID    | Source Host    | Source Zone     | Destination FQDN / Host                          | Destination Zone    | Protocol / Port | Purpose                                                            |
 | :--------- | :------------- | :-------------- | :----------------------------------------------- | :------------------ | :-------------- | :----------------------------------------------------------------- |
 | **FW-01a** | `ansiblectr01` | Zone 2.5 (iDMZ) | `archive.ubuntu.com`, `security.ubuntu.com`      | External / Internet | TCP 80, 443     | Ubuntu base OS packages, security patches, and system dependencies |
-| **FW-01b Optional** | `ansiblectr01` | Zone 2.5 (iDMZ) | `ppa.launchpadcontent.net`, `galaxy.ansible.com` | External / Internet | TCP 80, 443     | Ansible PPA repository and Ansible Galaxy collection access        |
+| **FW-01b Optional** | `ansiblectr01` | Zone 2.5 (iDMZ) | `ppa.launchpadcontent.net` | External / Internet | TCP 80, 443     | Ansible PPA repository and Ansible Galaxy collection access        |
 | **FW-01c** | `ansiblectr01` | Zone 2.5 (iDMZ) | `repo.zabbix.com`                                | External / Internet | TCP 80, 443     | Zabbix official repository and package updates                     |
 
 The https://ppa.launchpadcontent.net/ansible/ansible/ubuntu/,  ppa.launchpadcontent.net should be enough.
@@ -921,14 +921,14 @@ FW-01b Optional:
 | Rule ID    | Source Host           | Source Zone         | Destination FQDN / Host                          | Destination Zone    | Protocol / Port      | Purpose                                             |
 | :--------- | :-------------------- | :------------------ | :----------------------------------------------- | :------------------ | :------------------- | :-------------------------------------------------- |
 | **FW-01a** | `ansiblectr01`        | Zone 2.5 (iDMZ)     | `archive.ubuntu.com`, `security.ubuntu.com`      | External / Internet | TCP 80, 443          | Ubuntu OS repository update traffic                 |
-| **FW-01b** | `ansiblectr01`        | Zone 2.5 (iDMZ)     | `repo.zabbix.com`, `cdn.zabbix.com`              | External / Internet | TCP 80, 443          | Zabbix APT repository & Agent2 `.msi` downloads     |
-| (**FW-01c Optional**) | `ansiblectr01`        | Zone 2.5 (iDMZ)     | `ppa.launchpadcontent.net`, `galaxy.ansible.com` | External / Internet | TCP 80, 443          | Ansible PPA repository & Ansible Galaxy collections. Optional can use FW-01a  |
+| **FW-01b** | `ansiblectr01`        | Zone 2.5 (iDMZ)     | `repo.zabbix.com`                                | External / Internet | TCP 80, 443          | Zabbix APT repository & Agent2 `.msi` downloads     |
+| (**FW-01c Optional**) | `ansiblectr01`        | Zone 2.5 (iDMZ)     | `ppa.launchpadcontent.net`            | External / Internet | TCP 80, 443          | Ansible PPA repository & Ansible Galaxy collections. Optional can use FW-01a  |
 | **FW-02**  | `ansiblectr01`        | Zone 2.5 (iDMZ)     | `zabbix01`, `mysql01`                            | Zone 2.5 (iDMZ)     | TCP 22               | Ansible SSH configuration & management              |
 | **FW-03**  | `ansiblectr01`        | Zone 2.5 (iDMZ)     | `zabbix02`                                       | Zone 2 (Control/OT) | TCP 22               | Ansible SSH configuration & management              |
 | **FW-04**  | `ansiblectr01`        | Zone 2.5 (iDMZ)     | Windows VMs                                      | Zone 2 (Control/OT) | TCP 5985, 5986 or 22 | Ansible WinRM / SSH management                      |
 | **FW-05**  | `zabbix01`, `mysql01` | Zone 2.5 (iDMZ)     | `ansiblectr01`                                   | Zone 2.5 (iDMZ)     | TCP 3142             | Internal APT package updates (`apt-cacher-ng`)      |
 | **FW-06**  | `zabbix02`            | Zone 2 (Control/OT) | `ansiblectr01`                                   | Zone 2.5 (iDMZ)     | TCP 3142             | Internal APT package updates (`apt-cacher-ng`)      |
-| **FW-07**  | Windows VMs           | Zone 2 (Control/OT) | `ansiblectr01`                                   | Zone 2.5 (iDMZ)     | TCP 80               | Apache HTTP download of `zabbix_agent2.msi`         |
+| **FW-07 Optional**  | Windows VMs           | Zone 2 (Control/OT) | `ansiblectr01`                                   | Zone 2.5 (iDMZ)     | TCP 80               | Apache HTTP download of `zabbix_agent2.msi`         |
 | **FW-08**  | `zabbix01`            | Zone 2.5 (iDMZ)     | `mysql01`                                        | Zone 2.5 (iDMZ)     | TCP 3306             | MySQL database query traffic                        |
 | **FW-09**  | `zabbix02`            | Zone 2 (Control/OT) | `zabbix01`                                       | Zone 2.5 (iDMZ)     | TCP 10051            | Active Proxy metric data push                       |
 | **FW-10**  | Windows VMs           | Zone 2 (Control/OT) | `zabbix02`                                       | Zone 2 (Control/OT) | TCP 10051            | Zabbix Agent2 active metric submission              |
@@ -998,7 +998,7 @@ https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outb
 
 This is what we are building.
 
-![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology3.png)
+![topology](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology4.png)
 
 ## Create ansiblectr01 Subnet 1 (iDMZ / Management)
 
