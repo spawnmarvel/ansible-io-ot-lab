@@ -1755,6 +1755,9 @@ cd ~/ansible-io-ot-lab
 
 --limit
 
+EDITOR=nano ansible-vault encrypt --vault-password-file ~/.vault_pass.txt playbooks/linux/roles/zabbix_server_7/vars/vault.yml
+
+EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt playbooks/linux/roles/zabbix_server_7/vars/vault.yml
 
 ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt --syntax-check
 

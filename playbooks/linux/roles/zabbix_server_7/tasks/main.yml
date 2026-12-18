@@ -17,6 +17,16 @@
 # Load encrypted vault variables and verify secret override before Zabbix deployment.
 # ==============================================================================
 
+
+- name: When making roles start with this
+  ansible.builtin.debug:
+   # encrypt with vault your passwords, ip address etc that is stored in the file vault.yml
+   # You can always unecrypt as you go add add more vars
+   # For this play it is
+   # ansible-io-ot-lab/playbooks/linux/roles/zabbix_server_7/vars$ cat vault.yml
+   
+   msg: "Start with encrypting sensitive information and make you play work"
+
 - name: Load encrypted vault variables
   ansible.builtin.include_vars:
     # Created and encrypted on the controller node ansiblectr01 with ansible-vault
