@@ -1,15 +1,17 @@
 ---
-# Version: 1.0.1
-# Description: Deploy and configure Zabbix Agent 2 MSI on Windows hosts.
+# Version: 1.0.2
+# Description: Download Zabbix Agent 2 7.0.32 MSI on localhost, copy to Windows hosts, install, and configure.
 
 - name: Deploy Zabbix Agent 2 MSI on Windows servers
   hosts: windows
   gather_facts: true
 
   vars:
-    zabbix_version: "7.0"
-    zabbix_msi_filename: "zabbix_agent2-{{ zabbix_version }}.latest-windows-amd64-openssl.msi"
-    zabbix_msi_url: "https://cdn.zabbix.com/zabbix/binaries/stable/{{ zabbix_version }}/latest/amd64/{{ zabbix_msi_filename }}"
+    zabbix_branch: "7.0"
+    zabbix_version: "7.0.32"
+    zabbix_msi_filename: "zabbix_agent2-{{ zabbix_version }}-windows-amd64-openssl.msi"
+    zabbix_msi_url: "https://cdn.zabbix.com/zabbix/binaries/stable/{{ zabbix_branch }}/{{ zabbix_version }}/{{ zabbix_msi_filename }}"
+    zabbix_msi_local_cache: "/tmp/{{ zabbix_msi_filename }}"
     zabbix_msi_staging_path: 'C:\Windows\Temp\zabbix_agent2.msi'
     zabbix_install_dir: 'C:\Program Files\Zabbix Agent 2'
     zabbix_config_file: 'C:\Program Files\Zabbix Agent 2\zabbix_agent2.conf'
@@ -33,9 +35,18 @@
         name: "Zabbix Agent 2"
       register: zabbix_svc_info
 
-    - name: Stage Zabbix Agent 2 MSI on Windows host
-      ansible.windows.win_get_url:
+    - name: Download Zabbix Agent 2 MSI on control node (localhost)
+      ansible.builtin.get_url:
         url: "{{ zabbix_msi_url }}"
+        dest: "{{ zabbix_msi_local_cache }}"
+        mode: "0644"
+      delegate_to: localhost
+      run_once: true
+      when: not (zabbix_svc_info.exists | bool)
+
+    - name: Copy Zabbix Agent 2 MSI from localhost to Windows host
+      ansible.windows.win_copy:
+        src: "{{ zabbix_msi_local_cache }}"
         dest: "{{ zabbix_msi_staging_path }}"
       when: not (zabbix_svc_info.exists | bool)
 
