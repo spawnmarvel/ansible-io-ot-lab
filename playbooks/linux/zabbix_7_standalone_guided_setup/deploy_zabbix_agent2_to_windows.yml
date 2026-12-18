@@ -1,0 +1,72 @@
+---
+# Version: 1.0.0
+# Description: Deploy and configure Zabbix Agent 2 MSI on Windows hosts
+
+- name: Deploy Zabbix Agent 2 MSI on Windows servers
+  hosts: windows
+  gather_facts: true
+
+  vars:
+    zabbix_version: "7.0"
+    zabbix_msi_filename: "zabbix_agent2-{{ zabbix_version }}.latest-windows-amd64-openssl.msi"
+    zabbix_msi_url: "https://cdn.zabbix.com/zabbix/binaries/stable/{{ zabbix_version }}/latest/amd64/{{ zabbix_msi_filename }}"
+    zabbix_msi_staging_path: 'C:\Windows\Temp\zabbix_agent2.msi'
+    zabbix_install_dir: 'C:\Program Files\Zabbix Agent 2'
+    zabbix_config_file: 'C:\Program Files\Zabbix Agent 2\zabbix_agent2.conf'
+
+    # In your Purdue topology, Zone 2 Windows VMs typically report to zabbix02 (active proxy)
+    # or directly to zabbix01 depending on your segmentation.
+    zabbix_server_passive: "10.68.20.15"
+    zabbix_server_active: "10.68.20.15"
+    zabbix_agent_hostname: "{{ inventory_hostname }}"
+    zabbix_log_file_size: "200"
+
+  handlers:
+    - name: Restart Zabbix Agent 2
+      ansible.windows.win_service:
+        name: "Zabbix Agent 2"
+        state: restarted
+
+  tasks:
+    - name: Check if Zabbix Agent 2 service already exists
+      ansible.windows.win_service_info:
+        name: "Zabbix Agent 2"
+      register: zabbix_svc_info
+
+    - name: Stage Zabbix Agent 2 MSI on Windows host
+      ansible.windows.win_get_url:
+        url: "{{ zabbix_msi_url }}"
+        dest: "{{ zabbix_msi_staging_path }}"
+      when: not zabbix_svc_info.exists
+
+    - name: Install Zabbix Agent 2 MSI silently
+      ansible.windows.win_package:
+        path: "{{ zabbix_msi_staging_path }}"
+        state: present
+        arguments: >-
+          /qn
+          SERVER={{ zabbix_server_passive }}
+          SERVERACTIVE={{ zabbix_server_active }}
+          HOSTNAME={{ zabbix_agent_hostname }}
+          INSTALLFOLDER="{{ zabbix_install_dir }}"
+          ENABLEPATH=1
+      when: not zabbix_svc_info.exists
+      notify: Restart Zabbix Agent 2
+
+    - name: Ensure Zabbix Agent 2 configuration values are set
+      ansible.windows.win_lineinfile:
+        path: "{{ zabbix_config_file }}"
+        regexp: '^#?\s*{{ item.key }}\s*='
+        line: "{{ item.key }}={{ item.value }}"
+      loop:
+        - { key: "Server", value: "{{ zabbix_server_passive }}" }
+        - { key: "ServerActive", value: "{{ zabbix_server_active }}" }
+        - { key: "Hostname", value: "{{ zabbix_agent_hostname }}" }
+        - { key: "LogFileSize", value: "{{ zabbix_log_file_size }}" }
+      notify: Restart Zabbix Agent 2
+
+    - name: Ensure Zabbix Agent 2 service is started and automatic
+      ansible.windows.win_service:
+        name: "Zabbix Agent 2"
+        start_mode: auto
+        state: started
