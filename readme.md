@@ -345,7 +345,7 @@ Clear Signals It’s Time to Adopt Ansible:
 
 
 > [!TIP]
-> Scripts are getting brittle:
+> Scripts are getting brittle/increasingly fragile and difficult to maintain:
 
 If your shell scripts are full of if/else checks to see whether a package is already installed or a line already exists in a config file, you are manually reinventing Ansible’s idempotency
 
