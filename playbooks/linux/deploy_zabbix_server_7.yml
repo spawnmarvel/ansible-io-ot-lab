@@ -11,6 +11,8 @@
 # - Ensure that the Zabbix database is created and mysql and the zabbix user, admin user has the necessary privileges to manage the database.
 # - Ensure that MySQL has a dedicated data disk or partition for the Zabbix database to optimize performance and prevent data loss.
 # All prerequisites are done with other playbooks.
+# This playbook uses a vault
+# ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_server_7.yml --vault-password-file ~/.vault_pass.txt
 
 # ==============================================================================
 # Main section
