@@ -343,20 +343,27 @@ Start using Ansible as soon as you find yourself repeating the same server setup
 
 Clear Signals It’s Time to Adopt Ansible
 
-* Scripts are getting brittle:
+
+> [!TIP]
+> Scripts are getting brittle:
 
 If your shell scripts are full of if/else checks to see whether a package is already installed or a line already exists in a config file, you are manually reinventing Ansible’s idempotency
 
-* Onboarding or disaster recovery takes too long:
+
+> [!TIP]
+> Onboarding or disaster recovery takes too long:
 
 If rebuilding a crashed server or setting up a new developer's environment requires following a 20-step checklist in a wiki, turning that checklist into a playbook immediately pays for itself.
 
 
-* You need an audit trail
+> [!TIP]
+> You need an audit trail
 
 When multiple people touch infrastructure, storing playbooks in Git tells you who changed a firewall rule or config file, when they did it, and why.
 
-* Zero-footprint constraints
+
+> [!TIP]
+> Zero-footprint constraints
 
 Ansible runs over standard SSH (or WinRM for Windows) using Python, it is ideal when you don't want the overhead or security surface of running a persistent background daemon on every target machine.
 
