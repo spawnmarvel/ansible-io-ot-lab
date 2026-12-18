@@ -1,6 +1,6 @@
 ---
-# Version: 1.0.0
-# Description: Deploy and configure Zabbix Agent 2 MSI on Windows hosts
+# Version: 1.0.1
+# Description: Deploy and configure Zabbix Agent 2 MSI on Windows hosts.
 
 - name: Deploy Zabbix Agent 2 MSI on Windows servers
   hosts: windows
@@ -37,7 +37,7 @@
       ansible.windows.win_get_url:
         url: "{{ zabbix_msi_url }}"
         dest: "{{ zabbix_msi_staging_path }}"
-      when: not zabbix_svc_info.exists
+      when: not (zabbix_svc_info.exists | bool)
 
     - name: Install Zabbix Agent 2 MSI silently
       ansible.windows.win_package:
@@ -49,11 +49,11 @@
           SERVERACTIVE={{ zabbix_server_active }}
           HOSTNAME={{ zabbix_agent_hostname }}
           INSTALLFOLDER="{{ zabbix_install_dir }}"
-      when: not zabbix_svc_info.exists
+      when: not (zabbix_svc_info.exists | bool)
       notify: Restart Zabbix Agent 2
 
     - name: Ensure Zabbix Agent 2 configuration values are set
-      ansible.windows.win_lineinfile:
+      community.windows.win_lineinfile:
         path: "{{ zabbix_config_file }}"
         regexp: '^#?\s*{{ item.key }}\s*='
         line: "{{ item.key }}={{ item.value }}"
