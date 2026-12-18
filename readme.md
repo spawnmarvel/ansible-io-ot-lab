@@ -68,6 +68,7 @@ In Bg we do the following:
   - [Introduction to Ansible IaC](#introduction-to-ansible-iac)
     - [Ansible is owned and sponsored by Red Hat](#ansible-is-owned-and-sponsored-by-red-hat)
   - [Ansible Topology Diagram](#ansible-topology-diagram)
+  - [When to start using Ansible? ?](#when-to-start-using-ansible-)
   - [Why 10–30 VMs Is a Sweet Spot](#why-1030-vms-is-a-sweet-spot)
     - [Day-two support](#day-two-support)
 - [Use case support department](#use-case-support-department)
@@ -335,6 +336,29 @@ https://www.redhat.com/en/technologies/management/ansible
 +---------------+           +---------------+
 ```
 
+
+## When to start using Ansible? ?
+
+Start using Ansible as soon as you find yourself repeating the same server setup steps more than two or three times—or managing roughly 3–5+ machines—and you want reproducible, version-controlled changes without installing agents on target hosts.
+
+Clear Signals It’s Time to Adopt Ansible
+
+* Scripts are getting brittle:
+
+If your shell scripts are full of if/else checks to see whether a package is already installed or a line already exists in a config file, you are manually reinventing Ansible’s idempotency
+
+* Onboarding or disaster recovery takes too long:
+
+If rebuilding a crashed server or setting up a new developer's environment requires following a 20-step checklist in a wiki, turning that checklist into a playbook immediately pays for itself.
+
+
+* You need an audit trail
+
+When multiple people touch infrastructure, storing playbooks in Git tells you who changed a firewall rule or config file, when they did it, and why.
+
+* Zero-footprint constraints
+
+Ansible runs over standard SSH (or WinRM for Windows) using Python, it is ideal when you don't want the overhead or security surface of running a persistent background daemon on every target machine.
 
 ## Why 10–30 VMs Is a Sweet Spot
 
