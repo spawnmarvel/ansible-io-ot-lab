@@ -341,7 +341,7 @@ https://www.redhat.com/en/technologies/management/ansible
 
 Start using Ansible as soon as you find yourself repeating the same server setup steps more than two or three times—or managing roughly 3–5+ machines—and you want reproducible, version-controlled changes without installing agents on target hosts.
 
-Clear Signals It’s Time to Adopt Ansible
+Clear Signals It’s Time to Adopt Ansible:
 
 
 > [!TIP]
