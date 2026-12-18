@@ -24,6 +24,10 @@
    # You can always unecrypt as you go add add more vars
    # For this play it is
    # ansible-io-ot-lab/playbooks/linux/roles/zabbix_server_7/vars$ cat vault.yml
+   # encrypt
+   # EDITOR=nano ansible-vault encrypt --vault-password-file ~/.vault_pass.txt playbooks/linux/roles/zabbix_server_7/vars/vault.yml
+   # descrypt and add more vars
+   # EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt playbooks/linux/roles/zabbix_server_7/vars/vault.yml
    
    msg: "Start with encrypting sensitive information and make you play work"
 
