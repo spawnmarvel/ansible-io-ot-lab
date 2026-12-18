@@ -49,7 +49,6 @@
           SERVERACTIVE={{ zabbix_server_active }}
           HOSTNAME={{ zabbix_agent_hostname }}
           INSTALLFOLDER="{{ zabbix_install_dir }}"
-          ENABLEPATH=1
       when: not zabbix_svc_info.exists
       notify: Restart Zabbix Agent 2
 
