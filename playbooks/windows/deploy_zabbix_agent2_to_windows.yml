@@ -54,12 +54,18 @@
       ansible.windows.win_package:
         path: "{{ zabbix_msi_staging_path }}"
         state: present
+        # arguments for silent msi
         arguments: >-
           /qn
           SERVER={{ zabbix_server_passive }}
           SERVERACTIVE={{ zabbix_server_active }}
           HOSTNAME={{ zabbix_agent_hostname }}
           INSTALLFOLDER="{{ zabbix_install_dir }}"
+      # bool converts zabbix_svc_info.exists into a true Python/Jinja boolean (true or false) before not flips it.
+      # zabbix_svc_info.exists | bool -> ?
+      # True  -> service exists -> skip install (false)
+      # False -> service missing -> run install (true)
+
       when: not (zabbix_svc_info.exists | bool)
       notify: Restart Zabbix Agent 2
 
