@@ -49,8 +49,8 @@
           SERVERACTIVE={{ zabbix_server_active }}
           HOSTNAME={{ zabbix_agent_hostname }}
           INSTALLFOLDER="{{ zabbix_install_dir }}"
-     when: not zabbix_svc_info.exists
-     notify: Restart Zabbix Agent 2
+      when: not zabbix_svc_info.exists
+      notify: Restart Zabbix Agent 2
 
     - name: Ensure Zabbix Agent 2 configuration values are set
       ansible.windows.win_lineinfile:
