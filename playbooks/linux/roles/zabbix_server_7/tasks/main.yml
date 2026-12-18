@@ -40,4 +40,4 @@
 
 - name: Print zabbix-server package installtion status
   ansible.builtin.debug:
-   msg: "Zabbix server mysql package is installed: {{ 'zabbix-server-mysql' in ansible_facts.pacakages }}"
+   msg: "Zabbix server mysql package is installed: {{ 'zabbix-server-mysql' in ansible_facts.packages }}"
