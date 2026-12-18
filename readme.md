@@ -1283,9 +1283,10 @@ This uses a role
 
 Roles let you automatically load related vars, files, tasks, handlers, and other Ansible artifacts based on a known file structure. After you group your content into roles, you can easily reuse them and share them with other users.
 
-
+We will look more at roles later when we do more ansible, if you wan to learn now:
 
 * https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_reuse_roles.html
+
 
 ```bash
 azureuser@ansiblectr01
