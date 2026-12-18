@@ -36,7 +36,7 @@
 - name: Check if zabbix server package is installed?
   # simply pulls the entire list of installed packages into ansible_facts.packages.
   ansible.builtin.package_facts:
-    manager:auto
+    manager: auto
 
 - name: Print zabbix-server package installtion status
   ansible.builtin.debug:
