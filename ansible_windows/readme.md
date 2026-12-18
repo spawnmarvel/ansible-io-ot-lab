@@ -859,7 +859,7 @@ ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/audit_kb_cve_2
 
 cd ~/ansible-io-ot-lab
 
-ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/ --vault-password-file ~/.vault_pass_wind.txt
+ansible-playbook -i inventory/hosts_windows.ini playbooks/windows/deploy_zabbix_agent2_to_windows.yml --vault-password-file ~/.vault_pass_wind.txt
 
 ```
 

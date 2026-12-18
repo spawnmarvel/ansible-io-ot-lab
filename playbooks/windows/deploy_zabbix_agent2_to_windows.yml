@@ -29,7 +29,7 @@
 
   tasks:
     - name: Check if Zabbix Agent 2 service already exists
-      ansible.windows.win_service_info:|
+      ansible.windows.win_service_info:
         name: "Zabbix Agent 2"
       register: zabbix_svc_info
 
