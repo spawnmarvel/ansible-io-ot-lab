@@ -29,7 +29,7 @@
    # descrypt and add more vars
    # EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt playbooks/linux/roles/zabbix_server_7/vars/vault.yml
    
-   msg: "Start with encrypting sensitive information and make you play work"
+   msg: "Start with encrypting sensitive information and make your play work with encryption"
 
 - name: Load encrypted vault variables
   ansible.builtin.include_vars:
