@@ -65,7 +65,6 @@
       # zabbix_svc_info.exists | bool -> ?
       # True  -> service exists -> skip install (false)
       # False -> service missing -> run install (true)
-
       when: not (zabbix_svc_info.exists | bool)
       notify: Restart Zabbix Agent 2
 
