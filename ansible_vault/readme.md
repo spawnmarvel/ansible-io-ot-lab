@@ -37,9 +37,9 @@ Option 2 — Keep Editing Locally on Windows, Encrypt Only `vars/main.yml` on `a
 ## Step-by-Step Option 2 Test
 
 1. Create the test role files in Windows VS Code and push to Git:
-In VS Code on Windows, create `playbooks/test/roles/vault_test/defaults/main.yml` and `playbooks/test/test_vault_option2.yml` (referencing `{{ vault_test_secret_value }}` without putting any real secret in Git).
+In VS Code on Windows, create `playbooks/linux/test/roles/vault_test/defaults/main.yml` and `playbooks/test/test_vault_option2.yml` (referencing `{{ vault_test_secret_value }}` without putting any real secret in Git).
 
-playbooks/test/roles/vault_test/defaults/main.yml:
+playbooks/linux/test/roles/vault_test/defaults/main.yml:
 
 ```yml
 # Version: 1.0.0
@@ -100,10 +100,10 @@ cd ~/ansible-io-ot-lab
 git pull origin main
 
 # we do not have this on github, so we must create it for the test on ansiblectr01
-mkdir -p playbooks/test/roles/vault_test/vars
+mkdir -p playbooks/linux/test/roles/vault_test/vars
 
 # make file
-nano playbooks/test/roles/vault_test/vars/main.yml
+nano playbooks/linux/test/roles/vault_test/vars/main.yml
 ```
 
 Enter this line inside the editor that opens, save, and exit:
@@ -116,7 +116,7 @@ Verify it
 
 ```bash
 
-cat playbooks/test/roles/vault_test/vars/main.yml
+cat playbooks/linux/test/roles/vault_test/vars/main.yml
 
 ```
 
@@ -125,12 +125,12 @@ cat playbooks/test/roles/vault_test/vars/main.yml
 
 ```bash
 cd ~/ansible-io-ot-lab
-ansible-vault encrypt --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/main.yml
+ansible-vault encrypt --vault-password-file ~/.vault_pass.txt playbooks/linux/test/roles/vault_test/vars/main.yml
 
 Encryption successful
 
 # verify
-head -n 1 playbooks/test/roles/vault_test/vars/main.yml
+head -n 1 playbooks/linux/test/roles/vault_test/vars/main.yml
 
 $ANSIBLE_VAULT;1.1;AES256
 ```
@@ -188,11 +188,11 @@ Your branch is up to date with 'origin/main'.
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
-        playbooks/test/roles/vault_test/vars/
+        playbooks/linux/test/roles/vault_test/vars/
 
 nothing added to commit but untracked files present (use "git add" to track)
 
-git ls-files playbooks/test/roles/vault_test/vars/main.yml
+git ls-files playbooks/linux/test/roles/vault_test/vars/main.yml
 ```
 
 
@@ -221,12 +221,12 @@ If you previously had a local-only vars/main.yml on ansiblectr01 before pulling 
 ```bash
 ssh ansiblectr01
 cd ~/ansible-io-ot-lab
-rm playbooks/test/roles/vault_test/vars/main.yml
+rm playbooks/linux/test/roles/vault_test/vars/main.yml
 ```
 
 1. Put non-secret or example variables in vars/main.yml:
 
-In Windows VS Code, create playbooks/test/roles/vault_test/vars/main.yml with non-secret or placeholder values and push to main:
+In Windows VS Code, create playbooks/linux/test/roles/vault_test/vars/main.yml with non-secret or placeholder values and push to main:
 
 ```yml
 # Version: 1.0.0
@@ -238,9 +238,9 @@ vault_test_secret_value: "change-me-example-value"
 
 2. Load vars/vault.yml inside role tasks so it overrides vars/main.yml:
 
-Playbook-level vars_files: loads before role variables, so vars/main.yml would override it. Load vault.yml inside playbooks/test/roles/vault_test/tasks/main.yml using ansible.builtin.include_vars so the encrypted secret overrides change-me-example-value during role execution.
+Playbook-level vars_files: loads before role variables, so vars/main.yml would override it. Load vault.yml inside playbooks/linux/test/roles/vault_test/tasks/main.yml using ansible.builtin.include_vars so the encrypted secret overrides change-me-example-value during role execution.
 
-playbooks/test/roles/vault_test/tasks/main.yml:
+playbooks/linux/test/roles/vault_test/tasks/main.yml:
 
 ```yml
 # Version: 1.0.0
@@ -286,10 +286,10 @@ cd ~/ansible-io-ot-lab
 git pull origin main
 
 # Create encrypted vault.yml directly with ~/.vault_pass.txt
-EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
+EDITOR=nano ansible-vault create --vault-password-file ~/.vault_pass.txt playbooks/linux/test/roles/vault_test/vars/vault.yml
 
 # Or edit an existing encrypted vault.yml
-EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt playbooks/test/roles/vault_test/vars/vault.yml
+EDITOR=nano ansible-vault edit --vault-password-file ~/.vault_pass.txt playbooks/linux/test/roles/vault_test/vars/vault.yml
 ```
 
 Inside nano, enter the secret under the same variable name as vars/main.yml, save (Ctrl+O, Enter), and exit (Ctrl+X)
@@ -302,8 +302,8 @@ vault_test_secret_value: "your-app-password-goes-here-08.12.2026"
 Verify the encrypted file header and ciphertext:
 
 ```bash
-head -n 1 playbooks/test/roles/vault_test/vars/vault.yml
-cat playbooks/test/roles/vault_test/vars/vault.yml
+head -n 1 playbooks/linux/test/roles/vault_test/vars/vault.yml
+cat playbooks/linux/test/roles/vault_test/vars/vault.yml
 ```
 
 
@@ -311,12 +311,12 @@ Run syntax check and execute test_vault_option2.yml:
 
 ```bash
 cd ~/ansible-io-ot-lab
-ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt --syntax-check
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt --syntax-check
 
 
-ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/test/test_vault_option2.yml --vault-password-file ~/.vault_pass.txt
 
-ansible-playbook -i inventory/hosts_azure.ini playbooks/test/test_vault_option2.yml --ask-vault-pass
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/test/test_vault_option2.yml --ask-vault-pass
 
 ```
 
