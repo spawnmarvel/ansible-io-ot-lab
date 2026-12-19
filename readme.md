@@ -124,6 +124,7 @@ In Bg we do the following:
   - [ansiblectr01\_setup linux](#ansiblectr01_setup-linux)
 - [Playbooks linux baseline and setup monitoring stack](#playbooks-linux-baseline-and-setup-monitoring-stack)
   - [Executing playbooks](#executing-playbooks)
+  - [Controlling playbook execution: strategies and more](#controlling-playbook-execution-strategies-and-more)
   - [playbooks/linux/ping\_hosts.yml](#playbookslinuxping_hostsyml)
   - [playbooks/linux/audit\_linux\_version.yml](#playbookslinuxaudit_linux_versionyml)
   - [playbooks/linux/audit\_firewall\_isolation.yml](#playbookslinuxaudit_firewall_isolationyml)
@@ -1072,6 +1073,10 @@ Read more at below link before you start.
 > [!TIP]
 > Optional information to help a user be more successful.
 
+
+## Controlling playbook execution: strategies and more
+
+https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_strategies.html#selecting-a-strategy
 
 ##  playbooks/linux/ping_hosts.yml
 
