@@ -1,30 +1,86 @@
 ---
-# Version: 3.8.1
-# Description: Updated Azure LUN-based storage playbook using valid collection modules and 0755 mount point permissions.
+# Version: 3.8.3
+# Description: Updated Azure LUN-based storage playbook supporting NVMe and SCSI with mount guard and 0755 mount point permissions.
 
 - name: Configure data disk storage at /data
   hosts: mysql01
   become: true
   # Gather facts to ensure accurate device and mount information
   gather_facts: true
+
+  vars:
+    data_mount_path: /data
+    data_disk_fstype: ext4
+    azure_nvme_lun0_link: /dev/disk/azure/data/by-lun/0
+    azure_scsi_lun0_link: /dev/disk/azure/scsi1/lun0
+
   tasks:
     # =========================================================================
-    # Step 1: Deterministic Azure LUN Discovery (LUN 0 Data Disk)
+    # Step 0: Mount Guard (Skip Destructive Disk Steps When Already Mounted)
     # =========================================================================
-    - name: Verify Azure LUN 0 symlink exists
+    - name: Check if /data is already mounted
+      ansible.builtin.set_fact:
+        data_already_mounted: >-
+          {{
+            ansible_facts.mounts
+            | selectattr('mount', 'equalto', data_mount_path)
+            | list
+            | length > 0
+          }}
+
+    # =========================================================================
+    # Step 1: Deterministic Azure LUN Discovery (LUN 0 Data Disk, NVMe/SCSI)
+    # =========================================================================
+    - name: Verify Azure NVMe LUN 0 symlink exists
       ansible.builtin.stat:
-        path: /dev/disk/azure/scsi1/lun0
-      register: azure_lun_check
+        path: "{{ azure_nvme_lun0_link }}"
+      register: nvme_lun_check
+      when: not data_already_mounted | bool
+
+    - name: Verify Azure SCSI LUN 0 symlink exists as fallback
+      ansible.builtin.stat:
+        path: "{{ azure_scsi_lun0_link }}"
+      register: scsi_lun_check
+      when:
+        - not data_already_mounted | bool
+        - not (nvme_lun_check.stat.exists | default(false))
+
+    - name: Resolve NVMe LUN 0 device via azure-nvme-id if symlinks are absent
+      ansible.builtin.shell: |
+        set -o pipefail
+        azure-nvme-id | awk -F'[: ]+' '/lun=0/ {print $1; exit}'
+      args:
+        executable: /bin/bash
+      register: nvme_id_device
+      changed_when: false
+      failed_when: false
+      when:
+        - not data_already_mounted | bool
+        - not (nvme_lun_check.stat.exists | default(false))
+        - not (scsi_lun_check.stat.exists | default(false))
+
+    - name: Set resolved Azure LUN 0 device path
+      ansible.builtin.set_fact:
+        resolved_lun0_dev: >-
+          {{
+            azure_nvme_lun0_link if (nvme_lun_check.stat.exists | default(false))
+            else (azure_scsi_lun0_link if (scsi_lun_check.stat.exists | default(false))
+            else (nvme_id_device.stdout | default('') | trim))
+          }}
+      when: not data_already_mounted | bool
 
     - name: Fail if Azure LUN 0 data disk is missing
       ansible.builtin.fail:
-        msg: "Critical: Azure data disk at LUN 0 (/dev/disk/azure/scsi1/lun0) not found."
-      # This task will only execute if the Azure LUN 0 symlink does not exist, indicating that the data disk is not present.
-      when: not azure_lun_check.stat.exists
+        msg: "Critical: Azure data disk at LUN 0 not found on NVMe or SCSI paths."
+      # Only fails when /data is not yet mounted and no LUN 0 device path resolved.
+      when:
+        - not data_already_mounted | bool
+        - (resolved_lun0_dev | default('') | length == 0)
 
     - name: Display resolved data disk LUN path
       ansible.builtin.debug:
-        msg: "Successfully anchored to persistent Azure LUN 0 path: /dev/disk/azure/scsi1/lun0"
+        msg: "Successfully anchored to persistent Azure LUN 0 path: {{ resolved_lun0_dev }}"
+      when: not data_already_mounted | bool
 
     # =========================================================================
     # Step 2: Partitioning and ext4 Formatting via Persistent LUN Path
@@ -32,36 +88,65 @@
     - name: Ensure partition 1 exists on data disk
       # Use community.general.parted module for partitioning new
       community.general.parted:
-        device: "/dev/disk/azure/scsi1/lun0"
+        device: "{{ resolved_lun0_dev }}"
         number: 1
         # Create a primary partition that spans the entire disk
         state: present
-        fs_type: ext4
+        fs_type: "{{ data_disk_fstype }}"
+      when: not data_already_mounted | bool
+
+    - name: Resolve partition 1 path for NVMe (p1) or symlink (-part1)
+      ansible.builtin.set_fact:
+        resolved_part1_dev: >-
+          {{
+            (resolved_lun0_dev ~ 'p1') if (resolved_lun0_dev is match('^/dev/nvme'))
+            else (resolved_lun0_dev ~ '-part1')
+          }}
+      when: not data_already_mounted | bool
 
     - name: Format data partition to ext4 if not already formatted
       # Use community.general.filesystem module for formatting new
       community.general.filesystem:
-        fstype: ext4
-        dev: "/dev/disk/azure/scsi1/lun0-part1"
+        fstype: "{{ data_disk_fstype }}"
+        dev: "{{ resolved_part1_dev }}"
         force: false
+      when: not data_already_mounted | bool
+
+    # =========================================================================
+    # Interactive Confirmation Prompt before Step 3 (CLI vs Semaphore Survey)
+    # =========================================================================
+    #- name: Confirm before proceeding to Step 3 (UUID extraction and mounting)
+    #  ansible.builtin.pause:
+    #    prompt: "Ready to proceed with Step 3: UUID extraction and mounting at /data. Enter 'yes' to continue or anything else to abort."
+    #  register: confirmation_input
+    #  when: proceed_to_step3 is not defined or proceed_to_step3 | bool
+
+    #- name: Abort playbook if user declined confirmation
+    #  ansible.builtin.fail:
+    #    msg: "Playbook execution aborted by user at Step 3 confirmation."
+    #  when:
+    #    - confirmation_input.user_input is defined
+    #    - confirmation_input.user_input | lower != 'yes'
 
     # =========================================================================
     # Step 3: UUID Extraction & Persistent Mounting at /data
     # =========================================================================
     - name: Get UUID of the data disk partition
-      ansible.builtin.command: "blkid -s UUID -o value /dev/disk/azure/scsi1/lun0-part1"
+      ansible.builtin.command: "blkid -s UUID -o value {{ resolved_part1_dev }}"
       register: disk_uuid_output
       # Indicate that this task does not change the system state
       changed_when: false
+      when: not data_already_mounted | bool
 
     - name: Set fact for disk UUID
       ansible.builtin.set_fact:
         data_disk_uuid: "{{ disk_uuid_output.stdout | trim }}"
+      when: not data_already_mounted | bool
 
     - name: Ensure /data mount point directory exists
       # Use ansible.builtin.file module to create the mount point with 0755 permissions
       ansible.builtin.file:
-        path: /data
+        path: "{{ data_mount_path }}"
         state: directory
         owner: root
         group: root
@@ -70,13 +155,14 @@
     - name: Ensure persistent mount using UUID in fstab for /data
       # Use ansible.posix.mount module to manage fstab entry and mount the data disk
       ansible.posix.mount:
-        path: /data
+        path: "{{ data_mount_path }}"
         src: "UUID={{ data_disk_uuid }}"
-        fstype: ext4
+        fstype: "{{ data_disk_fstype }}"
         opts: defaults,nofail,noatime
         state: mounted
       # Added 'register' to capture the result of the mount operation for conditional reboot logic
       register: mount_result
+      when: not data_already_mounted | bool
 
     # =========================================================================
     # Step 4: System Reboot & Post-Boot Mount Verification
@@ -88,13 +174,13 @@
         reboot_timeout: 300
         pre_reboot_delay: 2
         post_reboot_delay: 10
-      # Note: The reboot task will only execute if the /data mount point is not already active.
-      # when: ansible_facts.mounts | selectattr('mount', 'eq', '/data') | list | length == 0
-      # These reboot task will only execute if the mount_result indicates a change (i.e., the mount was newly created or modified).
-      when: mount_result.changed | default(false) | bool
+      # These reboot tasks only execute if the mount_result indicates a change on a fresh mount.
+      when:
+        - not data_already_mounted | bool
+        - (mount_result.changed | default(false) | bool)
 
     - name: Verify mount point is active after reboot
-      ansible.builtin.command: "df -h /data"
+      ansible.builtin.command: "df -h {{ data_mount_path }}"
       register: mount_check_output
       # Indicate that this task does not change the system state
       changed_when: false
