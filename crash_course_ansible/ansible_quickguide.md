@@ -27,6 +27,7 @@
     - [host\_key\_checking ansible.cfg](#host_key_checking-ansiblecfg)
   - [Ansible Ad-hoc commands](#ansible-ad-hoc-commands)
   - [Sample Ansible setup](#sample-ansible-setup)
+  - [Logging Ansible output](#logging-ansible-output)
   - [Enable Native Logging](#enable-native-logging)
     - [OS-Level Auditing](#os-level-auditing)
     - [Get progress output, timestamps, and real-time visibility into long-running Ansible playbooks.](#get-progress-output-timestamps-and-real-time-visibility-into-long-running-ansible-playbooks)
@@ -332,6 +333,10 @@ https://docs.ansible.com/projects/ansible/latest/command_guide/intro_adhoc.html
 This layout organizes most tasks in roles, with a single inventory file for each environment and a few playbooks in the top-level directory:
 
 https://docs.ansible.com/projects/ansible/latest/tips_tricks/sample_setup.html
+
+## Logging Ansible output
+
+https://docs.ansible.com/projects/ansible/latest/reference_appendices/logging.html
 
 ## Enable Native Logging
 
