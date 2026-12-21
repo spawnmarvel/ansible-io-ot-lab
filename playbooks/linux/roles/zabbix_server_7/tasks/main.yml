@@ -46,12 +46,16 @@
     fail_msg: "Vault secret zabbix_password was not loaded from vars/vault.yml"
     success_msg: "Vault secret zabbix_password loaded successfully (length: {{ zabbix_db_password | length }}), {{ zabbix_db_password }}"
 
-
+# 1: Check if the zabbix-server package is already installed on the target hosts to avoid unnecessary reinstallation.
 - name: Check if zabbix server package is installed?
   # simply pulls the entire list of installed packages into ansible_facts.packages.
   ansible.builtin.package_facts:
     manager: auto
 
+# 2: Print the installation status of the zabbix-server package to provide feedback on whether the package is already installed or needs to be installed.
 - name: Print zabbix-server package installtion status
   ansible.builtin.debug:
    msg: "Zabbix server mysql package is installed: {{ 'zabbix-server-mysql' in ansible_facts.packages }}"
+
+# 3: Download the latest Zabbix package from the official Zabbix repository to the /tmp/ directory on the Ansible control node.
+
