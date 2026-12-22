@@ -8,6 +8,9 @@
 
 - name: Update and Upgrade System Packages
   hosts: ot_nodes:idmz_nodes
+  # serial: 1 runs the full play (Gathering Facts → apt cache → apt upgrade → debug) on one VM before moving to the next. 
+  # That gives you clear per-host completion in the log, though total runtime is still sequential.
+  serial: 1
   become: true
   tasks:
     - name: Update apt repository cache
