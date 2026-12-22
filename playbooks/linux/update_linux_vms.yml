@@ -31,3 +31,17 @@
           Host {{ inventory_hostname }} upgrade status:
           Changed: {{ apt_upgrade_result.changed }}
           Stdout output: {{ apt_upgrade_result.stdout_lines | default(['No output']) }}
+
+    # if for some reason this takes very long time, and you suspect it is stuck?
+    # Stop this play and wait  1-2 min
+    # pgrep -af 'apt|dpkg' || echo "clean"
+    # verification: Prints clean (no active apt or dpkg processes).
+    # login to vm that was not patched:
+    # Finish configuring anything left half-done from the stopped upgrade:
+    # sudo dpkg --configure -a
+    # sudo DEBIAN_FRONTEND=noninteractive apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -f install
+    # Verification: Both commands exit 0 with no frontend-lock or broken-package errors.
+
+    # Complete the remaining package upgrades
+    # sudo DEBIAN_FRONTEND=noninteractive apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold upgrade
+    # Verification: Exits 0 and shows no held or unconfigured packages.
