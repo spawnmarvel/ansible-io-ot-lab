@@ -484,6 +484,8 @@ The rest stays the same.
 
 The better way to do this is:
 
+An Ansible Control Node in Level 2.5 managing components in Level 2 is consistent with Purdue and ISA/IEC 62443 principles, provided the management path is explicitly authorized, encrypted, and limited to supported systems.
+
 
 ![topology best](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/topology_best.png)
 
