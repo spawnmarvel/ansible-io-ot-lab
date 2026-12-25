@@ -30,34 +30,14 @@
         state: restarted
 
   tasks:
-    - name: Generate psk
+    - name: Check if PSK file already exists
+      ansible.builtin.state:
+       path: "{{ tls_psk_file }}"
+      register: psk_file_state
+
+    - name: Generate PSK only when file is missing
       ansible.builtin.shell: openssl rand -hex 32
       register: psk_output
-
-    - name: Get the psk
-      ansible.builtin.debug:
-        msg: "{{ psk_output.stdout }}"
-     
-    - name: Create a file for psk
-      ansible.builtin.file:
-        path: /etc/zabbix/zabbix_agentd.psk
-        state: touch
-        owner: zabbix
-        mode: "0644"
-        # Adding preserve ensures the task is completely idempotent and leaves existing files untouched
-        access_time: preserve
-        modification_time: preserve
-
-
-    - name: Get file status
-      ansible.builtin.stat:
-        path: /etc/zabbix/zabbix_agentd.psk
-      register: file_info
-
-    - name: Write the psk to file
-      ansible.builtin.copy:
-        content: "{{ psk_output.stdout }}"
-        # for test make it empty
-        # content: ""
-        dest: /etc/zabbix/zabbix_agentd.psk
-      when: file_info.stat.size == 0
+      changed_when: false
+      no_log: true
+      when: not psk_file_stat.state.exists ir psk_file_state.size == 0
