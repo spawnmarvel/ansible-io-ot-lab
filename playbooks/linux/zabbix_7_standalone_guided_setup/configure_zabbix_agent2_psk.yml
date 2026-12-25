@@ -44,6 +44,10 @@
         state: touch
         owner: zabbix
         mode: "0644"
+        # Adding preserve ensures the task is completely idempotent and leaves existing files untouched
+        access_time: preserve
+        modification_time: preserve
+
 
     - name: Get file status
       ansible.builtin.stat:
