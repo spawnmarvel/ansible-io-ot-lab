@@ -159,6 +159,12 @@
         owner: zabbix
         mode: "0644"
 
+    - name: Write to file
+      ansible.builtin.copy:
+        content: "{{ psk_output_sdtout }}"
+        dest: /etc/zabbix/zabbix_agentd.psk
+
+
 
     # 9: Print manual Zabbix UI registration instructions at the end of the play
     - name: Print manual Zabbix agent host registration instructions
