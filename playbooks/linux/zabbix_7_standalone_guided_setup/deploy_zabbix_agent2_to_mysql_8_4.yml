@@ -147,7 +147,7 @@
       ansible.builtin.shell: openssl rand -hex 32
       register: psk_output
 
-    - name : Get psk
+    - name: Get psk
       ansible.builtin.debug:
         msg: "{{ psk_output.sdtout }}"
 
