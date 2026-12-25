@@ -40,4 +40,4 @@
       register: psk_output
       changed_when: false
       no_log: true
-      when: "not psk_file_state.state.exists or psk_file_state.size == 0"
+      when: not psk_file_state.state.exists or psk_file_state.size == 0
