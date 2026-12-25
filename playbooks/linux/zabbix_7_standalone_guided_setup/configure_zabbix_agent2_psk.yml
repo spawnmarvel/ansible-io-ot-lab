@@ -46,7 +46,7 @@
     - name: write PSK file
       ansible.builtin.copy:
         dest: "{{ tls_psk_file }}"
-        content: " {{ psk_output }}"
+        content: "{{ psk_output.stdout }}"
         owner: zabbix
         group: zabbix
         mode: "0600"
