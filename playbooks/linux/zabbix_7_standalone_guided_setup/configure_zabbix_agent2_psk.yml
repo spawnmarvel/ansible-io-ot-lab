@@ -31,7 +31,7 @@
 
   tasks:
     - name: Check if PSK file already exists
-      ansible.builtin.state:
+      ansible.builtin.stat:
         path: "{{ tls_psk_file }}"
       register: psk_file_state
 
