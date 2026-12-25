@@ -1,0 +1,59 @@
+---
+# Version 1.0.0.
+# Author: aspen
+# Description: deploy psk to zabbix agent 2
+
+# ==============================================================================
+# Main section
+# ==============================================================================
+
+- name: Deploy psk to zabbix agent 2 db_servers_mysql (usually just one)
+  hosts: db_servers_mysql
+  gather_facts: true
+  become: true
+
+  vars:
+    zabbix_agent_config_file: "/etc/zabbix/zabbix_agent2.conf"
+
+    # pre shared keys
+    tls_connect: "psk"
+    tls_accept: "psk"
+    tls_psk_file: "home/Zabbix/zabbix_agentd.psk"
+    tls_identity: "PSK001"
+
+  # This means we can do in place config changes at playbook level and force to zabbix
+  # When a task uses notify: Restart zabbix-agent2, Ansible looks for a handler named Restart zabbix-agent2 under a handlers:
+  handlers:
+    - name: Restart zabbix-agent2
+      ansible.builtin.service:
+        name: zabbix-agent2
+        state: restarted
+
+  tasks:
+    - name: Generate psk
+      ansible.builtin.shell: openssl rand -hex 32
+      register: psk_output
+
+    - name: Get the psk
+      ansible.builtin.debug:
+        msg: "{{ psk_output.stdout }}"
+     
+    - name: Create a file for psk
+      ansible.builtin.file:
+        path: /etc/zabbix/zabbix_agentd.psk
+        state: touch
+        owner: zabbix
+        mode: "0644"
+
+    - name: Get file status
+      ansible.builtin.stat:
+        path: /etc/zabbix/zabbix_agentd.psk
+      register: file_info
+
+    - name: Write the psk to file
+      ansible.builtin.copy:
+        content: "{{ psk_output.stdout }}"
+        # for test make it empty
+        # content: ""
+        dest: /etc/zabbix/zabbix_agentd.psk
+      when: file_info.stat.size == 0
