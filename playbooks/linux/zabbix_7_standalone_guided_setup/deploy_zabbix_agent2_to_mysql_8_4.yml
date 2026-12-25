@@ -25,6 +25,12 @@
     zabbix_agent_config_file: "/etc/zabbix/zabbix_agent2.conf"
     zabbix_agent_log_file_size: "200"
 
+    # pre shared keys
+    tls_connect: "psk"
+    tls_accept: "psk"
+    tls_psk_file: "home/Zabbix/zabbix_agentd.psk"
+    tls_identity: "PSK001"
+
   # This means we can do in place config changes at playbook level and force to zabbix
   # When a task uses notify: Restart zabbix-agent2, Ansible looks for a handler named Restart zabbix-agent2 under a handlers:
   handlers:
@@ -135,6 +141,11 @@
         # does not restart zabbix-agent2 if already running, just ensures they are started and enabled on boot, we add notify above in config steps to restart if config changes
         state: started
         enabled: true
+
+    # 8.1 add psk
+    - name: Generate psk
+      ansible.builtin.shell: openssl rand -hex 32
+      register: psk_output
 
     # 9: Print manual Zabbix UI registration instructions at the end of the play
     - name: Print manual Zabbix agent host registration instructions
