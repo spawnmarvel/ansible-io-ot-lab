@@ -147,6 +147,10 @@
       ansible.builtin.shell: openssl rand -hex 32
       register: psk_output
 
+    - name : Get psk
+      ansible.builtin.debug:
+        msg: "{{ psk.output.sdtout }}"
+
     # 9: Print manual Zabbix UI registration instructions at the end of the play
     - name: Print manual Zabbix agent host registration instructions
       ansible.builtin.debug:
