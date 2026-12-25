@@ -24,7 +24,7 @@
     zabbix_server_name: "10.68.68.5"
     zabbix_agent_host_name: "mysql01"
     zabbix_agent_config_file: "/etc/zabbix/zabbix_agent2.conf"
-    zabbix_agent_log_file_size: "200"
+    zabbix_agent_log_file_size: "300"
 
 
   # This means we can do in place config changes at playbook level and force to zabbix
