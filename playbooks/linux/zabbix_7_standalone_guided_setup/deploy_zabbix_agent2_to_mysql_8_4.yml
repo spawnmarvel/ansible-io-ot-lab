@@ -150,6 +150,13 @@
     - name: Get psk
       ansible.builtin.debug:
         msg: "{{ psk_output.stdout }}"
+     
+    - name: Save psk
+       ansible.builtin.file:
+        path: /home/Zabbix/zabbix_agentd.psk
+        owner: Zabbix
+        mode: "0644"
+
 
     # 9: Print manual Zabbix UI registration instructions at the end of the play
     - name: Print manual Zabbix agent host registration instructions
