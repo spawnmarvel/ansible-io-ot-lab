@@ -161,7 +161,7 @@
 
     - name: Write to file
       ansible.builtin.copy:
-        content: "{{ psk_output_sdtout }}"
+        content: "{{ psk_output_stdout }}"
         dest: /etc/zabbix/zabbix_agentd.psk
 
 
