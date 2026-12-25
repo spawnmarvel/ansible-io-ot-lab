@@ -151,8 +151,8 @@
       ansible.builtin.debug:
         msg: "{{ psk_output.stdout }}"
      
-    - name: Save psk
-       ansible.builtin.file:
+    - name: Create a file for psk
+      ansible.builtin.file:
         path: /home/Zabbix/zabbix_agentd.psk
         owner: Zabbix
         mode: "0644"
