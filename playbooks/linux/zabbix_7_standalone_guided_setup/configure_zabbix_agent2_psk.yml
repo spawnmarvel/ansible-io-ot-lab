@@ -65,6 +65,8 @@
       ansible.builtin.copy:
         src: "{{ zabbix_agent_config_file }}"
         dest: "{{ zabbix_agent_config_file_bck }}"
+        # all shall happen on remote source
+        remote_src: true
         owner: zabbix
         group: zabbix
         mode: "0600"
