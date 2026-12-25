@@ -41,7 +41,7 @@
       register: psk_output
       changed_when: false
       no_log: true
-      when: not psk_file_state.stat.exists or psk_file_stat.size == 0
+      when: not psk_file_state.stat.exists or psk_file_state.stat.size == 0
 
     - name: write PSK file
       ansible.builtin.copy:
