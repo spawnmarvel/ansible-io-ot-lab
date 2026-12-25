@@ -153,7 +153,7 @@
      
     - name: Create a file for psk
       ansible.builtin.file:
-        path: /home/Zabbix/zabbix_agentd.psk
+        path: /etc/zabbix/zabbix_agentd.psk
         state: touch
         owner: Zabbix
         mode: "0644"
