@@ -19,7 +19,7 @@
     # pre shared keys
     tls_connect: "psk"
     tls_accept: "psk"
-    tls_psk_file: "etc/zabbix/zabbix_agentd.psk"
+    tls_psk_file: "/etc/zabbix/zabbix_agentd.psk"
     tls_identity: "PSK001"
 
   # This means we can do in place config changes at playbook level and force to zabbix
