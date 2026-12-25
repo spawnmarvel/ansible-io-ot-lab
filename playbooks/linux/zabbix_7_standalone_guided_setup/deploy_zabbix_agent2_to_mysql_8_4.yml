@@ -156,7 +156,7 @@
       ansible.builtin.file:
         path: /etc/zabbix/zabbix_agentd.psk
         state: touch
-        owner: Zabbix
+        owner: zabbix
         mode: "0644"
 
 
