@@ -14,6 +14,7 @@
 
   vars:
     zabbix_agent_config_file: "/etc/zabbix/zabbix_agent2.conf"
+    zabbix_agent_config_file_bck: "/etc/zabbix/zabbix_agent2.conf_bck_psk"
 
     # pre shared keys
     tls_connect: "psk"
@@ -41,3 +42,44 @@
       changed_when: false
       no_log: true
       when: not psk_file_state.stat.exists or psk_file_stat.size == 0
+
+    - name: write PSK file
+      ansible.builtin.copy:
+        dest: "{{ tls_psk_file }}"
+        content: " {{ psk_output }}"
+        owner: zabbix
+        group: zabbix
+        mode: "0600"
+      no_log: true
+      notify: Restart zabbix-agent2
+
+    - name: Enforce ownership
+      ansible.builtin.file:
+        path: "{ tls_psk_file }"
+        owner: zabbix
+        group: zabbix
+        mode: "0600"
+      notify: Restart zabbix-agent2
+
+    - name: Take a backup
+      ansible.builtin.copy:
+        src: "{{ zabbix_agent_config_file }}"
+        dest: "{{ zabbix_agent_config_file_bck }}"
+        owner: zabbix
+        group: zabbix
+        mode: "0600"
+
+    - name: Configure the PSK on the agent config
+      ansible.builtin.lineinfile:
+        path: "{{ zabbix_agent_config_file }}"
+        regexp: '^#?\s*{{ item.key }}\s*='
+        line: "{{ item.key }}={{ item.value }}"
+      loop:
+        - { key: "TLSConnect", value: "{{ tls_connect }}" }
+        - { key: "TLSAccept", value: "{{ tls_accept }}" }
+        - { key: "TLSPSKIdentity", value: "{{ tls_identity }}" }
+        - { key: "TLSPSKFile", value: "{{ tls_psk_file }}" }
+      no_log: true
+      notify: Restart zabbix-agent2
+
+      
