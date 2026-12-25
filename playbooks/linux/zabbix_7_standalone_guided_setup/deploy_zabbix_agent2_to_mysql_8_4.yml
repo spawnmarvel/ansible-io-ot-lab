@@ -10,6 +10,7 @@
 - name: Deploy zabbix agent 2 db_servers_mysql (usually just one)
   hosts: db_servers_mysql
   gather_facts: true
+  become: true
 
   # vars before moving into more secure vault or role
   # this will go to defaults/main.yml
