@@ -55,7 +55,7 @@
 
     - name: Enforce ownership
       ansible.builtin.file:
-        path: "{ tls_psk_file }"
+        path: "{{ tls_psk_file }}"
         owner: zabbix
         group: zabbix
         mode: "0600"
