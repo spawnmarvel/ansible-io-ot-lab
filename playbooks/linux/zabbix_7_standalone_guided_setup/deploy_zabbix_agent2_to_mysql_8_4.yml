@@ -149,7 +149,7 @@
 
     - name: Get psk
       ansible.builtin.debug:
-        msg: "{{ psk_output.sdtout }}"
+        msg: "{{ psk_output.stdout }}"
 
     # 9: Print manual Zabbix UI registration instructions at the end of the play
     - name: Print manual Zabbix agent host registration instructions
