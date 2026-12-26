@@ -12,3 +12,5 @@ param adminUsername = 'azureuser'
 param adminPassword = readEnvironmentVariable('VM_ADMIN_PASSWORD', '')
 param subnetId = '/subscriptions/${subId}/resourceGroups/NetworkWatcherRG/providers/Microsoft.Network/virtualNetworks/vnet_swc_01/subnets/iDMZ'
 param privateIpAddress = '10.68.68.5'
+param autoShutdownTime = '0100'
+param autoShutdownTimeZone = 'W. Europe Standard Time'

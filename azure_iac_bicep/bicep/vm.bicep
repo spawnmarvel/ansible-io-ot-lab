@@ -31,6 +31,12 @@ param subnetId string
 @description('Static private IPv4 address assigned to the VM NIC.')
 param privateIpAddress string
 
+@description('Daily auto-shutdown time in HHmm format (24-hour).')
+param autoShutdownTime string = '0100'
+
+@description('Windows time zone ID for the auto-shutdown schedule.')
+param autoShutdownTimeZone string = 'W. Europe Standard Time'
+
 @description('Size in GiB for an optional data disk at LUN 0. Set to 0 to skip creating a data disk.')
 param dataDiskSizeGb int = 0
 
@@ -41,6 +47,7 @@ var nsgName = '${vmName}-nsg'
 var nicName = '${vmName}-nic'
 var osDiskName = '${vmName}_OsDisk_1'
 var dataDiskName = '${vmName}_DataDisk_0'
+var shutdownScheduleName = 'shutdown-computevm-${vmName}'
 
 resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
   name: nsgName
@@ -164,6 +171,26 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-07-01' = {
         secureBootEnabled: true
         vTpmEnabled: true
       }
+    }
+  }
+}
+
+resource autoShutdown 'Microsoft.DevTestLab/schedules@2018-09-15' = {
+  name: shutdownScheduleName
+  location: location
+  dependsOn: [
+    vm
+  ]
+  properties: {
+    status: 'Enabled'
+    taskType: 'ComputeVmShutdownTask'
+    dailyRecurrence: {
+      time: autoShutdownTime
+    }
+    timeZoneId: autoShutdownTimeZone
+    targetResourceId: vm.id
+    notificationSettings: {
+      status: 'Disabled'
     }
   }
 }
