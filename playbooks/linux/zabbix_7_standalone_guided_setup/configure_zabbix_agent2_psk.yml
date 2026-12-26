@@ -84,4 +84,11 @@
       no_log: true
       notify: Restart zabbix-agent2
 
+    - name: Print manual Zabbix agent PSK registration instructions
+      ansible.builtin.debug:
+        msg:
+          - "Go to the Zabbix server web UI (http://{{ zabbix_server_name }}/zabbix) -> Data collection -> Hosts -> "
+          - "On Encryption tab Add the PSK key and ID, and set PSK on from host and to host) "
+          - "Verify after 1 min ZBX availability turns green"
+
       
