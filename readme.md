@@ -140,6 +140,8 @@ In Bg we do the following:
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_server\_proxy\_7\_no\_role.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_server_proxy_7_no_roleyml)
   - [playbooks/linux/zabbix\_7\_standalone\_guided\_setup/deploy\_zabbix\_agent2\_to\_mysql\_8\_4.yml](#playbookslinuxzabbix_7_standalone_guided_setupdeploy_zabbix_agent2_to_mysql_8_4yml)
   - [Verify in zabbix management](#verify-in-zabbix-management)
+  - [Encryption zabbix](#encryption-zabbix)
+  - [playbooks/linux/configure\_zabbix\_agent2\_psk.yml](#playbookslinuxconfigure_zabbix_agent2_pskyml)
   - [Need to do config changes? Do a demo on it!](#need-to-do-config-changes-do-a-demo-on-it)
   - [Baseline done lessons learned](#baseline-done-lessons-learned)
 - [Playbooks baseline extended](#playbooks-baseline-extended)
@@ -1484,6 +1486,41 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 
 
 ![baseline up](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/baseline_up.png)
+
+
+## Encryption zabbix
+
+Zabbix supports encrypted communications between Zabbix server, Zabbix proxy, Zabbix agent, zabbix_sender and zabbix_get utilities using Transport Layer Security (TLS) protocol v.1.2. Encryption is supported starting with Zabbix 3.0. Certificate-based and pre-shared key-based encryption is supported.
+
+
+* https://www.zabbix.com/documentation/4.2/en/manual/encryption
+
+## playbooks/linux/configure_zabbix_agent2_psk.yml
+
+PSK value is a hard to guess string of hexadecimal digits, for example, "e560cb0d918d26d31b4f642181f5f570ad89a390931102e5391d08327ba434e9".
+
+* https://www.zabbix.com/documentation/4.2/en/manual/encryption/using_pre_shared_keys
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
+--check --diff
+
+ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalone_guided_setup/configure_zabbix_agent2_psk.yml
+
+
+```
+
 
 ## Need to do config changes? Do a demo on it!
 
