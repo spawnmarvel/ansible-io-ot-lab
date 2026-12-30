@@ -57,6 +57,10 @@ Running hypervisor: QEMU 10.2.1
 
 ssh ansibleman@10.68.68.144
 
+hostname
+
+# ubuntu01, hostname was renamed, kvm name is still ubuntu2604-lab
+
 # list domains
 sudo virsh list
 
