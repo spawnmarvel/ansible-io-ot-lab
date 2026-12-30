@@ -6,7 +6,7 @@
 - [kvm-host ansible-local-lab](#kvm-host-ansible-local-lab)
   - [Table of content](#table-of-content)
   - [Firewall](#firewall)
-  - [FileZilla sftp](#filezilla-sftp)
+  - [FileZilla sftp for VSC local and copy](#filezilla-sftp-for-vsc-local-and-copy)
   - [qemu-system-x86\_64 and virsh](#qemu-system-x86_64-and-virsh)
   - [ssh and Virsh commands](#ssh-and-virsh-commands)
 
@@ -23,12 +23,18 @@ sudo iptables -S INPUT
 -A INPUT -j LIBVIRT_INP
 ```
 
-## FileZilla sftp
+## FileZilla sftp for VSC local and copy
 
 * sftp://192.168.10.70
 * username
 * passsord
 * 22
+
+Do work:
+
+* C:\giti2026\ansible-local-lab-kvm-host
+
+Then copy to linux and run it.
 
 
 
