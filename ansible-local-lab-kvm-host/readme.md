@@ -68,13 +68,14 @@ sudo virsh domifaddr ubuntu2604-lab
 
 # 10.68.68.144
 
-# Version: 1.0 - Create baseline snapshot before test change
+# 1. Create baseline snapshot before test change
 sudo virsh snapshot-create-as --domain ubuntu2604-lab --name pre-test --description "Before lab change"
 
 # 30.12.2026
 Domain snapshot pre-test created
 
+# Do all kinds of stuff
 
-# Version: 1.0 - Revert VM to baseline snapshot
+# 2. Revert VM to baseline snapshot
 sudo virsh snapshot-revert --domain ubuntu2604-lab --snapshotname pre-test
 ```
