@@ -17,4 +17,4 @@
 
 
 
-![kvm-lab.png](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/kvm-lab.png)
+![kvm-lab2.png](https://github.com/spawnmarvel/ansible-io-ot-lab/blob/main/docs/images/kvm-lab2.png)
