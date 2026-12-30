@@ -1,0 +1,32 @@
+---
+# Version: 1.1.1
+# Author: aspen
+# Description: Make certificate and add it to apache2
+- name: Make certificate and add it to apache2
+  become: true
+  hosts: zabbix_servers
+
+  handlers:
+   - name: Restart apache2
+     ansible.builtin.service:
+       name: apache2
+       state: restarted
+
+  tasks:
+    - name: Check if apache2 package is installed
+      ansible.builtin.package_facts:
+        # It does not know anything about "apache2" in particular—package_facts
+        # simply pulls the entire list of installed packages into ansible_facts.packages.
+        manager: auto
+
+    - name: Print apache2 package installation status
+      ansible.builtin.debug:
+        # you can check on zabbix server, dpkg -l | grep -i apache2
+        msg: "Apache2 package is installed: {{ 'apache2' in ansible_facts.packages }}"
+
+
+    - name: Make a certificate
+
+    - name: Add certificate to apache if not exists
+
+    - name: Restart apache2

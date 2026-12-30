@@ -142,15 +142,15 @@ In Bg we do the following:
   - [Verify in zabbix management](#verify-in-zabbix-management)
   - [Encryption zabbix](#encryption-zabbix)
   - [playbooks/linux/configure\_zabbix\_agent2\_psk.yml](#playbookslinuxconfigure_zabbix_agent2_pskyml)
-  - [Need to do config changes? Do a demo on it!](#need-to-do-config-changes-do-a-demo-on-it)
+  - [Need to do config changes? Edit playbook](#need-to-do-config-changes-edit-playbook)
   - [Baseline done lessons learned](#baseline-done-lessons-learned)
 - [Playbooks baseline extended](#playbooks-baseline-extended)
   - [Ansible vault and roles](#ansible-vault-and-roles)
     - [Standard 4-Step Rollout Gate for Every New Role](#standard-4-step-rollout-gate-for-every-new-role)
   - [playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7 encrypt and decrypt](#playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7-encrypt-and-decrypt)
     - [Example encrypt and decrypt](#example-encrypt-and-decrypt)
-    - [playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7 TODO](#playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7-todo)
   - [playbooks/linux/configure\_https\_zabbix\_apache.yml TODO](#playbookslinuxconfigure_https_zabbix_apacheyml-todo)
+    - [playbooks/deploy\_zabbix\_server\_7.yml with roles zabbix\_server\_7 TODO](#playbooksdeploy_zabbix_server_7yml-with-roles-zabbix_server_7-todo)
   - [playbooks/ zabbix server proxy role TODO](#playbooks-zabbix-server-proxy-role-todo)
 - [ansiblectr01\_setup windows](#ansiblectr01_setup-windows)
 - [Playbooks windows](#playbooks-windows)
@@ -1522,7 +1522,7 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/zabbix_7_standalon
 ```
 
 
-## Need to do config changes? Do a demo on it!
+## Need to do config changes? Edit playbook
 
 Just run the playbooks again with new changes, example:
 
@@ -1912,6 +1912,33 @@ zabbix01                   : ok=3    changed=0    unreachable=0    failed=0    s
 
 ```
 
+## playbooks/linux/configure_https_zabbix_apache.yml TODO
+
+
+But lets secure apache2 before we start with roles.
+
+```bash
+azureuser@ansiblectr01
+
+cd ansible-io-ot-lab
+
+--syntax-check 
+
+--check
+
+--diff
+
+--limit
+
+--vault-password-file ~/.vault_pass.txt
+
+--check --diff
+
+ansible-playbook -i inventory/hosts_azure.ini 
+
+
+```
+
 ### playbooks/deploy_zabbix_server_7.yml with roles zabbix_server_7 TODO
 
 Here is the finishied playbook for deploying zabbix server 7, zabbix agent2 using roles.
@@ -1941,32 +1968,7 @@ ansible-playbook -i inventory/hosts_azure.ini playbooks/linux/deploy_zabbix_serv
 ```
 
 
-## playbooks/linux/configure_https_zabbix_apache.yml TODO
 
-
-But lets secure apache2 before we start with roles.
-
-```bash
-azureuser@ansiblectr01
-
-cd ansible-io-ot-lab
-
---syntax-check 
-
---check
-
---diff
-
---limit
-
---vault-password-file ~/.vault_pass.txt
-
---check --diff
-
-ansible-playbook -i inventory/hosts_azure.ini 
-
-
-```
 
 ## playbooks/ zabbix server proxy role TODO
 
